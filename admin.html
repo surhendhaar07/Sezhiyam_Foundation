@@ -378,8 +378,8 @@
                                 </div>
                             </div>
                             <div class="text-3xl font-bold text-gray-900" id="overviewBeneficiaries">8,150</div>
-                            <p class="text-xs text-emerald-700 font-semibold flex items-center gap-1">
-                                <i class="fas fa-arrow-trend-up"></i> +18% across 6 districts
+                            <p class="text-xs text-emerald-700 font-semibold flex items-center gap-1" id="overviewBeneficiariesSub">
+                                <i class="fas fa-arrow-trend-up"></i> Across initiatives
                             </p>
                         </div>
 
@@ -392,8 +392,8 @@
                                     <i class="fas fa-indian-rupee-sign text-sm"></i>
                                 </div>
                             </div>
-                            <div class="text-3xl font-bold text-gray-900">₹23,40,000</div>
-                            <p class="text-xs text-gray-500">100% transparent audit</p>
+                            <div class="text-3xl font-bold text-gray-900" id="overviewFundsDeployed">₹23,40,000</div>
+                            <p class="text-xs text-gray-500" id="overviewFundsSub">100% transparent audit</p>
                         </div>
 
                         <div class="bg-white rounded-3xl border border-gray-200/80 p-6 shadow-sm space-y-2">
@@ -405,8 +405,8 @@
                                     <i class="fas fa-hand-holding-heart text-sm"></i>
                                 </div>
                             </div>
-                            <div class="text-3xl font-bold text-gray-900">6 Projects</div>
-                            <p class="text-xs text-blue-700 font-semibold">2 Ongoing • 4 Completed</p>
+                            <div class="text-3xl font-bold text-gray-900" id="overviewActiveInitiatives">6 Projects</div>
+                            <p class="text-xs text-blue-700 font-semibold" id="overviewInitiativesBreakdown">2 Ongoing • 4 Completed</p>
                         </div>
 
                         <div class="bg-white rounded-3xl border border-gray-200/80 p-6 shadow-sm space-y-2">
@@ -418,8 +418,8 @@
                                     <i class="fas fa-people-carry-box text-sm"></i>
                                 </div>
                             </div>
-                            <div class="text-3xl font-bold text-gray-900">85+</div>
-                            <p class="text-xs text-purple-700 font-semibold">Tamil Nadu Network</p>
+                            <div class="text-3xl font-bold text-gray-900" id="overviewVolunteers">85+</div>
+                            <p class="text-xs text-purple-700 font-semibold" id="overviewVolunteersSub">Tamil Nadu Network</p>
                         </div>
                     </div>
 
@@ -427,41 +427,12 @@
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         <div
                             class="lg:col-span-2 bg-white rounded-3xl border border-gray-200/80 p-6 shadow-sm space-y-4">
-                            <h3 class="text-base font-bold text-gray-900">Recent Milestones & Field Operations</h3>
-                            <div class="space-y-4">
-                                <div class="flex items-start gap-4 p-3 rounded-2xl bg-gray-50">
-                                    <div
-                                        class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-                                        <i class="fas fa-faucet-drip"></i>
-                                    </div>
-                                    <div class="flex-1 min-w-0">
-                                        <h4 class="text-sm font-bold text-gray-900">Clean Drinking Water Project
-                                            Pipeline Inspection</h4>
-                                        <p class="text-xs text-gray-500">Water purification system deployed in
-                                            Kanchipuram village, catering to 3,500 people.</p>
-                                        <span class="text-[10px] text-gray-400 mt-1 block">15 Sept 2025 • Health
-                                            Wing</span>
-                                    </div>
-                                    <span
-                                        class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full">Ongoing</span>
-                                </div>
-
-                                <div class="flex items-start gap-4 p-3 rounded-2xl bg-gray-50">
-                                    <div
-                                        class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center shrink-0">
-                                        <i class="fas fa-stethoscope"></i>
-                                    </div>
-                                    <div class="flex-1 min-w-0">
-                                        <h4 class="text-sm font-bold text-gray-900">Free Medical Checkup & Medicine Camp
-                                        </h4>
-                                        <p class="text-xs text-gray-500">800 patients received free consultations and
-                                            essential medications in Tambaram.</p>
-                                        <span class="text-[10px] text-gray-400 mt-1 block">10 Aug 2025 • Health
-                                            Wing</span>
-                                    </div>
-                                    <span
-                                        class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Completed</span>
-                                </div>
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-base font-bold text-gray-900">Recent Milestones & Field Operations</h3>
+                                <button type="button" onclick="navigateTab('projects')" class="text-xs font-bold text-emerald-800 hover:underline">View Projects</button>
+                            </div>
+                            <div class="space-y-3" id="overviewRecentMilestones">
+                                <!-- Dynamically populated from projects and nalam editions -->
                             </div>
                         </div>
 
@@ -1363,6 +1334,112 @@
             renderTeamDirectory();
             renderNewsList();
             renderLocationsGrid();
+            updateExecutiveOverview();
+        }
+
+        // Parse numeric count from strings like "1,200", "₹2,50,000", "1,200+ Beneficiaries"
+        function parseCleanNumber(val) {
+            if (!val) return 0;
+            const cleaned = String(val).replace(/[^0-9]/g, '');
+            const parsed = parseInt(cleaned, 10);
+            return isNaN(parsed) ? 0 : parsed;
+        }
+
+        // Live Executive Overview Calculator
+        function updateExecutiveOverview() {
+            // 1. Total Beneficiaries (Projects + NALAM)
+            const projectBen = projectsList.reduce((acc, p) => acc + parseCleanNumber(p.beneficiaries), 0);
+            const nalamBen = nalamList.reduce((acc, n) => acc + parseCleanNumber(n.screenings || n.beneficiaries), 0);
+            const totalBen = projectBen + nalamBen;
+            const benEl = document.getElementById('overviewBeneficiaries');
+            const benSub = document.getElementById('overviewBeneficiariesSub');
+            if (benEl) benEl.textContent = totalBen > 0 ? totalBen.toLocaleString('en-IN') : '0';
+            if (benSub) benSub.innerHTML = `<i class="fas fa-arrow-trend-up"></i> ${projectsList.length} Projects &bull; ${nalamList.length} NALAM Editions`;
+
+            // 2. Funds Deployed
+            const totalFunds = projectsList.reduce((acc, p) => acc + parseCleanNumber(p.fundsUsed), 0);
+            const fundsEl = document.getElementById('overviewFundsDeployed');
+            const fundsSub = document.getElementById('overviewFundsSub');
+            if (fundsEl) fundsEl.textContent = '₹' + (totalFunds > 0 ? totalFunds.toLocaleString('en-IN') : '0');
+            if (fundsSub) fundsSub.textContent = `${projectsList.length} funded community initiatives`;
+
+            // 3. Active Initiatives
+            const totalProjects = projectsList.length;
+            const ongoingProjects = projectsList.filter(p => (p.status || '').toLowerCase() === 'ongoing').length;
+            const completedProjects = projectsList.filter(p => (p.status || '').toLowerCase() === 'completed').length;
+            const activeEl = document.getElementById('overviewActiveInitiatives');
+            const breakdownEl = document.getElementById('overviewInitiativesBreakdown');
+            if (activeEl) activeEl.textContent = `${totalProjects} Projects`;
+            if (breakdownEl) breakdownEl.textContent = `${ongoingProjects} Ongoing • ${completedProjects} Completed`;
+
+            // Update Projects tab header count
+            const countLabel = document.getElementById('projectsCountLabel');
+            if (countLabel) countLabel.textContent = `${totalProjects} projects`;
+
+            // 4. Active Volunteers
+            const volEl = document.getElementById('overviewVolunteers');
+            if (volEl) volEl.textContent = `${80 + (teamList ? teamList.length : 8)}+`;
+
+            // 5. Recent Milestones & Field Operations
+            const milestonesBox = document.getElementById('overviewRecentMilestones');
+            if (milestonesBox) {
+                const combined = [
+                    ...projectsList.map(p => ({
+                        type: 'project',
+                        title: p.fullTitle || p.title,
+                        desc: p.beneficiaries ? `${p.beneficiaries} people supported (${p.fundsUsed || 'Funded'}).` : (p.category || 'Initiative'),
+                        date: p.date || 'Recent',
+                        wing: p.category || 'Ground Project',
+                        status: p.status || 'Ongoing'
+                    })),
+                    ...nalamList.map(n => ({
+                        type: 'nalam',
+                        title: n.title,
+                        desc: n.desc ? (n.desc.length > 100 ? n.desc.slice(0, 100) + '...' : n.desc) : (n.screenings ? `${n.screenings} community members supported.` : 'NALAM Welfare Event'),
+                        date: n.status === 'Active' ? '2025 - 2026' : 'Completed',
+                        wing: 'NALAM Fest',
+                        status: n.status || 'Active'
+                    }))
+                ];
+
+                if (!combined.length) {
+                    milestonesBox.innerHTML = `<div class="py-6 text-center text-gray-400 text-xs font-medium">No active initiatives found. Add a project or NALAM edition to see real-time updates.</div>`;
+                } else {
+                    milestonesBox.innerHTML = combined.slice(0, 4).map(item => {
+                        const isOngoing = (item.status || '').toLowerCase() === 'ongoing' || item.status === 'Active';
+                        const statusClass = isOngoing
+                            ? 'text-orange-600 bg-orange-50 border border-orange-200/60'
+                            : 'text-emerald-700 bg-emerald-50 border border-emerald-200/60';
+
+                        let iconClass = 'fa-folder-open text-emerald-800 bg-emerald-100';
+                        if (item.type === 'nalam') {
+                            iconClass = 'fa-heart text-rose-600 bg-rose-50';
+                        } else if (item.wing.toLowerCase().includes('water') || item.wing.toLowerCase().includes('health')) {
+                            iconClass = 'fa-faucet-drip text-emerald-800 bg-emerald-100';
+                        } else if (item.wing.toLowerCase().includes('education')) {
+                            iconClass = 'fa-graduation-cap text-blue-800 bg-blue-100';
+                        } else if (item.wing.toLowerCase().includes('disaster') || item.wing.toLowerCase().includes('relief')) {
+                            iconClass = 'fa-hand-holding-heart text-amber-800 bg-amber-100';
+                        } else if (item.wing.toLowerCase().includes('community') || item.wing.toLowerCase().includes('women')) {
+                            iconClass = 'fa-people-roof text-teal-800 bg-teal-100';
+                        }
+
+                        return `
+                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-gray-50 border border-gray-100 hover:border-gray-200 transition">
+                                <div class="w-10 h-10 rounded-xl ${iconClass.split(' ').slice(1).join(' ')} flex items-center justify-center shrink-0 text-sm">
+                                    <i class="fas ${iconClass.split(' ')[0]}"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-sm font-bold text-gray-900 truncate">${item.title}</h4>
+                                    <p class="text-xs text-gray-500 line-clamp-1 mt-0.5">${item.desc}</p>
+                                    <span class="text-[10px] text-gray-400 mt-1 block">${item.date} &bull; ${item.wing}</span>
+                                </div>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0 ${statusClass}">${item.status}</span>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
         }
 
         // Elements
@@ -1410,6 +1487,7 @@
             dashboardSection.classList.remove('hidden');
             renderProjectsTable(projectsList);
             initCollections();
+            updateExecutiveOverview();
             navigateTab('projects'); // Exact tab from user screenshot
         }
 
@@ -1430,6 +1508,10 @@
             // Show target pane
             const target = document.getElementById(`tab${tabKey.charAt(0).toUpperCase() + tabKey.slice(1)}`);
             if (target) target.classList.remove('hidden');
+
+            if (tabKey === 'overview') {
+                updateExecutiveOverview();
+            }
 
             // Update sidebar button states
             document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
@@ -1723,6 +1805,7 @@
 
             closeProjectModal();
             renderProjectsTable(projectsList);
+            updateExecutiveOverview();
         }
 
         function deleteProject(idx) {
@@ -1732,6 +1815,7 @@
                     localStorage.setItem('sezhiyam_admin_projects', JSON.stringify(projectsList));
                 } catch (e) { }
                 renderProjectsTable(projectsList);
+                updateExecutiveOverview();
                 showToast('Project removed');
             }
         }
@@ -1828,6 +1912,7 @@
             await saveCollection('nalam', nalamList);
             closeNalamModal();
             renderNalamGrid();
+            updateExecutiveOverview();
         }
 
         async function deleteNalam(idx) {
@@ -1835,6 +1920,7 @@
                 nalamList.splice(idx, 1);
                 await saveCollection('nalam', nalamList);
                 renderNalamGrid();
+                updateExecutiveOverview();
                 showToast('NALAM Edition removed');
             }
         }
@@ -2269,6 +2355,7 @@
         // Auto login on session restore
         document.addEventListener('DOMContentLoaded', () => {
             initDropzones();
+            updateExecutiveOverview();
             const user = sessionStorage.getItem('sezhiyam_admin_user') || localStorage.getItem('sezhiyam_admin_user');
             if (user && user.toLowerCase() === VALID_EMAIL.toLowerCase()) {
                 showDashboard();

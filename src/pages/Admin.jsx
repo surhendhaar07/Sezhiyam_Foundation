@@ -211,6 +211,21 @@ export default function Admin({ onBackToPublic }) {
     setIsAuthenticated(false);
   };
 
+  // Helper for parsing numbers from strings like "1,200", "₹2,50,000", "1,200+ Beneficiaries"
+  const parseCleanNumber = (val) => {
+    if (!val) return 0;
+    const cleaned = String(val).replace(/[^0-9]/g, '');
+    const parsed = parseInt(cleaned, 10);
+    return isNaN(parsed) ? 0 : parsed;
+  };
+
+  const totalBeneficiaries = projects.reduce((acc, p) => acc + parseCleanNumber(p.beneficiaries), 0) +
+    nalamList.reduce((acc, n) => acc + parseCleanNumber(n.screenings || n.beneficiaries), 0);
+
+  const totalFunds = projects.reduce((acc, p) => acc + parseCleanNumber(p.fundsUsed), 0);
+  const ongoingProjects = projects.filter(p => (p.status || '').toLowerCase() === 'ongoing').length;
+  const completedProjects = projects.filter(p => (p.status || '').toLowerCase() === 'completed').length;
+
   // Generic Save Handlers
   const saveProject = async (e) => {
     e.preventDefault();
@@ -436,6 +451,7 @@ export default function Admin({ onBackToPublic }) {
 
             <nav className="space-y-1.5">
               {[
+                { key: 'overview', label: 'Overview', icon: 'fas fa-border-all' },
                 { key: 'projects', label: 'Projects', icon: 'far fa-folder-open' },
                 { key: 'nalam', label: 'NALAM', icon: 'far fa-heart' },
                 { key: 'team', label: 'Team', icon: 'far fa-user' },
@@ -472,6 +488,142 @@ export default function Admin({ onBackToPublic }) {
 
         {/* Content Pane */}
         <section className="flex-1 w-full min-w-0 space-y-6">
+          {/* TAB: OVERVIEW */}
+          {activeTab === 'overview' && (
+            <div className="space-y-6">
+              <div>
+                <h1 className="text-3xl font-bold text-brand-darkGreen tracking-tight">Executive Overview</h1>
+                <p className="text-sm font-medium text-gray-500 mt-0.5">Real-time indicators across Sezhiyam Foundation initiatives.</p>
+              </div>
+
+              {/* 4 Metric Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div className="bg-white rounded-3xl border border-gray-200/80 p-6 shadow-sm space-y-2">
+                  <div className="flex items-center justify-between text-gray-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-gray-500">Total Beneficiaries</span>
+                    <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center">
+                      <i className="fas fa-users text-sm"></i>
+                    </div>
+                  </div>
+                  <div className="text-3xl font-bold text-gray-900">{totalBeneficiaries.toLocaleString('en-IN')}</div>
+                  <p className="text-xs text-emerald-700 font-semibold flex items-center gap-1">
+                    <i className="fas fa-arrow-trend-up"></i> {projects.length} Projects • {nalamList.length} NALAM Editions
+                  </p>
+                </div>
+
+                <div className="bg-white rounded-3xl border border-gray-200/80 p-6 shadow-sm space-y-2">
+                  <div className="flex items-center justify-between text-gray-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-gray-500">Funds Deployed</span>
+                    <div className="w-9 h-9 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
+                      <i className="fas fa-indian-rupee-sign text-sm"></i>
+                    </div>
+                  </div>
+                  <div className="text-3xl font-bold text-gray-900">₹{totalFunds.toLocaleString('en-IN')}</div>
+                  <p className="text-xs text-gray-500">{projects.length} funded community initiatives</p>
+                </div>
+
+                <div className="bg-white rounded-3xl border border-gray-200/80 p-6 shadow-sm space-y-2">
+                  <div className="flex items-center justify-between text-gray-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-gray-500">Active Initiatives</span>
+                    <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                      <i className="fas fa-hand-holding-heart text-sm"></i>
+                    </div>
+                  </div>
+                  <div className="text-3xl font-bold text-gray-900">{projects.length} Projects</div>
+                  <p className="text-xs text-blue-700 font-semibold">{ongoingProjects} Ongoing • {completedProjects} Completed</p>
+                </div>
+
+                <div className="bg-white rounded-3xl border border-gray-200/80 p-6 shadow-sm space-y-2">
+                  <div className="flex items-center justify-between text-gray-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-gray-500">Active Volunteers</span>
+                    <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                      <i className="fas fa-people-carry-box text-sm"></i>
+                    </div>
+                  </div>
+                  <div className="text-3xl font-bold text-gray-900">{80 + team.length}+</div>
+                  <p className="text-xs text-purple-700 font-semibold">Tamil Nadu Network</p>
+                </div>
+              </div>
+
+              {/* Recent Activity & Quick Tools */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="lg:col-span-2 bg-white rounded-3xl border border-gray-200/80 p-6 shadow-sm space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-base font-bold text-gray-900">Recent Milestones & Field Operations</h3>
+                    <button onClick={() => setActiveTab('projects')} className="text-xs font-bold text-emerald-800 hover:underline">
+                      View Projects
+                    </button>
+                  </div>
+                  <div className="space-y-3">
+                    {[
+                      ...projects.map(p => ({
+                        type: 'project',
+                        title: p.fullTitle || p.title,
+                        desc: `${p.beneficiaries || '1,000'} people supported (${p.fundsUsed || 'Funded'}).`,
+                        date: p.date || 'Recent',
+                        wing: p.category || 'Ground Project',
+                        status: p.status || 'Ongoing'
+                      })),
+                      ...nalamList.map(n => ({
+                        type: 'nalam',
+                        title: n.title,
+                        desc: n.desc ? (n.desc.length > 100 ? n.desc.slice(0, 100) + '...' : n.desc) : 'NALAM Welfare Event',
+                        date: 'Active',
+                        wing: 'NALAM Fest',
+                        status: n.status || 'Active'
+                      }))
+                    ].slice(0, 4).map((item, idx) => (
+                      <div key={idx} className="flex items-start gap-4 p-3.5 rounded-2xl bg-gray-50 border border-gray-100 hover:border-gray-200 transition">
+                        <div className={`w-10 h-10 rounded-xl ${item.type === 'nalam' ? 'bg-rose-50 text-rose-600' : 'bg-emerald-100 text-emerald-800'} flex items-center justify-center shrink-0 text-sm`}>
+                          <i className={`fas ${item.type === 'nalam' ? 'fa-heart' : 'fa-folder-open'}`}></i>
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="text-sm font-bold text-gray-900 truncate">{item.title}</h4>
+                          <p className="text-xs text-gray-500 line-clamp-1 mt-0.5">{item.desc}</p>
+                          <span className="text-[10px] text-gray-400 mt-1 block">{item.date} • {item.wing}</span>
+                        </div>
+                        <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0 ${
+                          item.status === 'Ongoing' || item.status === 'Active'
+                            ? 'text-orange-600 bg-orange-50 border border-orange-200/60'
+                            : 'text-emerald-700 bg-emerald-50 border border-emerald-200/60'
+                        }`}>
+                          {item.status}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-3xl border border-gray-200/80 p-6 shadow-sm space-y-4">
+                  <h3 className="text-base font-bold text-gray-900">Quick Administrator Tools</h3>
+                  <div className="space-y-2.5">
+                    <button
+                      onClick={() => setActiveTab('projects')}
+                      className="w-full text-left p-3 rounded-2xl border border-gray-200 hover:border-emerald-600 hover:bg-emerald-50/40 transition flex items-center justify-between text-sm font-semibold text-gray-800"
+                    >
+                      <span>Manage Projects</span>
+                      <i className="fas fa-arrow-right text-xs text-emerald-700"></i>
+                    </button>
+                    <button
+                      onClick={() => setActiveTab('nalam')}
+                      className="w-full text-left p-3 rounded-2xl border border-gray-200 hover:border-emerald-600 hover:bg-emerald-50/40 transition flex items-center justify-between text-sm font-semibold text-gray-800"
+                    >
+                      <span>Manage NALAM Editions</span>
+                      <i className="fas fa-arrow-right text-xs text-emerald-700"></i>
+                    </button>
+                    <button
+                      onClick={() => setActiveTab('enquiries')}
+                      className="w-full text-left p-3 rounded-2xl border border-gray-200 hover:border-emerald-600 hover:bg-emerald-50/40 transition flex items-center justify-between text-sm font-semibold text-gray-800"
+                    >
+                      <span>Review Volunteer Enquiries</span>
+                      <i className="fas fa-arrow-right text-xs text-emerald-700"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* TAB: PROJECTS */}
           {activeTab === 'projects' && (
             <div className="space-y-6">

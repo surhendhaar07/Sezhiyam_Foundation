@@ -1,18 +1,16 @@
 [
   {
-    "screenings": "1,200 Screenings",
-    "desc": "Integrated medical consultation, pediatric wellness checks, eye examinations, and traditional cultural arts integration for 1,200+ local families.",
-    "doctors": "24 Doctors",
-    "img": "images/uploads/nalam-01.png",
     "title": "NALAM Fest 2025",
-    "status": "Active"
+    "status": "Active",
+    "img": "images/uploads/nalam-01.png",
+    "desc": "Integrated community fest celebrating holistic wellness, youth empowerment workshops, and traditional cultural joy-sharing for 1,200+ local families.",
+    "screenings": "1,200+ Beneficiaries"
   },
   {
-    "screenings": "850 Screenings",
-    "desc": "Inaugural edition in Tambaram celebrating holistic health, nutrition workshops, mental wellness counseling, and senior citizen aid.",
-    "doctors": "18 Doctors",
-    "img": "images/uploads/nalam-02.png",
     "title": "NALAM Fest 2024 (Inaugural)",
-    "status": "Completed"
+    "status": "Completed",
+    "img": "images/uploads/nalam-02.png",
+    "desc": "Inaugural edition in Tambaram celebrating holistic community welfare, skill workshops, educational counseling, and senior citizen aid.",
+    "screenings": "850+ Beneficiaries"
   }
 ]

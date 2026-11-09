@@ -983,21 +983,14 @@
 
                 <div class="space-y-1">
                     <label class="block font-bold uppercase text-gray-700">Description <span class="text-red-500">*</span></label>
-                    <textarea id="nalamDesc" required rows="3" placeholder="Describe the health initiatives, target beneficiaries, cultural activities..."
+                    <textarea id="nalamDesc" required rows="3" placeholder="Describe the community initiatives, welfare drives, target beneficiaries, joy-sharing activities..."
                         class="w-full p-3 rounded-xl border border-gray-300 text-sm"></textarea>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="space-y-1">
-                        <label class="block font-bold uppercase text-gray-700">Doctors Involved</label>
-                        <input type="text" id="nalamDoctors" placeholder="e.g. 24 Doctors"
-                            class="w-full p-3 rounded-xl border border-gray-300 text-sm">
-                    </div>
-                    <div class="space-y-1">
-                        <label class="block font-bold uppercase text-gray-700">Screenings / Beneficiaries</label>
-                        <input type="text" id="nalamScreenings" placeholder="e.g. 1,200 Screenings"
-                            class="w-full p-3 rounded-xl border border-gray-300 text-sm">
-                    </div>
+                <div class="space-y-1">
+                    <label class="block font-bold uppercase text-gray-700">Beneficiaries / Participants</label>
+                    <input type="text" id="nalamScreenings" placeholder="e.g. 1,200+ Beneficiaries"
+                        class="w-full p-3 rounded-xl border border-gray-300 text-sm">
                 </div>
 
                 <div class="pt-4 flex items-center justify-end gap-3 border-t border-gray-100">
@@ -1275,17 +1268,15 @@
                 title: 'NALAM Fest 2025',
                 status: 'Active',
                 img: 'images/uploads/nalam-01.png',
-                desc: 'Integrated medical consultation, pediatric wellness checks, eye examinations, and traditional cultural arts integration for 1,200+ local families.',
-                doctors: '24 Doctors',
-                screenings: '1,200 Screenings'
+                desc: 'Integrated community fest celebrating holistic wellness, youth empowerment workshops, and traditional cultural joy-sharing for 1,200+ local families.',
+                screenings: '1,200+ Beneficiaries'
             },
             {
                 title: 'NALAM Fest 2024 (Inaugural)',
                 status: 'Completed',
                 img: 'images/uploads/nalam-02.png',
-                desc: 'Inaugural edition in Tambaram celebrating holistic health, nutrition workshops, mental wellness counseling, and senior citizen aid.',
-                doctors: '18 Doctors',
-                screenings: '850 Screenings'
+                desc: 'Inaugural edition in Tambaram celebrating holistic community welfare, skill workshops, educational counseling, and senior citizen aid.',
+                screenings: '850+ Beneficiaries'
             }
         ];
 
@@ -1792,8 +1783,7 @@
                         </div>
                         <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
                             <div class="flex items-center gap-3 font-semibold">
-                                ${item.doctors ? `<span><i class="fas fa-user-doctor text-emerald-700 mr-1"></i> ${item.doctors}</span>` : ''}
-                                ${item.screenings ? `<span><i class="fas fa-heart-pulse text-rose-600 mr-1"></i> ${item.screenings}</span>` : ''}
+                                ${item.screenings ? `<span><i class="fas fa-users text-emerald-700 mr-1.5"></i> ${item.screenings}</span>` : ''}
                             </div>
                             <div class="flex items-center gap-2">
                                 <button type="button" onclick="openEditNalamModal(${idx})" class="p-1.5 text-gray-500 hover:text-emerald-800 transition" title="Edit Edition">
@@ -1817,8 +1807,7 @@
             document.getElementById('nalamImg').value = 'images/uploads/nalam-01.png';
             setDropzoneImage('nalam', 'images/uploads/nalam-01.png');
             document.getElementById('nalamDesc').value = '';
-            document.getElementById('nalamDoctors').value = '20 Doctors';
-            document.getElementById('nalamScreenings').value = '1,000 Screenings';
+            document.getElementById('nalamScreenings').value = '1,200+ Beneficiaries';
             document.getElementById('nalamModal').classList.remove('hidden');
         }
 
@@ -1833,7 +1822,6 @@
             document.getElementById('nalamImg').value = imgVal;
             setDropzoneImage('nalam', imgVal);
             document.getElementById('nalamDesc').value = item.desc;
-            document.getElementById('nalamDoctors').value = item.doctors || '';
             document.getElementById('nalamScreenings').value = item.screenings || '';
             document.getElementById('nalamModal').classList.remove('hidden');
         }
@@ -1850,7 +1838,6 @@
                 status: document.getElementById('nalamStatus').value,
                 img: document.getElementById('nalamImg').value,
                 desc: document.getElementById('nalamDesc').value.trim(),
-                doctors: document.getElementById('nalamDoctors').value.trim(),
                 screenings: document.getElementById('nalamScreenings').value.trim()
             };
 

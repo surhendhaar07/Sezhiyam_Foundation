@@ -173,11 +173,11 @@ export default function Home({ onNavigateAdmin }) {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="space-y-3">
               <span className="inline-block px-3 py-1 rounded-full bg-forest-800 border border-gold-400/40 text-gold-400 text-xs font-bold uppercase tracking-wider">
-                FLAGSHIP HEALTH FESTIVAL
+                FLAGSHIP COMMUNITY INITIATIVE
               </span>
               <h2 className="text-3xl sm:text-5xl font-bold font-serif text-white">NALAM Community Welfare</h2>
               <p className="text-cream-200 text-sm max-w-2xl">
-                Integrated medical consultations, free prescription medications, and essential provision kit distributions.
+                Special welfare drives, festival celebration initiatives, essential provision kits, and community empowerment.
               </p>
             </div>
 
@@ -195,8 +195,7 @@ export default function Home({ onNavigateAdmin }) {
                     <p className="text-xs text-cream-200 leading-relaxed">{n.desc}</p>
                   </div>
                   <div className="pt-3 border-t border-forest-700/60 flex items-center gap-6 text-xs text-gold-300 font-semibold">
-                    {n.doctors && <span><i className="fas fa-user-doctor mr-1"></i> {n.doctors}</span>}
-                    {n.screenings && <span><i className="fas fa-heart-pulse mr-1"></i> {n.screenings}</span>}
+                    {n.screenings && <span><i className="fas fa-users mr-1.5"></i> {n.screenings}</span>}
                   </div>
                 </div>
               ))}

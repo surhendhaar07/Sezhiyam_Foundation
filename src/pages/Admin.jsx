@@ -324,8 +324,7 @@ export default function Admin({ onBackToPublic }) {
       status: formData.status || 'Active',
       img: formData.img || 'images/uploads/nalam-01.png',
       desc: formData.desc || '',
-      doctors: formData.doctors || '20 Doctors',
-      screenings: formData.screenings || '1,000 Screenings'
+      screenings: formData.screenings || '1,200+ Beneficiaries'
     };
 
     if (editingIndex >= 0) {
@@ -623,8 +622,7 @@ export default function Admin({ onBackToPublic }) {
                       title: 'NALAM Fest 2026',
                       status: 'Active',
                       img: 'images/uploads/nalam-01.png',
-                      doctors: '25 Doctors',
-                      screenings: '1,500 Screenings'
+                      screenings: '1,200+ Beneficiaries'
                     });
                     setModalType('nalam');
                   }}
@@ -648,7 +646,7 @@ export default function Admin({ onBackToPublic }) {
                       <p className="text-xs text-gray-600 leading-relaxed">{n.desc}</p>
                     </div>
                     <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-                      <span><i className="fas fa-user-doctor text-emerald-700 mr-1"></i> {n.doctors}</span>
+                      <span><i className="fas fa-users text-emerald-700 mr-1.5"></i> {n.screenings || '1,200+ Beneficiaries'}</span>
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => {
@@ -944,6 +942,17 @@ export default function Admin({ onBackToPublic }) {
                   onChange={(e) => setFormData({ ...formData, desc: e.target.value })}
                   className="w-full p-3 rounded-xl border border-gray-300 text-sm"
                 ></textarea>
+              </div>
+
+              <div className="space-y-1">
+                <label className="block uppercase text-gray-700 font-bold">Beneficiaries / Participants</label>
+                <input
+                  type="text"
+                  placeholder="e.g. 1,200+ Beneficiaries"
+                  value={formData.screenings || ''}
+                  onChange={(e) => setFormData({ ...formData, screenings: e.target.value })}
+                  className="w-full p-3 rounded-xl border border-gray-300 text-sm"
+                />
               </div>
 
               <ImageDropzone

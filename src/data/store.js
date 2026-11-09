@@ -90,8 +90,7 @@ export const DEFAULT_NALAM = [
     status: 'Active',
     img: 'images/uploads/nalam-01.png',
     desc: 'Diwali special initiative in Tambaram supporting over 120 beneficiaries through comprehensive welfare distributions and joy-sharing activities.',
-    doctors: '24 Doctors',
-    screenings: '1,200 Screenings',
+    screenings: '1,200+ Beneficiaries',
     items: ['Food', 'Ration Kits', 'Clothes', 'Slippers', 'Sweets', 'Crackers', 'Games']
   },
   {
@@ -101,8 +100,7 @@ export const DEFAULT_NALAM = [
     status: 'Completed',
     img: 'images/uploads/nalam-02.png',
     desc: 'Pongal special community welfare initiative organized at Sriperumbudur where 40 families received full provision kits along with fresh food and community activities.',
-    doctors: '18 Doctors',
-    screenings: '850 Screenings',
+    screenings: '850+ Beneficiaries',
     items: ['Rice', 'Wheat Flour', 'Cooking Oil', 'Dal', 'Rava', 'Sugarcane', 'Fresh Food', 'Community Activities']
   }
 ];

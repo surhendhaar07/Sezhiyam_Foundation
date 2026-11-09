@@ -1,0 +1,21 @@
+{
+  "name": "sezhiyam-foundation",
+  "version": "1.0.0",
+  "description": "Sezhiyam Foundation - Official Social Impact Organization Website",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "serve": "npx -y serve . -p 3000",
+    "build": "echo \"Static site ready for deployment\""
+  },
+  "keywords": [
+    "sezhiyam-foundation",
+    "ngo",
+    "tamil-nadu",
+    "social-impact",
+    "tailwind"
+  ],
+  "author": "Sezhiyam Foundation",
+  "license": "ISC"
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "number": "01",
+    "name": "Tambaram & Chennai HQ",
+    "status": "Primary Hub",
+    "desc": "Registered Office, Volunteer coordination hub, Central supplies depot, and slum welfare projects."
+  },
+  {
+    "number": "02",
+    "name": "Kanchipuram & Tiruvallur",
+    "status": "Field Operations",
+    "desc": "Rural education drives, community water purification installations, and periodic medical screening camps."
+  },
+  {
+    "number": "03",
+    "name": "Madurai & Kallikudi",
+    "status": "Active Extension",
+    "desc": "Village environmental afforestation projects, student kits distribution, and livelihood support."
+  }
+]

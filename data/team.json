@@ -1,0 +1,50 @@
+[
+  {
+    "img": "images/uploads/team-rubeswaran.jpg",
+    "badge": "Core Leadership",
+    "name": "Rubeswaran",
+    "role": "Founder & President"
+  },
+  {
+    "img": "images/uploads/team-priyadarshini.jpg",
+    "badge": "Core Leadership",
+    "name": "Priyadarshini",
+    "role": "Co-Founder & VP"
+  },
+  {
+    "img": "images/uploads/team-jobel.jpg",
+    "badge": "Core Leadership",
+    "name": "Jobel",
+    "role": "General Secretary"
+  },
+  {
+    "img": "images/uploads/team-surhendhaar.jpg",
+    "badge": "Core Leadership",
+    "name": "Surhendhaar",
+    "role": "Executive Director"
+  },
+  {
+    "img": "images/uploads/team-thineshwar.jpg",
+    "badge": "Core Leadership",
+    "name": "Thineshwar",
+    "role": "Joint Secretary"
+  },
+  {
+    "img": "images/uploads/team-manish.jpg",
+    "badge": "Core Leadership",
+    "name": "Manish Kumar",
+    "role": "Head of Operations"
+  },
+  {
+    "img": "images/uploads/team-jitesh.jpg",
+    "badge": "Core Leadership",
+    "name": "Jitesh",
+    "role": "PRO & Media"
+  },
+  {
+    "img": "images/uploads/team-vimal.jpg",
+    "badge": "Core Leadership",
+    "name": "Vimal",
+    "role": "Field Coordinator"
+  }
+]

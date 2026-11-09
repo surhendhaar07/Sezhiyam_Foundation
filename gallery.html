@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact Gallery | Sezhiyam Foundation</title>
+    <meta name="description"
+        content="Explore photographic moments and documented initiatives from Sezhiyam Foundation's journey serving communities across Tamil Nadu.">
+    <link rel="canonical" href="https://sezhiyam-foundation.web.app/gallery.html">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sezhiyam-foundation.web.app/gallery.html">
+    <meta property="og:title" content="Impact Gallery | Sezhiyam Foundation">
+    <meta property="og:description"
+        content="Explore photographic moments and documented initiatives from Sezhiyam Foundation's journey serving communities across Tamil Nadu.">
+    <meta property="og:image" content="https://sezhiyam-foundation.web.app/images/uploads/about.jpg">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            50: '#F2FAF4',
+                            100: '#E2F3E7',
+                            200: '#C5E7D0',
+                            300: '#9DD7B2',
+                            400: '#6FC190',
+                            500: '#48A870',
+                            600: '#348A57',
+                            700: '#2D6A4F',
+                            800: '#1B4332',
+                            900: '#133024',
+                            950: '#0A1B14',
+                        },
+                        cream: {
+                            50: '#FDFCF9',
+                            100: '#FAF8F5',
+                            200: '#F3EFEA',
+                            300: '#E8E2D9',
+                            400: '#D6CFC3',
+                        },
+                        gold: {
+                            50: '#FDFCF7',
+                            100: '#FAF6EE',
+                            200: '#F4EAD3',
+                            300: '#EAD5A5',
+                            400: '#DDBD6F',
+                            500: '#D4AF37',
+                            600: '#C59B27',
+                            700: '#9B7718',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        heading: ['Playfair Display', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css?v=3.0">
+
+    <!-- Razorpay Checkout SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body
+    class="font-sans text-forest-950 bg-[#FAF8F5] antialiased selection:bg-forest-700 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Sticky Navigation Header -->
+    <header
+        class="sticky top-0 z-40 bg-[#133024] backdrop-blur-md border-b border-[#1B4332] transition-all duration-300 shadow-md"
+        id="navbar" style="background-color: #133024;">
+        <div id="scrollProgressBar"></div>
+        <div
+            class="max-w-[1500px] w-full mx-auto px-3 sm:px-5 lg:px-6 xl:px-8 h-20 flex items-center justify-between gap-2 lg:gap-3 xl:gap-4">
+
+            <!-- 1. LEFT: Brand Logo (Untouched Logo) -->
+            <div class="flex items-center shrink-0">
+                <a href="index.html#hero" class="flex items-center gap-2 lg:gap-2.5 group">
+                    <div
+                        class="w-9 h-9 sm:w-10 sm:h-10 lg:w-9 lg:h-9 xl:w-10 xl:h-10 2xl:w-11 2xl:h-11 rounded-xl bg-forest-50 p-1 flex items-center justify-center border border-forest-200 group-hover:border-forest-600 transition duration-300 shrink-0 shadow-sm">
+                        <img src="images/logo.png" alt="Sezhiyam Foundation Logo" class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <span
+                            class="text-base lg:text-[15px] xl:text-lg 2xl:text-xl font-bold font-serif text-white tracking-tight block leading-none">SEZHIYAM</span>
+                        <span
+                            class="text-[8px] lg:text-[7.5px] xl:text-[8.5px] 2xl:text-[9.5px] font-bold tracking-[0.2em] text-gold-400 uppercase block mt-0.5">Foundation</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 2. CENTER: All 10 Navigation Links (Gold text) -->
+            <nav class="hidden lg:flex items-center justify-center flex-1 mx-1 xl:mx-3 2xl:mx-5 min-w-0">
+                <div
+                    class="flex items-center gap-0.5 xl:gap-1.5 2xl:gap-3 font-bold uppercase text-gold-400 shrink-0">
+                    <a href="index.html#hero" class="nav-link">Home</a>
+                    <a href="index.html#about" class="nav-link">About</a>
+                    <a href="index.html#reach" class="nav-link">Where We Work</a>
+                    <a href="index.html#timeline" class="nav-link">Timeline</a>
+                    <a href="index.html#impact" class="nav-link">Journey & Impact</a>
+                    <a href="gallery.html" class="nav-link active">Gallery</a>
+                    <a href="index.html#wings" class="nav-link">Wings</a>
+                    <a href="index.html#team" class="nav-link">Team</a>
+                    <a href="index.html#nalam" class="nav-link">NALAM</a>
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </div>
+            </nav>
+
+            <!-- 3. RIGHT: DONATE NOW CTA -->
+            <div class="hidden lg:flex items-center shrink-0">
+                <button type="button" id="desktopDonateBtn" onclick="openDonationModal(event)"
+                    class="px-3.5 xl:px-4.5 2xl:px-5 py-2 xl:py-2.2 2xl:py-2.5 rounded-full bg-forest-800 hover:bg-forest-700 text-gold-400 text-[11px] xl:text-xs font-bold uppercase tracking-wider shadow-md hover:shadow-lg transition transform active:scale-95 flex items-center gap-1.5 xl:gap-2 border-2 border-gold-500 cursor-pointer whitespace-nowrap">
+                    <i class="fas fa-heart text-rose-500 text-xs"></i> <span>Donate Now</span>
+                </button>
+            </div>
+
+            <!-- Mobile / Tablet Hamburger Toggle (< lg screens) -->
+            <button id="mobileMenuBtn"
+                class="lg:hidden p-2.5 rounded-xl text-gold-400 hover:bg-forest-800 transition focus:outline-none"
+                aria-label="Toggle Navigation Menu">
+                <i class="fas fa-bars text-xl" id="menuIcon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobileDrawer"
+            class="hidden lg:hidden border-t border-forest-800 bg-[#133024] backdrop-blur-lg px-6 pt-4 pb-6 space-y-3 shadow-xl">
+            <a href="index.html#hero"
+                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Home</a>
+            <a href="index.html#about"
+                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">About
+                Us</a>
+            <a href="index.html#reach"
+                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Where We
+                Work</a>
+            <a href="index.html#timeline"
+                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Timeline</a>
+            <a href="index.html#impact"
+                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Journey
+                & Impact</a>
+            <a href="gallery.html"
+                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800 active">Gallery</a>
+            <a href="index.html#wings"
+                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Wings</a>
+            <a href="index.html#team"
+                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Team</a>
+            <a href="index.html#nalam"
+                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">NALAM</a>
+            <a href="index.html#contact"
+                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Contact</a>
+            <div class="pt-4">
+                <button type="button" id="mobileDonateBtn" onclick="closeMobileDrawer(); openDonationModal(event);"
+                    class="w-full py-3 rounded-full bg-forest-800 hover:bg-forest-700 text-white font-bold text-center flex items-center justify-center gap-2 shadow-md uppercase text-xs tracking-wider border border-forest-700 cursor-pointer">
+                    <i class="fas fa-heart text-rose-500"></i> Donate Now
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- ================= GALLERY HERO HEADER ================= -->
+        <section
+            class="relative py-12 sm:py-16 bg-gradient-to-b from-white to-[#FAF8F5] border-b border-cream-300 overflow-hidden">
+            <!-- Subtle Ambient Luxury Lighting -->
+            <div
+                class="absolute -top-20 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-b from-forest-200/20 via-gold-200/15 to-transparent rounded-full blur-3xl pointer-events-none -z-0">
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 relative z-10">
+                <div class="flex items-center justify-center gap-2">
+                    <span class="ngo-badge-forest"><i class="fas fa-images text-xs"></i> Visual Archive</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold font-serif text-forest-950 tracking-tight">OUR
+                    IMPACT GALLERY</h1>
+
+                <p class="text-forest-800/85 text-base sm:text-lg max-w-2xl mx-auto font-normal">
+                    Explore moments from our journey and the communities we have served.
+                </p>
+
+                <div class="pt-2">
+                    <a href="index.html#impact"
+                        class="inline-flex items-center gap-2 text-xs font-bold text-forest-800 hover:text-forest-950 uppercase tracking-wider bg-white px-5 py-2.5 rounded-full border border-cream-300 shadow-sm hover:shadow transition">
+                        <i class="fas fa-arrow-left text-gold-600"></i> Back to Homepage
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= GALLERY FILTER & GRID SECTION ================= -->
+        <section class="py-12 sm:py-16 lg:py-20 bg-[#FAF8F5] min-h-[60vh]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+                <!-- Category Filters -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                    <button class="gallery-tab-btn active" data-filter="all">ALL (15)</button>
+                    <button class="gallery-tab-btn" data-filter="education">EDUCATION</button>
+                    <button class="gallery-tab-btn" data-filter="food">FOOD RELIEF</button>
+                    <button class="gallery-tab-btn" data-filter="community">COMMUNITY</button>
+                    <button class="gallery-tab-btn" data-filter="medical">MEDICAL</button>
+                    <button class="gallery-tab-btn" data-filter="environment">ENVIRONMENT</button>
+                    <button class="gallery-tab-btn" data-filter="nalam">NALAM</button>
+                </div>
+
+                <!-- Live Gallery Search Filter -->
+                <div class="max-w-md mx-auto relative">
+                    <input type="text" id="impactSearchInput"
+                        placeholder="🔍 Search gallery by title or location (e.g., Orphanage, Tambaram)..."
+                        class="w-full px-5 py-3 rounded-full bg-white border border-cream-400 text-forest-900 text-xs font-semibold shadow-sm focus:outline-none focus:border-forest-600 transition">
+                </div>
+
+                <!-- Gallery Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="galleryGrid">
+                    <!-- Activity 01: Orphanage Visit -->
+                    <div class="gallery-item-card activity-card group" data-category="community"
+                        onclick="handleEventCardClick(event, '01 Orphanage Visit', 'Good Life Centre Orphanage, Mannivakkam', '04/08/2024', 'Special dinner and recreational engagement bringing joy and warmth to children at Good Life Centre Orphanage, Mannivakkam.', 0)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="impact-01">
+                            <img src="images/uploads/impact-01.png" alt="Orphanage Visit"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="impact-01" data-original-src="images/uploads/impact-01.png"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-hands-holding-child text-xs"></i> Community Care</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 04/08/2024</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">01
+                                        • 2024</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    Orphanage Visit</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">Good Life Centre Orphanage, Mannivakkam</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">Special
+                                    dinner and recreational engagement bringing joy and warmth to children at Good Life
+                                    Centre Orphanage, Mannivakkam.</p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity 02: Distribution of Essentials -->
+                    <div class="gallery-item-card activity-card group" data-category="community"
+                        onclick="handleEventCardClick(event, '02 Distribution of Essentials', 'Thiruvenkaranai, Kanchipuram District', '05/08/2024', 'Vital groceries, rice, wheat flour, rava, and cooking oil distributed to village families in Thiruvenkaranai.', 1)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="impact-04">
+                            <img src="images/uploads/impact-04.jpg" alt="Distribution of Essentials"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="impact-04" data-original-src="images/uploads/impact-04.jpg"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-box-open text-xs"></i> Community Care</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 05/08/2024</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">02
+                                        • 2024</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    Distribution of Essentials</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">Thiruvenkaranai, Kanchipuram District</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">Vital
+                                    groceries, rice, wheat flour, rava, and cooking oil distributed to village families
+                                    in Thiruvenkaranai.</p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity 03: Roadside Food Drive -->
+                    <div class="gallery-item-card activity-card group" data-category="food"
+                        onclick="handleEventCardClick(event, '03 Roadside Food Drive', 'Tambaram', '14/09/2024', 'Freshly prepared meal packets and comfort provided to those living on the streets in Tambaram.', 2)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="impact-02">
+                            <img src="images/uploads/impact-02.png" alt="Roadside Food Drive"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="impact-02" data-original-src="images/uploads/impact-02.png"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-bowl-rice text-xs"></i> Food Relief</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 14/09/2024</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">03
+                                        • 2024</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    Roadside Food Drive</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">Tambaram</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">Freshly
+                                    prepared meal packets and comfort provided to those living on the streets in
+                                    Tambaram.</p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity 04: Fizz Event with Rotaract Club -->
+                    <div class="gallery-item-card activity-card group" data-category="education"
+                        onclick="handleEventCardClick(event, '04 Fizz Event with Rotaract Club', 'Good Shepherd School, Nungambakkam', '22/09/2024', 'Youth educational awareness drive in collaboration with Rotaract Club of Madras.', 3)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="impact-03">
+                            <img src="images/uploads/impact-03.jpg" alt="Fizz Event with Rotaract Club"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="impact-03" data-original-src="images/uploads/impact-03.jpg"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-graduation-cap text-xs"></i> Education</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 22/09/2024</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">04
+                                        • 2024</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    Fizz Event with Rotaract Club</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">Good Shepherd School, Nungambakkam</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">Youth
+                                    educational awareness drive in collaboration with Rotaract Club of Madras.</p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity 05: Diwali Celebration -->
+                    <div class="gallery-item-card activity-card group" data-category="community"
+                        onclick="handleEventCardClick(event, '05 Diwali Celebration', 'Pallavaram Slums', '31/10/2024', 'In partnership with Seyal Foundation, celebrated Diwali with residents of Pallavaram Slums distributing essential supplies and sweets.', 4)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="impact-05">
+                            <img src="images/uploads/impact-05.png" alt="Diwali Celebration"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="impact-05" data-original-src="images/uploads/impact-05.png"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-star text-xs"></i> Community Welfare</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 31/10/2024</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">05
+                                        • 2024</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    Diwali Celebration</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">Pallavaram Slums</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">In
+                                    partnership with Seyal Foundation, celebrated Diwali with residents of Pallavaram
+                                    Slums distributing essential supplies and sweets.</p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity 06: Pre-New Year Celebration -->
+                    <div class="gallery-item-card activity-card group" data-category="community"
+                        onclick="handleEventCardClick(event, '06 Pre-New Year Celebration', 'St. Francis Orphanage, Kaliyanoor', '28/12/2024', 'New dresses, bed sheets, rice, and essentials bringing smiles and hope for the year ahead.', 5)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="impact-07">
+                            <img src="images/uploads/impact-07.jpg" alt="Pre-New Year Celebration"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="impact-07" data-original-src="images/uploads/impact-07.jpg"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-cake-candles text-xs"></i> Community Care</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 28/12/2024</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">06
+                                        • 2024</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    Pre-New Year Celebration</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">St. Francis Orphanage, Kaliyanoor</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">New
+                                    dresses, bed sheets, rice, and essentials bringing smiles and hope for the year
+                                    ahead.</p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity 07: Pongal Celebration -->
+                    <div class="gallery-item-card activity-card group" data-category="nalam community"
+                        onclick="handleEventCardClick(event, '07 Pongal Celebration', 'Puligundram, Chengalpattu', '11/01/2025', 'Irular community initiative, in collaboration with Seyal Foundation — festive meals, essentials, and broomstick machine support.', 6)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="impact-08">
+                            <img src="images/uploads/impact-08.png" alt="Pongal Celebration"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="impact-08" data-original-src="images/uploads/impact-08.png"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-wheat-awn text-xs"></i> NALAM • Welfare</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 11/01/2025</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">07
+                                        • 2025</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    Pongal Celebration</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">Puligundram, Chengalpattu</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">Irular
+                                    community initiative, in collaboration with Seyal Foundation — festive meals,
+                                    essentials, and broomstick machine support.</p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity 08: Food Drive -->
+                    <div class="gallery-item-card activity-card group" data-category="food"
+                        onclick="handleEventCardClick(event, '08 Food Drive', 'Tambaram, Sanatorium, Chrompet', '16/02/2025', 'Freshly prepared idly packs and water bottles distributed across transit points in Tambaram, Sanatorium, and Chrompet.', 7)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="impact-09">
+                            <img src="images/uploads/impact-09.png" alt="Food Drive"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="impact-09" data-original-src="images/uploads/impact-09.png"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-utensils text-xs"></i> Food Relief</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 16/02/2025</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">08
+                                        • 2025</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    Food Drive</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">Tambaram, Sanatorium, Chrompet</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">Freshly
+                                    prepared idly packs and water bottles distributed across transit points in Tambaram,
+                                    Sanatorium, and Chrompet.</p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity 09: Labour Day -->
+                    <div class="gallery-item-card activity-card group" data-category="food"
+                        onclick="handleEventCardClick(event, '09 Labour Day', 'Tambaram and Sanitorium', '01/05/2025', 'Food packets, biscuits, juice, and water bottles distributed to dedicated workers honoring their hard work.', 8)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="impact-10">
+                            <img src="images/uploads/impact-10.jpg" alt="Labour Day"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="impact-10" data-original-src="images/uploads/impact-10.jpg"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-handshake-angle text-xs"></i> Food Relief</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 01/05/2025</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">09
+                                        • 2025</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    Labour Day</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">Tambaram and Sanitorium</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">Food
+                                    packets, biscuits, juice, and water bottles distributed to dedicated workers
+                                    honoring their hard work.</p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity 10: Education Support — Merlin -->
+                    <div class="gallery-item-card activity-card group" data-category="education"
+                        onclick="handleEventCardClick(event, '10 Education Support — Merlin', 'Our Lady of Health Higher Secondary School, Velankanni, Nagapattinam District', '14/06/2025', 'Student Merlin — Assistance towards 11th Standard school fees, school supplies, and learning materials.', 9)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="education-merlin">
+                            <img src="images/uploads/education-merlin.png" alt="Education Support — Merlin"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="education-merlin" data-original-src="images/uploads/education-merlin.png"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-graduation-cap text-xs"></i> Education Aid</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 14/06/2025</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">10
+                                        • 2025</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    Education Support — Merlin</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">Our Lady of Health Higher Secondary School, Velankanni,
+                                        Nagapattinam District</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">Student
+                                    Merlin — Assistance towards 11th Standard school fees, school supplies, and learning
+                                    materials.</p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity 11: Menstrual Health and Hygiene Awareness Program -->
+                    <div class="gallery-item-card activity-card group" data-category="medical"
+                        onclick="handleEventCardClick(event, '11 Menstrual Health and Hygiene Awareness Program', 'Boaz Public School, Sembakkam', '23/06/2025', 'Women’s Empowerment Wing Nangai — 200 organic sanitary pads sponsored by Mahinsure Pvt. Ltd.', 10)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="impact-11">
+                            <img src="images/uploads/impact-11.jpg" alt="Menstrual Health and Hygiene Awareness Program"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="impact-11" data-original-src="images/uploads/impact-11.jpg"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-venus text-xs"></i> Medical & Health</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 23/06/2025</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">11
+                                        • 2025</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    Menstrual Health and Hygiene Awareness Program</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">Boaz Public School, Sembakkam</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">Women’s
+                                    Empowerment Wing Nangai — 200 organic sanitary pads sponsored by Mahinsure Pvt. Ltd.
+                                </p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity 12: Old Age Home Visit -->
+                    <div class="gallery-item-card activity-card group" data-category="community"
+                        onclick="handleEventCardClick(event, '12 Old Age Home Visit', 'Akshaya Trust', '07/09/2025', 'Organization: Akshaya Trust — Warm breakfast and a joyful day spent with elders creating cherished togetherness.', 11)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="impact-12">
+                            <img src="images/uploads/impact-12.png" alt="Old Age Home Visit"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="impact-12" data-original-src="images/uploads/impact-12.png"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-heart text-xs"></i> Elder Care</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 07/09/2025</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">12
+                                        • 2025</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    Old Age Home Visit</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">Akshaya Trust</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">
+                                    Organization: Akshaya Trust — Warm breakfast and a joyful day spent with elders
+                                    creating cherished togetherness.</p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity 13: Labour Day -->
+                    <div class="gallery-item-card activity-card group" data-category="food"
+                        onclick="handleEventCardClick(event, '13 Labour Day', 'Tambaram and Sanitorium', '01/05/2026', 'Distributed food packets, water bottles, biscuits, and juice to workers at Tambaram and Sanitorium.', 12)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="impact-13">
+                            <img src="images/uploads/impact-13.png" alt="Labour Day"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="impact-13" data-original-src="images/uploads/impact-13.png"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-handshake-angle text-xs"></i> Food Relief</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 01/05/2026</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">13
+                                        • 2026</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    Labour Day</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">Tambaram and Sanitorium</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">
+                                    Distributed food packets, water bottles, biscuits, and juice to workers at Tambaram
+                                    and Sanitorium.</p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity 14: Orphanage Visit -->
+                    <div class="gallery-item-card activity-card group" data-category="community"
+                        onclick="handleEventCardClick(event, '14 Orphanage Visit', 'Good Life Center', '09/07/2026', 'Dinner, cake, and a joyful day spent with the children at Good Life Center creating moments of warmth and togetherness.', 13)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="impact-14">
+                            <img src="images/uploads/impact-14.png" alt="Orphanage Visit"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="impact-14" data-original-src="images/uploads/impact-14.png"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-hands-holding-child text-xs"></i> Community Care</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 09/07/2026</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">14
+                                        • 2026</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    Orphanage Visit</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">Good Life Center</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">Dinner,
+                                    cake, and a joyful day spent with the children at Good Life Center creating moments
+                                    of warmth and togetherness.</p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity 15: International Youth Day -->
+                    <div class="gallery-item-card activity-card group" data-category="community education"
+                        onclick="handleEventCardClick(event, '15 International Youth Day', 'Isaac Newton Hall, Sri Sairam Engineering College', '12/08/2026', 'In association with Sri Sairam Engineering College, youth leadership and social change conference.', 14)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="impact-15">
+                            <img src="images/uploads/impact-15.png" alt="International Youth Day"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="impact-15" data-original-src="images/uploads/impact-15.png"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-users text-xs"></i> Youth Leadership</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 12/08/2026</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">15
+                                        • 2026</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    International Youth Day</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">Isaac Newton Hall, Sri Sairam Engineering College</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">In
+                                    association with Sri Sairam Engineering College, youth leadership and social change
+                                    conference.</p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity 16: Education Support - B. Farhaana -->
+                    <div class="gallery-item-card activity-card group" data-category="education"
+                        onclick="handleEventCardClick(event, '16 Education Support - B. Farhaana', 'Kongu Matric Higher Secondary School, P. Velur, Namakkal District', '24/05/2026', 'Student B. Farhaana — ₹20,000 assistance towards Term-I school fees, school bag, and stationery kit for academic excellence.', 15)">
+                        <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100 photo-editable-container"
+                            data-photo-id="education-farhaana">
+                            <img src="images/uploads/education-farhaana.png" alt="Education Support - B. Farhaana"
+                                class="gallery-card-img w-full h-full object-cover main-photo-img"
+                                data-photo-id="education-farhaana"
+                                data-original-src="images/uploads/education-farhaana.png" loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span
+                                    class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5"><i
+                                        class="fas fa-magnifying-glass-plus text-gold-600"></i> View Photo</span>
+                            </div>
+                            <div class="absolute top-3 left-3 z-10">
+                                <span
+                                    class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1"><i
+                                        class="fas fa-graduation-cap text-xs"></i> Education</span>
+                            </div>
+                            <div class="absolute top-3 right-3 z-10">
+                                <span
+                                    class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm"><i
+                                        class="fas fa-calendar mr-1 text-gold-600"></i> 24/05/2026</span>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">16
+                                        • 2026</span>
+                                </div>
+                                <h3
+                                    class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">
+                                    Education Support — B. Farhaana</h3>
+                                <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5"><i
+                                        class="fas fa-location-dot text-forest-600 shrink-0"></i> <span
+                                        class="truncate">Kongu Matric Higher Secondary School, Namakkal</span></p>
+                                <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">Student
+                                    B. Farhaana — ₹20,000 assistance towards Term-I school fees, school bag, and
+                                    stationery kit for academic excellence.</p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                                <span>View Fullscreen</span>
+                                <i
+                                    class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Professional Structured Dark Foundation Footer -->
+    <footer class="bg-[#0A1B14] text-white pt-16 pb-8 border-t border-forest-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-forest-900 p-1 flex items-center justify-center shadow-md border border-forest-700 shrink-0">
+                            <img src="images/logo.png" alt="Sezhiyam Foundation Logo"
+                                class="w-full h-full object-contain">
+                        </div>
+                        <div>
+                            <span
+                                class="text-xl font-bold font-serif text-white tracking-tight block leading-none">SEZHIYAM</span>
+                            <span
+                                class="text-[9px] font-bold tracking-[0.25em] text-forest-400 uppercase block mt-1">Foundation</span>
+                        </div>
+                    </div>
+                    <p class="text-cream-300 text-xs leading-relaxed">
+                        Sezhiyam Foundation is an official social-impact organization dedicated to serving, empowering
+                        and creating brighter futures through transparent community action.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://www.instagram.com/sezhiyam_foundation/" target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-8 h-8 rounded-full bg-forest-900 border border-forest-700 text-cream-200 hover:bg-forest-700 hover:text-gold-400 flex items-center justify-center transition"
+                            aria-label="Sezhiyam Foundation on Instagram" title="Sezhiyam Foundation on Instagram">
+                            <i class="fab fa-instagram text-xs"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/sezhiyam-foundation-1bb672337/" target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-8 h-8 rounded-full bg-forest-900 border border-forest-700 text-cream-200 hover:bg-forest-700 hover:text-gold-400 flex items-center justify-center transition"
+                            aria-label="Sezhiyam Foundation on LinkedIn" title="Sezhiyam Foundation on LinkedIn">
+                            <i class="fab fa-linkedin-in text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4
+                        class="text-white font-bold text-xs uppercase tracking-wider mb-4 border-b border-forest-800 pb-2">
+                        Quick Navigation</h4>
+                    <ul class="space-y-2 text-xs text-cream-300">
+                        <li><a href="index.html#hero" class="hover:text-gold-400 transition">Home</a></li>
+                        <li><a href="index.html#about" class="hover:text-gold-400 transition">About Sezhiyam</a></li>
+                        <li><a href="index.html#impact" class="hover:text-gold-400 transition">Impact Highlights</a>
+                        </li>
+                        <li><a href="gallery.html"
+                                class="hover:text-gold-400 transition text-gold-400 font-semibold">Impact Gallery</a>
+                        </li>
+                        <li><a href="index.html#wings" class="hover:text-gold-400 transition">Our Wings</a></li>
+                        <li><a href="index.html#team" class="hover:text-gold-400 transition">Our Team</a></li>
+                        <li><a href="index.html#impact" class="hover:text-gold-400 transition">Education Support</a>
+                        </li>
+                        <li><a href="index.html#nalam" class="hover:text-gold-400 transition">NALAM Fest</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4
+                        class="text-white font-bold text-xs uppercase tracking-wider mb-4 border-b border-forest-800 pb-2">
+                        Operational Wings</h4>
+                    <ul class="space-y-2 text-xs text-cream-300">
+                        <li><a href="index.html#wings" class="hover:text-gold-400 transition">01 Education Wing</a></li>
+                        <li><a href="index.html#wings" class="hover:text-gold-400 transition">02 Women's Empowerment
+                                Wing</a></li>
+                        <li><a href="index.html#wings" class="hover:text-gold-400 transition">03 Medical & Health
+                                Wing</a></li>
+                        <li><a href="index.html#wings" class="hover:text-gold-400 transition">04 Skill Development
+                                Wing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4
+                        class="text-white font-bold text-xs uppercase tracking-wider mb-4 border-b border-forest-800 pb-2">
+                        Contact Info</h4>
+                    <ul class="space-y-2 text-xs text-cream-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-phone text-gold-400"></i> +91 63825 60775
+                        </li>
+                        <li class="flex items-center gap-2"><i class="fas fa-envelope text-gold-400"></i>
+                            sezhiyamfoundation@gmail.com</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-location-dot text-forest-400"></i> Chennai,
+                            Tamil Nadu</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Subtle Gold Divider -->
+            <div class="flex items-center justify-center">
+                <div class="gold-divider"></div>
+            </div>
+
+            <div
+                class="border-t border-forest-900/80 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-cream-400/80 gap-4">
+                <p><a href="admin.html" class="text-inherit hover:text-white transition-colors cursor-pointer" title="Sezhiyam Foundation">&copy; 2026 Sezhiyam Foundation. All Rights Reserved.</a></p>
+                <p class="text-gold-400 font-serif italic text-xs">Building a better world, together as one.</p>
+                <div class="flex items-center gap-6">
+                    <a href="index.html#hero" class="hover:text-white">Privacy & Ethics</a>
+                    <a href="index.html#hero" class="hover:text-white">Terms of Governance</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Back to Top Button -->
+    <button id="backToTopBtn" onclick="scrollToTop()"
+        class="fixed bottom-24 right-6 z-40 w-12 h-12 rounded-full bg-forest-800 text-white border border-forest-600 shadow-xl flex items-center justify-center opacity-0 pointer-events-none translate-y-10 transition-all duration-300 hover:scale-110 hover:bg-forest-700"
+        title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Enhanced Lightbox Modal with Prev/Next Navigation -->
+    <div id="lightbox"
+        class="fixed inset-0 bg-forest-950/95 backdrop-blur-md z-50 flex items-center justify-center p-4 sm:p-8 hidden">
+        <button onclick="closeLightbox()"
+            class="absolute top-6 right-6 text-white text-3xl font-bold w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition z-50 shadow-lg">&times;</button>
+
+        <button onclick="navigateLightbox(-1)"
+            class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 text-white text-xl sm:text-2xl font-bold w-12 h-12 rounded-full bg-forest-900/90 hover:bg-forest-700 hover:text-white flex items-center justify-center transition z-50 shadow-2xl border border-forest-600"
+            title="Previous Photo (Left Arrow)">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <button onclick="navigateLightbox(1)"
+            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 text-white text-xl sm:text-2xl font-bold w-12 h-12 rounded-full bg-forest-900/90 hover:bg-forest-700 hover:text-white flex items-center justify-center transition z-50 shadow-2xl border border-forest-600"
+            title="Next Photo (Right Arrow)">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="max-w-5xl w-full space-y-4 text-center px-4">
+            <div
+                class="relative max-h-[72vh] flex items-center justify-center overflow-hidden rounded-2xl border border-forest-700 shadow-2xl bg-black/60">
+                <img id="lightboxImg" src="" alt="Gallery Lightbox View"
+                    class="max-h-[72vh] max-w-full object-contain mx-auto rounded-2xl">
+            </div>
+            <div
+                class="space-y-1.5 bg-forest-900/90 p-4 rounded-2xl border border-forest-700 max-w-2xl mx-auto backdrop-blur-md shadow-2xl text-white">
+                <h3 id="lightboxTitle" class="text-white font-bold text-base sm:text-xl font-serif tracking-tight">Event
+                    Title</h3>
+                <div class="flex flex-wrap justify-center items-center gap-4 text-xs font-semibold text-cream-200">
+                    <span id="lightboxLoc"><i class="fas fa-location-dot text-gold-400 mr-1"></i> Location</span>
+                    <span id="lightboxDate"><i class="fas fa-calendar text-forest-300 mr-1"></i> Date</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PREMIUM DONATION MODAL & RAZORPAY INTEGRATION ================= -->
+    <div id="donationModal"
+        class="fixed inset-0 bg-forest-950/85 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-5 hidden overflow-y-auto">
+        <div
+            class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 relative border border-cream-300 shadow-2xl text-forest-950 overflow-hidden my-auto transition-all duration-300">
+
+            <!-- Modal Close Button -->
+            <button onclick="closeDonationModal()"
+                class="absolute top-4 sm:top-5 right-4 sm:right-5 text-forest-500 hover:text-forest-950 w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 flex items-center justify-center transition text-xl font-bold z-20 cursor-pointer"
+                aria-label="Close Donation Modal">&times;</button>
+
+            <!-- Modal Header -->
+            <div class="text-center space-y-1.5 pb-4 border-b border-cream-200 pr-6">
+                <span class="ngo-badge-forest"><i class="fas fa-heart text-rose-500"></i> Empower Communities • 80G Tax Exemption</span>
+                <h3 class="text-2xl sm:text-3xl font-bold font-serif text-forest-950 tracking-tight">
+                    Support Sezhiyam Foundation
+                </h3>
+                <p class="text-forest-800/80 text-xs sm:text-sm font-medium">
+                    Serving, empowering, and transforming lives through transparent grassroots action.
+                </p>
+
+                <!-- Navigation Tabs between Razorpay Online & Direct Bank -->
+                <div class="flex items-center justify-center gap-2 pt-2">
+                    <button type="button" id="tabDonateOnline" onclick="showDonationView('online')"
+                        class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-forest-900 text-gold-400 shadow">
+                        <i class="fas fa-credit-card text-gold-400"></i> Online (Razorpay)
+                    </button>
+                    <button type="button" id="tabDonateBank" onclick="showDonationView('bank')"
+                        class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-cream-100 text-forest-800 hover:bg-cream-200">
+                        <i class="fas fa-building-columns"></i> Bank Transfer / UPI
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= VIEW 1: RAZORPAY ONLINE DONATION FORM ================= -->
+            <div id="donationViewOnline" class="space-y-4 pt-3">
+
+                <!-- 1. Amount Details Section -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-forest-900">
+                        Select Donation Amount (INR)
+                    </label>
+
+                    <!-- Quick Preset Amount Chips -->
+                    <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                        <button type="button" onclick="setDonationPreset(500)" data-amount="500" class="donation-preset-chip">
+                            ₹500
+                        </button>
+                        <button type="button" onclick="setDonationPreset(1000)" data-amount="1000" class="donation-preset-chip active">
+                            ₹1,000
+                        </button>
+                        <button type="button" onclick="setDonationPreset(2500)" data-amount="2500" class="donation-preset-chip">
+                            ₹2,500
+                        </button>
+                        <button type="button" onclick="setDonationPreset(5000)" data-amount="5000" class="donation-preset-chip">
+                            ₹5,000
+                        </button>
+                        <button type="button" onclick="setDonationPreset(10000)" data-amount="10000" class="donation-preset-chip">
+                            ₹10,000
+                        </button>
+                    </div>
+
+                    <!-- Custom Amount Input Field with Currency Prefix -->
+                    <div class="relative flex items-center">
+                        <span class="absolute left-4 font-serif font-bold text-2xl text-forest-800 pointer-events-none">₹</span>
+                        <input type="number" id="donorAmount" min="10" step="50" value="1000" oninput="updateDonationAmountDisplay()"
+                            class="w-full pl-10 pr-4 py-3 rounded-2xl border-2 border-cream-300 focus:border-forest-700 bg-cream-50 font-serif font-bold text-2xl text-forest-950 focus:outline-none transition shadow-inner"
+                            placeholder="Enter Custom Amount">
+                    </div>
+                </div>
+
+                <!-- 2. Essential Donor Details Form -->
+                <div class="space-y-3 pt-1">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="space-y-1">
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-forest-900">
+                                Full Name <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="donorName" required placeholder="e.g. Anand Ramakrishnan"
+                                class="w-full p-2.5 rounded-xl border border-cream-300 text-xs font-medium focus:border-forest-700 focus:outline-none bg-white">
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-forest-900">
+                                Email Address <span class="text-red-500">*</span>
+                            </label>
+                            <input type="email" id="donorEmail" required placeholder="e.g. anand@gmail.com"
+                                class="w-full p-2.5 rounded-xl border border-cream-300 text-xs font-medium focus:border-forest-700 focus:outline-none bg-white">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="space-y-1">
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-forest-900">
+                                Mobile Number <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative flex items-center">
+                                <span class="absolute left-3 text-xs text-gray-500 font-bold pointer-events-none">+91</span>
+                                <input type="tel" id="donorPhone" required placeholder="9876543210" maxlength="10"
+                                    class="w-full pl-11 pr-3 p-2.5 rounded-xl border border-cream-300 text-xs font-medium focus:border-forest-700 focus:outline-none bg-white">
+                            </div>
+                        </div>
+
+                        <!-- PAN Card Details: Not compulsory as specified -->
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between">
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-forest-900">
+                                    PAN Card Details
+                                </label>
+                                <span class="text-[10px] text-gray-500 font-normal">(Optional)</span>
+                            </div>
+                            <input type="text" id="donorPan" maxlength="10" placeholder="e.g. ABCDE1234F"
+                                class="w-full p-2.5 rounded-xl border border-cream-300 text-xs font-medium uppercase focus:border-forest-700 focus:outline-none bg-white">
+                        </div>
+                    </div>
+
+                    <!-- Cause / Purpose of Contribution -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="space-y-1">
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-forest-900">
+                                Purpose of Donation
+                            </label>
+                            <select id="donorCause"
+                                class="w-full p-2.5 rounded-xl border border-cream-300 text-xs font-medium focus:border-forest-700 focus:outline-none bg-white">
+                                <option value="General Welfare & Community Action">General Welfare & Community Action (Recommended)</option>
+                                <option value="Child Education & School Kits">Child Education & School Kits</option>
+                                <option value="NALAM Healthcare & Free Medical Camps">NALAM Healthcare & Free Medical Camps</option>
+                                <option value="Elderly Food Relief & Nutrition">Elderly Food Relief & Nutrition</option>
+                                <option value="Environmental & Tree Plantation Drives">Environmental & Tree Plantation Drives</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-forest-900">
+                                City / State <span class="text-[10px] text-gray-500 font-normal">(Optional)</span>
+                            </label>
+                            <input type="text" id="donorCity" placeholder="e.g. Chennai, Tamil Nadu"
+                                class="w-full p-2.5 rounded-xl border border-cream-300 text-xs font-medium focus:border-forest-700 focus:outline-none bg-white">
+                        </div>
+                    </div>
+
+                    <!-- Anonymous Donation Checkbox -->
+                    <div class="flex items-center gap-2 pt-1">
+                        <input type="checkbox" id="donorAnonymous" class="rounded text-forest-700 focus:ring-forest-600">
+                        <label for="donorAnonymous" class="text-[11px] text-gray-600 cursor-pointer">
+                            Make this contribution anonymous on public listings
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Razorpay Gateway Security Notice -->
+                <div class="flex flex-wrap items-center justify-between text-[11px] text-gray-500 bg-cream-50 p-2.5 rounded-xl border border-cream-200 gap-2">
+                    <span class="flex items-center gap-1.5"><i class="fas fa-shield-alt text-emerald-700"></i> 256-Bit SSL Encrypted</span>
+                    <span class="flex items-center gap-1.5"><i class="fas fa-lock text-gold-600"></i> Razorpay Auto-Locked Amount</span>
+                    <span class="flex items-center gap-1.5"><i class="fas fa-file-invoice text-forest-700"></i> Instant 80G Tax Receipt</span>
+                </div>
+
+                <!-- Primary CTA: Proceed to Pay via Razorpay -->
+                <div class="pt-1">
+                    <button type="button" id="payRazorpayBtn" onclick="handleRazorpayDonation(event)"
+                        class="w-full py-3.5 px-6 rounded-2xl bg-forest-800 hover:bg-forest-700 text-gold-400 font-bold uppercase tracking-wider text-xs sm:text-sm shadow-md hover:shadow-lg transition transform active:scale-98 flex items-center justify-center gap-2 border-2 border-gold-500 cursor-pointer">
+                        <i class="fas fa-lock text-xs"></i>
+                        <span id="payBtnLabel">Proceed to Pay ₹1,000 via Razorpay</span>
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </button>
+                    <p class="text-[10px] text-gray-400 text-center mt-1.5">
+                        <i class="fas fa-info-circle"></i> The donation amount is securely locked into Razorpay and cannot be modified at checkout.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ================= VIEW 2: DIRECT BANK TRANSFER & UPI ================= -->
+            <div id="donationViewBank" class="hidden space-y-4 pt-3">
+                <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-cream-300 space-y-3 text-xs">
+                    <div class="flex items-center justify-between border-b border-cream-200 pb-2">
+                        <span class="font-bold text-forest-900 uppercase tracking-wider text-[11px]">Institution Bank Account</span>
+                        <span class="ngo-badge-forest text-[10px]">Current Account</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-forest-900">
+                        <div>
+                            <span class="text-gray-500 block text-[11px]">Bank Name:</span>
+                            <strong>State Bank of India (SBI)</strong>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 block text-[11px]">Account Name:</span>
+                            <strong>Sezhiyam Foundation</strong>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 block text-[11px]">Account Number:</span>
+                            <div class="flex items-center gap-2">
+                                <strong class="font-mono text-sm">42198034561</strong>
+                                <button type="button" onclick="copyTextToClipboard('42198034561', 'Account Number copied!')" class="text-forest-700 hover:text-forest-900" title="Copy"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 block text-[11px]">IFSC Code:</span>
+                            <div class="flex items-center gap-2">
+                                <strong class="font-mono text-sm">SBIN0001234</strong>
+                                <button type="button" onclick="copyTextToClipboard('SBIN0001234', 'IFSC Code copied!')" class="text-forest-700 hover:text-forest-900" title="Copy"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 block text-[11px]">Branch:</span>
+                            <span>Tambaram Main Branch, Chennai - 600045</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 block text-[11px]">Official UPI ID:</span>
+                            <div class="flex items-center gap-2">
+                                <strong class="font-mono text-xs text-forest-800">sezhiyamfoundation@sbi</strong>
+                                <button type="button" onclick="copyTextToClipboard('sezhiyamfoundation@sbi', 'UPI ID copied!')" class="text-forest-700 hover:text-forest-900" title="Copy"><i class="far fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-forest-50 border border-forest-200 text-xs text-forest-800 space-y-1">
+                    <p class="font-bold flex items-center gap-1.5">
+                        <i class="fas fa-envelope-open-text text-forest-600"></i> Receiving Your 80G Tax Exemption Receipt:
+                    </p>
+                    <p class="text-gray-600">
+                        After completing NEFT/IMPS or UPI transfer, kindly email transaction reference / screenshot with your PAN & Name to <strong>sezhiyamfoundation@gmail.com</strong>.
+                    </p>
+                </div>
+
+                <div class="pt-1">
+                    <button type="button" onclick="showDonationView('online')"
+                        class="w-full py-3 rounded-2xl bg-cream-200 hover:bg-cream-300 text-forest-900 font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2">
+                        <i class="fas fa-arrow-left"></i> Return to Instant Online Razorpay Checkout
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= VIEW 3: OFFICIAL 80G DIGITAL RECEIPT ================= -->
+            <div id="donationViewReceipt" class="hidden space-y-4 pt-2 text-center">
+                <div class="w-14 h-14 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-700 flex items-center justify-center mx-auto text-2xl shadow-sm">
+                    <i class="fas fa-check"></i>
+                </div>
+
+                <div class="space-y-1">
+                    <h3 class="text-xl sm:text-2xl font-serif font-bold text-forest-950">
+                        Thank You For Your Generous Support!
+                    </h3>
+                    <p class="text-xs text-forest-700">
+                        Your payment was processed successfully via Razorpay. An official 80G tax receipt has been generated.
+                    </p>
+                </div>
+
+                <!-- Digital Receipt Card Content (Populated dynamically) -->
+                <div id="receiptCardContent"></div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-2 pt-2">
+                    <button type="button" onclick="printDonationReceipt()"
+                        class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-gold-400 font-bold text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-2 border border-gold-500 cursor-pointer">
+                        <i class="fas fa-print"></i> Print / Download 80G Receipt
+                    </button>
+                    <button type="button" onclick="closeDonationModal()"
+                        class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-cream-200 hover:bg-cream-300 text-forest-900 font-bold text-xs uppercase tracking-wider transition cursor-pointer">
+                        Done & Close
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast"
+        class="fixed bottom-6 left-6 bg-forest-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-forest-700 transition-all duration-300 transform translate-y-20 opacity-0 z-50">
+        <i class="fas fa-check-circle text-gold-400" id="toastIcon"></i>
+        <span id="toastMsg" class="text-xs font-bold">Notification message</span>
+    </div>
+
+    <script src="app.js?v=3.0"></script>
+</body>
+
+</html>

@@ -211,39 +211,6 @@ export default function Admin({ onBackToPublic }) {
     setIsAuthenticated(false);
   };
 
-  // Image Upload helper
-  const handleFileUpload = async (e, fieldName) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = async (event) => {
-      const dataUrl = event.target.result;
-      const photoId = `admin-upload-${Date.now()}`;
-      triggerToast('Uploading image...');
-
-      try {
-        const res = await fetch('/api/upload', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ photoId, dataUrl })
-        });
-        if (res.ok) {
-          const json = await res.json();
-          setFormData((prev) => ({ ...prev, [fieldName]: json.url }));
-          triggerToast('Image uploaded and applied!');
-        } else {
-          setFormData((prev) => ({ ...prev, [fieldName]: dataUrl }));
-          triggerToast('Image attached locally');
-        }
-      } catch (err) {
-        setFormData((prev) => ({ ...prev, [fieldName]: dataUrl }));
-        triggerToast('Image attached locally');
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-
   // Generic Save Handlers
   const saveProject = async (e) => {
     e.preventDefault();

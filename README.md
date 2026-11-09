@@ -28,11 +28,11 @@ The Admin Panel features a modern floating sidebar layout with 9 operational mod
 - **Quick Administrator Actions**: Direct shortcuts to project tools and live editing.
 
 ### 3. 💖 NALAM Fest Management
-- Dedicated control for annual flagship community health and wellness festival editions (NALAM 2024 & NALAM 2025).
-- Track participating doctors, medical screenings, and patient wellness metrics.
+- Dedicated control for annual flagship community welfare festival editions (NALAM 1.0 & NALAM 2.0).
+- Track welfare distributions, participants, and community empowerment metrics.
 
 ### 4. 👥 Team Directory Management
-- Visual directory of all 11 core leadership members (President, VP, General Secretary, Treasurer, Coordinators).
+- Visual directory of core leadership members (President, VP, Secretary, Treasurer, Manager, Coordinators).
 - Displays member photos, designations, and wings.
 
 ### 5. 📰 News & Press Releases

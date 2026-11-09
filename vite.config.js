@@ -6,7 +6,8 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: './app.html'
+        index: './index.html',
+        app: './app.html'
       }
     }
   },

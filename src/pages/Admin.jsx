@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   fetchCollection,
   saveCollectionData,
@@ -8,6 +8,125 @@ import {
   DEFAULT_NEWS,
   DEFAULT_LOCATIONS
 } from '../data/store';
+
+function ImageDropzone({ label, value, onChange, triggerToast, isRound = false }) {
+  const [isDragging, setIsDragging] = useState(false);
+  const fileInputRef = useRef(null);
+
+  const processFile = async (file) => {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      triggerToast('Please select a valid image file');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = async (event) => {
+      const dataUrl = event.target.result;
+      const photoId = `admin-upload-${Date.now()}`;
+      triggerToast('Uploading image...');
+
+      // Optimistic preview
+      onChange(dataUrl);
+
+      try {
+        const res = await fetch('/api/upload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ photoId, dataUrl })
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.url) {
+            onChange(json.url);
+            triggerToast('Image uploaded successfully!');
+            return;
+          }
+        }
+        triggerToast('Image attached!');
+      } catch (err) {
+        triggerToast('Image attached locally');
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+    const file = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) processFile(file);
+  };
+
+  return (
+    <div className="space-y-1.5">
+      <label className="block uppercase text-gray-700 font-bold">
+        {label} <span className="text-xs font-normal text-gray-400 lowercase">(drag & drop or click)</span>
+      </label>
+      <div
+        onClick={() => fileInputRef.current?.click()}
+        onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); setIsDragging(true); }}
+        onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); setIsDragging(true); }}
+        onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); setIsDragging(false); }}
+        onDrop={handleDrop}
+        className={`border-2 border-dashed rounded-2xl p-4 text-center cursor-pointer transition relative ${
+          isDragging ? 'border-emerald-600 bg-emerald-50/80 scale-[1.01]' : 'border-gray-300 hover:border-emerald-600 bg-gray-50/70 hover:bg-emerald-50/20'
+        }`}
+      >
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={(e) => {
+            const f = e.target.files && e.target.files[0];
+            if (f) processFile(f);
+            e.target.value = '';
+          }}
+        />
+
+        {value ? (
+          <div className="flex items-center justify-between gap-3 p-2 bg-white rounded-xl border border-gray-200 shadow-xs text-left">
+            <div className="flex items-center gap-3 min-w-0">
+              <img
+                src={value}
+                alt="Preview"
+                className={`w-14 h-12 object-cover border border-gray-200 shrink-0 ${isRound ? 'w-12 h-12 rounded-full' : 'rounded-lg'}`}
+              />
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-gray-800 truncate max-w-[200px] sm:max-w-[260px]">{value.split('/').pop() || value}</p>
+                <span className="inline-flex items-center gap-1 text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full">
+                  <i className="fas fa-circle-check"></i> Image selected
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                fileInputRef.current?.click();
+              }}
+              className="shrink-0 text-xs px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold transition"
+            >
+              Replace
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-1 py-1">
+            <div className="w-10 h-10 mx-auto rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center">
+              <i className="fas fa-cloud-arrow-up text-lg"></i>
+            </div>
+            <p className="text-xs font-bold text-gray-800">
+              Drag & drop image here, or <span className="text-emerald-700 underline">browse</span>
+            </p>
+            <p className="text-[11px] text-gray-400">Supports PNG, JPG, JPEG, WEBP (Max 10MB)</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default function Admin({ onBackToPublic }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -711,28 +830,12 @@ export default function Admin({ onBackToPublic }) {
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <label className="block uppercase text-gray-700 font-bold">Cover Photo (Select or Upload)</label>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={formData.cover || ''}
-                    onChange={(e) => setFormData({ ...formData, cover: e.target.value })}
-                    className="flex-1 p-2.5 rounded-xl border border-gray-300 text-xs"
-                  />
-                  <label className="cursor-pointer px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-xs flex items-center gap-1.5 transition">
-                    <i className="fas fa-arrow-up-from-bracket"></i>
-                    <span>Upload</span>
-                    <input type="file" accept="image/*" className="hidden" onChange={(e) => handleFileUpload(e, 'cover')} />
-                  </label>
-                </div>
-                {formData.cover && (
-                  <div className="mt-2 flex items-center gap-2 p-2 rounded-xl bg-gray-50 border border-gray-200">
-                    <img src={formData.cover} alt="Preview" className="w-12 h-10 object-cover rounded-lg" />
-                    <span className="text-[11px] text-gray-500 truncate">{formData.cover}</span>
-                  </div>
-                )}
-              </div>
+              <ImageDropzone
+                label="Cover Image"
+                value={formData.cover || ''}
+                onChange={(url) => setFormData((prev) => ({ ...prev, cover: url }))}
+                triggerToast={triggerToast}
+              />
 
               <div className="pt-3 flex justify-end gap-3 border-t border-gray-100">
                 <button type="button" onClick={() => setModalType(null)} className="px-5 py-2.5 rounded-xl border border-gray-300 text-gray-700 font-bold">
@@ -785,28 +888,13 @@ export default function Admin({ onBackToPublic }) {
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="block uppercase text-gray-700 font-bold">Profile Photo (Upload from device)</label>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={formData.img || ''}
-                    onChange={(e) => setFormData({ ...formData, img: e.target.value })}
-                    className="flex-1 p-2.5 rounded-xl border border-gray-300 text-xs"
-                  />
-                  <label className="cursor-pointer px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-xs flex items-center gap-1.5 transition">
-                    <i className="fas fa-arrow-up-from-bracket"></i>
-                    <span>Upload</span>
-                    <input type="file" accept="image/*" className="hidden" onChange={(e) => handleFileUpload(e, 'img')} />
-                  </label>
-                </div>
-                {formData.img && (
-                  <div className="mt-2 flex items-center gap-2 p-2 rounded-xl bg-gray-50 border border-gray-200">
-                    <img src={formData.img} alt="Preview" className="w-10 h-10 object-cover rounded-xl" />
-                    <span className="text-[11px] text-gray-500 truncate">{formData.img}</span>
-                  </div>
-                )}
-              </div>
+              <ImageDropzone
+                label="Profile Photo"
+                value={formData.img || ''}
+                onChange={(url) => setFormData((prev) => ({ ...prev, img: url }))}
+                triggerToast={triggerToast}
+                isRound={true}
+              />
 
               <div className="pt-3 flex justify-end gap-3 border-t border-gray-100">
                 <button type="button" onClick={() => setModalType(null)} className="px-5 py-2.5 rounded-xl border border-gray-300 text-gray-700 font-bold">
@@ -858,28 +946,12 @@ export default function Admin({ onBackToPublic }) {
                 ></textarea>
               </div>
 
-              <div className="space-y-1">
-                <label className="block uppercase text-gray-700 font-bold">Image (Upload from device)</label>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={formData.img || ''}
-                    onChange={(e) => setFormData({ ...formData, img: e.target.value })}
-                    className="flex-1 p-2.5 rounded-xl border border-gray-300 text-xs"
-                  />
-                  <label className="cursor-pointer px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-xs flex items-center gap-1.5 transition">
-                    <i className="fas fa-arrow-up-from-bracket"></i>
-                    <span>Upload</span>
-                    <input type="file" accept="image/*" className="hidden" onChange={(e) => handleFileUpload(e, 'img')} />
-                  </label>
-                </div>
-                {formData.img && (
-                  <div className="mt-2 flex items-center gap-2 p-2 rounded-xl bg-gray-50 border border-gray-200">
-                    <img src={formData.img} alt="Preview" className="w-12 h-10 object-cover rounded-lg" />
-                    <span className="text-[11px] text-gray-500 truncate">{formData.img}</span>
-                  </div>
-                )}
-              </div>
+              <ImageDropzone
+                label="NALAM Image"
+                value={formData.img || ''}
+                onChange={(url) => setFormData((prev) => ({ ...prev, img: url }))}
+                triggerToast={triggerToast}
+              />
 
               <div className="pt-3 flex justify-end gap-3 border-t border-gray-100">
                 <button type="button" onClick={() => setModalType(null)} className="px-5 py-2.5 rounded-xl border border-gray-300 text-gray-700 font-bold">
@@ -904,3 +976,4 @@ export default function Admin({ onBackToPublic }) {
     </div>
   );
 }
+

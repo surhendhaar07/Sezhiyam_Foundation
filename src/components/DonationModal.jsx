@@ -270,3 +270,4 @@ export default function DonationModal({ isOpen, onClose }) {
     </div>
   );
 }
+

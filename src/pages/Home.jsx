@@ -278,3 +278,4 @@ export default function Home({ onNavigateAdmin }) {
     </div>
   );
 }
+

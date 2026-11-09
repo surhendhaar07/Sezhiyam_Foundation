@@ -881,37 +881,36 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="space-y-1">
-                        <label class="block font-bold uppercase text-gray-700">Project Status <span
-                                class="text-red-500">*</span></label>
-                        <select id="projectStatus" class="w-full p-3 rounded-xl border border-gray-300 text-sm">
-                            <option value="Ongoing">Ongoing</option>
-                            <option value="Completed">Completed</option>
-                        </select>
-                    </div>
-                    <div class="space-y-1">
-                        <label class="block font-bold uppercase text-gray-700">Cover Image</label>
-                        <div class="flex items-center gap-2">
-                            <select id="projectCover" onchange="updateCoverPreview('project', this.value)" class="flex-1 p-2.5 rounded-xl border border-gray-300 text-sm">
-                                <option value="images/uploads/impact-07.jpg">Clean Water (impact-07.jpg)</option>
-                                <option value="images/uploads/impact-09.png">Medical Camp (impact-09.png)</option>
-                                <option value="images/uploads/impact-02.png">Education Kit (impact-02.png)</option>
-                                <option value="images/uploads/impact-10.jpg">Women Livelihood (impact-10.jpg)</option>
-                                <option value="images/uploads/impact-05.png">Green Village (impact-05.png)</option>
-                                <option value="images/uploads/impact-11.jpg">Flood Relief (impact-11.jpg)</option>
-                                <option value="images/uploads/impact-01.png">Healthcare Aid (impact-01.png)</option>
-                                <option value="images/uploads/about.jpg">About Foundation (about.jpg)</option>
-                            </select>
-                            <label class="cursor-pointer shrink-0 px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-xs flex items-center gap-1.5 transition" title="Upload new photo from your device">
-                                <i class="fas fa-arrow-up-from-bracket"></i>
-                                <span>Upload</span>
-                                <input type="file" accept="image/*" class="hidden" onchange="handleAdminFileUpload(event, 'project')">
-                            </label>
+                <div class="space-y-1">
+                    <label class="block font-bold uppercase text-gray-700">Project Status <span
+                            class="text-red-500">*</span></label>
+                    <select id="projectStatus" class="w-full p-3 rounded-xl border border-gray-300 text-sm">
+                        <option value="Ongoing">Ongoing</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block font-bold uppercase text-gray-700">Cover Image <span class="text-xs font-normal text-gray-400 lowercase">(drag & drop or click)</span></label>
+                    <input type="hidden" id="projectCover" value="images/uploads/impact-07.jpg">
+                    <div id="projectDropzone" class="border-2 border-dashed border-gray-300 hover:border-emerald-600 rounded-2xl p-4 text-center bg-gray-50/70 hover:bg-emerald-50/20 transition cursor-pointer relative">
+                        <input type="file" id="projectFileInput" accept="image/*" class="hidden" onchange="handleAdminFileInput(event, 'project')">
+                        <div id="projectDropEmpty" class="space-y-1 py-1">
+                            <div class="w-10 h-10 mx-auto rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                                <i class="fas fa-cloud-arrow-up text-lg"></i>
+                            </div>
+                            <p class="text-xs font-bold text-gray-800">Drag & drop cover image here, or <span class="text-emerald-700 underline">browse</span></p>
+                            <p class="text-[11px] text-gray-400">Supports PNG, JPG, JPEG, WEBP (Max 10MB)</p>
                         </div>
-                        <div id="projectCoverPreviewBox" class="mt-2 flex items-center gap-2.5 p-2 rounded-xl bg-gray-50 border border-gray-200">
-                            <img id="projectCoverPreview" src="images/uploads/impact-07.jpg" alt="Preview" class="w-12 h-10 object-cover rounded-lg border border-gray-200">
-                            <span id="projectCoverPreviewName" class="text-[11px] text-gray-600 truncate max-w-[260px]">images/uploads/impact-07.jpg</span>
+                        <div id="projectDropPreview" class="hidden flex items-center justify-between gap-3 p-2 bg-white rounded-xl border border-gray-200 shadow-xs">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img id="projectCoverPreview" src="" alt="Cover Preview" class="w-14 h-12 rounded-lg object-cover border border-gray-200 shrink-0">
+                                <div class="text-left min-w-0">
+                                    <p id="projectCoverPreviewName" class="text-xs font-bold text-gray-800 truncate max-w-[200px] sm:max-w-[260px]"></p>
+                                    <span class="inline-flex items-center gap-1 text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full"><i class="fas fa-circle-check"></i> Image selected</span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="triggerFileInput(event, 'project')" class="shrink-0 text-xs px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold transition">Replace</button>
                         </div>
                     </div>
                 </div>
@@ -948,34 +947,36 @@
                         class="w-full p-3 rounded-xl border border-gray-300 text-sm">
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="space-y-1">
-                        <label class="block font-bold uppercase text-gray-700">Status <span class="text-red-500">*</span></label>
-                        <select id="nalamStatus" class="w-full p-3 rounded-xl border border-gray-300 text-sm">
-                            <option value="Active">Active</option>
-                            <option value="Upcoming">Upcoming</option>
-                            <option value="Completed">Completed</option>
-                        </select>
-                    </div>
-                    <div class="space-y-1">
-                        <label class="block font-bold uppercase text-gray-700">Image</label>
-                        <div class="flex items-center gap-2">
-                            <select id="nalamImg" onchange="updateCoverPreview('nalam', this.value)" class="flex-1 p-2.5 rounded-xl border border-gray-300 text-sm">
-                                <option value="images/uploads/nalam-01.png">NALAM 1.0 (nalam-01.png)</option>
-                                <option value="images/uploads/nalam-02.png">NALAM 2.0 (nalam-02.png)</option>
-                                <option value="images/uploads/impact-09.png">Medical Camp (impact-09.png)</option>
-                                <option value="images/uploads/impact-01.png">Healthcare Aid (impact-01.png)</option>
-                                <option value="images/uploads/about.jpg">Foundation Gathering (about.jpg)</option>
-                            </select>
-                            <label class="cursor-pointer shrink-0 px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-xs flex items-center gap-1.5 transition" title="Upload photo from device">
-                                <i class="fas fa-arrow-up-from-bracket"></i>
-                                <span>Upload</span>
-                                <input type="file" accept="image/*" class="hidden" onchange="handleAdminFileUpload(event, 'nalam')">
-                            </label>
+                <div class="space-y-1">
+                    <label class="block font-bold uppercase text-gray-700">Status <span class="text-red-500">*</span></label>
+                    <select id="nalamStatus" class="w-full p-3 rounded-xl border border-gray-300 text-sm">
+                        <option value="Active">Active</option>
+                        <option value="Upcoming">Upcoming</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block font-bold uppercase text-gray-700">Image <span class="text-xs font-normal text-gray-400 lowercase">(drag & drop or click)</span></label>
+                    <input type="hidden" id="nalamImg" value="images/uploads/nalam-01.png">
+                    <div id="nalamDropzone" class="border-2 border-dashed border-gray-300 hover:border-emerald-600 rounded-2xl p-4 text-center bg-gray-50/70 hover:bg-emerald-50/20 transition cursor-pointer relative">
+                        <input type="file" id="nalamFileInput" accept="image/*" class="hidden" onchange="handleAdminFileInput(event, 'nalam')">
+                        <div id="nalamDropEmpty" class="space-y-1 py-1">
+                            <div class="w-10 h-10 mx-auto rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                                <i class="fas fa-cloud-arrow-up text-lg"></i>
+                            </div>
+                            <p class="text-xs font-bold text-gray-800">Drag & drop edition photo here, or <span class="text-emerald-700 underline">browse</span></p>
+                            <p class="text-[11px] text-gray-400">Supports PNG, JPG, JPEG, WEBP (Max 10MB)</p>
                         </div>
-                        <div id="nalamImgPreviewBox" class="mt-2 flex items-center gap-2.5 p-2 rounded-xl bg-gray-50 border border-gray-200">
-                            <img id="nalamImgPreview" src="images/uploads/nalam-01.png" alt="Preview" class="w-12 h-10 object-cover rounded-lg border border-gray-200">
-                            <span id="nalamImgPreviewName" class="text-[11px] text-gray-600 truncate max-w-[260px]">images/uploads/nalam-01.png</span>
+                        <div id="nalamDropPreview" class="hidden flex items-center justify-between gap-3 p-2 bg-white rounded-xl border border-gray-200 shadow-xs">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img id="nalamImgPreview" src="" alt="NALAM Preview" class="w-14 h-12 rounded-lg object-cover border border-gray-200 shrink-0">
+                                <div class="text-left min-w-0">
+                                    <p id="nalamImgPreviewName" class="text-xs font-bold text-gray-800 truncate max-w-[200px] sm:max-w-[260px]"></p>
+                                    <span class="inline-flex items-center gap-1 text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full"><i class="fas fa-circle-check"></i> Image selected</span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="triggerFileInput(event, 'nalam')" class="shrink-0 text-xs px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold transition">Replace</button>
                         </div>
                     </div>
                 </div>
@@ -1036,38 +1037,33 @@
                         class="w-full p-3 rounded-xl border border-gray-300 text-sm">
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="space-y-1">
-                        <label class="block font-bold uppercase text-gray-700">Badge Label</label>
-                        <input type="text" id="teamBadge" value="Core Leadership" placeholder="e.g. Leadership / Volunteer"
-                            class="w-full p-3 rounded-xl border border-gray-300 text-sm">
-                    </div>
-                    <div class="space-y-1">
-                        <label class="block font-bold uppercase text-gray-700">Profile Photo</label>
-                        <div class="flex items-center gap-2">
-                            <select id="teamImg" onchange="updateCoverPreview('team', this.value)" class="flex-1 p-2.5 rounded-xl border border-gray-300 text-sm">
-                                <option value="images/uploads/team-rubeswaran.jpg">Rubeswaran</option>
-                                <option value="images/uploads/team-priyadarshini.jpg">Priyadarshini</option>
-                                <option value="images/uploads/team-jobel.jpg">Jobel</option>
-                                <option value="images/uploads/team-surhendhaar.jpg">Surhendhaar</option>
-                                <option value="images/uploads/team-thineshwar.jpg">Thineshwar</option>
-                                <option value="images/uploads/team-manish.jpg">Manish</option>
-                                <option value="images/uploads/team-jitesh.jpg">Jitesh</option>
-                                <option value="images/uploads/team-vimal.jpg">Vimal</option>
-                                <option value="images/uploads/wing-manish-kumar.jpg">Manish Kumar</option>
-                                <option value="images/uploads/wing-suryakant.jpg">Suryakant</option>
-                                <option value="images/uploads/wing-kavitha.jpg">Kavitha</option>
-                                <option value="images/uploads/about.jpg">Default Avatar</option>
-                            </select>
-                            <label class="cursor-pointer shrink-0 px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-xs flex items-center gap-1.5 transition" title="Upload member photo from device">
-                                <i class="fas fa-arrow-up-from-bracket"></i>
-                                <span>Upload</span>
-                                <input type="file" accept="image/*" class="hidden" onchange="handleAdminFileUpload(event, 'team')">
-                            </label>
+                <div class="space-y-1">
+                    <label class="block font-bold uppercase text-gray-700">Badge Label</label>
+                    <input type="text" id="teamBadge" value="Core Leadership" placeholder="e.g. Leadership / Volunteer"
+                        class="w-full p-3 rounded-xl border border-gray-300 text-sm">
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block font-bold uppercase text-gray-700">Profile Photo <span class="text-xs font-normal text-gray-400 lowercase">(drag & drop or click)</span></label>
+                    <input type="hidden" id="teamImg" value="images/uploads/about.jpg">
+                    <div id="teamDropzone" class="border-2 border-dashed border-gray-300 hover:border-emerald-600 rounded-2xl p-4 text-center bg-gray-50/70 hover:bg-emerald-50/20 transition cursor-pointer relative">
+                        <input type="file" id="teamFileInput" accept="image/*" class="hidden" onchange="handleAdminFileInput(event, 'team')">
+                        <div id="teamDropEmpty" class="space-y-1 py-1">
+                            <div class="w-10 h-10 mx-auto rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                                <i class="fas fa-cloud-arrow-up text-lg"></i>
+                            </div>
+                            <p class="text-xs font-bold text-gray-800">Drag & drop member photo here, or <span class="text-emerald-700 underline">browse</span></p>
+                            <p class="text-[11px] text-gray-400">Supports PNG, JPG, JPEG, WEBP (Max 10MB)</p>
                         </div>
-                        <div id="teamImgPreviewBox" class="mt-2 flex items-center gap-2.5 p-2 rounded-xl bg-gray-50 border border-gray-200">
-                            <img id="teamImgPreview" src="images/uploads/about.jpg" alt="Preview" class="w-10 h-10 object-cover rounded-xl border border-gray-200">
-                            <span id="teamImgPreviewName" class="text-[11px] text-gray-600 truncate max-w-[260px]">images/uploads/about.jpg</span>
+                        <div id="teamDropPreview" class="hidden flex items-center justify-between gap-3 p-2 bg-white rounded-xl border border-gray-200 shadow-xs">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img id="teamImgPreview" src="" alt="Profile Preview" class="w-12 h-12 rounded-full object-cover border border-gray-200 shrink-0">
+                                <div class="text-left min-w-0">
+                                    <p id="teamImgPreviewName" class="text-xs font-bold text-gray-800 truncate max-w-[200px] sm:max-w-[260px]"></p>
+                                    <span class="inline-flex items-center gap-1 text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full"><i class="fas fa-circle-check"></i> Photo selected</span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="triggerFileInput(event, 'team')" class="shrink-0 text-xs px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold transition">Replace</button>
                         </div>
                     </div>
                 </div>
@@ -1551,22 +1547,47 @@
             renderProjectsTable(filtered);
         }
 
-        // ================= IMAGE PREVIEW & UPLOAD HANDLING =================
-        function updateCoverPreview(type, src) {
+        // ================= IMAGE DRAG & DROP AND UPLOAD HANDLING =================
+        function setDropzoneImage(type, url, displayName) {
+            const hiddenInput = document.getElementById(type === 'project' ? 'projectCover' : (type === 'nalam' ? 'nalamImg' : 'teamImg'));
+            const emptyBox = document.getElementById(`${type}DropEmpty`);
+            const previewBox = document.getElementById(`${type}DropPreview`);
             const previewImg = document.getElementById(`${type === 'project' ? 'projectCover' : (type === 'nalam' ? 'nalamImg' : 'teamImg')}Preview`);
             const previewName = document.getElementById(`${type === 'project' ? 'projectCover' : (type === 'nalam' ? 'nalamImg' : 'teamImg')}PreviewName`);
-            if (previewImg && src) {
-                previewImg.src = src;
+
+            if (hiddenInput && url !== undefined) {
+                hiddenInput.value = url;
             }
-            if (previewName && src) {
-                previewName.textContent = src;
+
+            if (url) {
+                if (emptyBox) emptyBox.classList.add('hidden');
+                if (previewBox) previewBox.classList.remove('hidden');
+                if (previewImg) previewImg.src = url;
+                if (previewName) previewName.textContent = displayName || url.split('/').pop() || url;
+            } else {
+                if (emptyBox) emptyBox.classList.remove('hidden');
+                if (previewBox) previewBox.classList.add('hidden');
+                if (previewImg) previewImg.src = '';
+                if (previewName) previewName.textContent = '';
             }
         }
 
-        async function handleAdminFileUpload(event, type) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
+        function triggerFileInput(event, type) {
+            if (event) event.stopPropagation();
+            const input = document.getElementById(`${type}FileInput`);
+            if (input) input.click();
+        }
 
+        function handleAdminFileInput(event, type) {
+            const file = event.target.files && event.target.files[0];
+            if (file) {
+                uploadAndSetImage(file, type);
+            }
+            event.target.value = '';
+        }
+
+        async function uploadAndSetImage(file, type) {
+            if (!file) return;
             if (!file.type.startsWith('image/')) {
                 showToast('Please select a valid image file');
                 return;
@@ -1578,6 +1599,9 @@
                 const photoId = `admin-upload-${type}-${Date.now()}`;
                 showToast('Uploading image...');
 
+                // Optimistically preview right away
+                setDropzoneImage(type, dataUrl, file.name);
+
                 try {
                     const res = await fetch('/api/upload', {
                         method: 'POST',
@@ -1585,63 +1609,73 @@
                         body: JSON.stringify({ photoId, dataUrl })
                     });
 
-                    let finalUrl = dataUrl;
                     if (res.ok) {
                         const json = await res.json();
                         if (json && json.url) {
-                            finalUrl = json.url;
+                            setDropzoneImage(type, json.url, file.name);
+                            showToast('Image uploaded successfully!');
+                            return;
                         }
                     }
-
-                    // Add option to select dropdown and select it
-                    const selectId = type === 'project' ? 'projectCover' : (type === 'nalam' ? 'nalamImg' : 'teamImg');
-                    const select = document.getElementById(selectId);
-                    if (select) {
-                        const opt = document.createElement('option');
-                        opt.value = finalUrl;
-                        opt.textContent = `Uploaded: ${file.name}`;
-                        select.prepend(opt);
-                        select.value = finalUrl;
-                    }
-
-                    updateCoverPreview(type, finalUrl);
-                    showToast('Image uploaded and selected successfully!');
+                    showToast('Image attached!');
                 } catch (err) {
                     console.error('Upload failed:', err);
-                    // Fallback to data URL directly so user never gets stuck
-                    const selectId = type === 'project' ? 'projectCover' : (type === 'nalam' ? 'nalamImg' : 'teamImg');
-                    const select = document.getElementById(selectId);
-                    if (select) {
-                        const opt = document.createElement('option');
-                        opt.value = dataUrl;
-                        opt.textContent = `Local: ${file.name}`;
-                        select.prepend(opt);
-                        select.value = dataUrl;
-                    }
-                    updateCoverPreview(type, dataUrl);
-                    showToast('Image attached locally!');
+                    showToast('Image attached locally');
                 }
             };
             reader.readAsDataURL(file);
         }
 
-        function ensureSelectValue(selectId, val, labelText) {
-            const select = document.getElementById(selectId);
-            if (!select) return;
-            let exists = false;
-            for (let i = 0; i < select.options.length; i++) {
-                if (select.options[i].value === val) {
-                    exists = true;
-                    break;
-                }
-            }
-            if (!exists && val) {
-                const opt = document.createElement('option');
-                opt.value = val;
-                opt.textContent = labelText || val;
-                select.prepend(opt);
-            }
-            select.value = val;
+        function initDropzones() {
+            ['project', 'nalam', 'team'].forEach(type => {
+                const zone = document.getElementById(`${type}Dropzone`);
+                if (!zone) return;
+
+                zone.addEventListener('click', (e) => {
+                    if (e.target.closest('button')) return;
+                    triggerFileInput(e, type);
+                });
+
+                ['dragenter', 'dragover'].forEach(evtName => {
+                    zone.addEventListener(evtName, (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        zone.classList.add('border-emerald-600', 'bg-emerald-50/80', 'scale-[1.01]');
+                        zone.classList.remove('border-gray-300', 'bg-gray-50/70');
+                    });
+                });
+
+                ['dragleave', 'dragend'].forEach(evtName => {
+                    zone.addEventListener(evtName, (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        zone.classList.remove('border-emerald-600', 'bg-emerald-50/80', 'scale-[1.01]');
+                        zone.classList.add('border-gray-300', 'bg-gray-50/70');
+                    });
+                });
+
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    zone.classList.remove('border-emerald-600', 'bg-emerald-50/80', 'scale-[1.01]');
+                    zone.classList.add('border-gray-300', 'bg-gray-50/70');
+
+                    const dt = e.dataTransfer;
+                    const file = dt && dt.files && dt.files[0];
+                    if (file) {
+                        uploadAndSetImage(file, type);
+                    }
+                });
+            });
+        }
+
+        function ensureSelectValue(id, val) {
+            const el = document.getElementById(id);
+            if (el) el.value = val;
+        }
+
+        function updateCoverPreview(type, src) {
+            setDropzoneImage(type, src);
         }
 
         // Project Modal Handling
@@ -1655,7 +1689,7 @@
             document.getElementById('projectFunds').value = '₹2,50,000';
             document.getElementById('projectStatus').value = 'Ongoing';
             document.getElementById('projectCover').value = 'images/uploads/impact-07.jpg';
-            updateCoverPreview('project', 'images/uploads/impact-07.jpg');
+            setDropzoneImage('project', 'images/uploads/impact-07.jpg');
             document.getElementById('projectModal').classList.remove('hidden');
         }
 
@@ -1671,8 +1705,9 @@
             document.getElementById('projectBeneficiaries').value = item.beneficiaries;
             document.getElementById('projectFunds').value = item.fundsUsed;
             document.getElementById('projectStatus').value = item.status;
-            ensureSelectValue('projectCover', item.cover, `Current: ${item.cover}`);
-            updateCoverPreview('project', item.cover);
+            const coverVal = item.cover || 'images/uploads/impact-07.jpg';
+            document.getElementById('projectCover').value = coverVal;
+            setDropzoneImage('project', coverVal);
             document.getElementById('projectModal').classList.remove('hidden');
         }
 
@@ -1780,7 +1815,7 @@
             document.getElementById('nalamTitle').value = '';
             document.getElementById('nalamStatus').value = 'Active';
             document.getElementById('nalamImg').value = 'images/uploads/nalam-01.png';
-            updateCoverPreview('nalam', 'images/uploads/nalam-01.png');
+            setDropzoneImage('nalam', 'images/uploads/nalam-01.png');
             document.getElementById('nalamDesc').value = '';
             document.getElementById('nalamDoctors').value = '20 Doctors';
             document.getElementById('nalamScreenings').value = '1,000 Screenings';
@@ -1795,8 +1830,8 @@
             document.getElementById('nalamTitle').value = item.title;
             document.getElementById('nalamStatus').value = item.status;
             const imgVal = item.img || 'images/uploads/nalam-01.png';
-            ensureSelectValue('nalamImg', imgVal, `Current: ${imgVal}`);
-            updateCoverPreview('nalam', imgVal);
+            document.getElementById('nalamImg').value = imgVal;
+            setDropzoneImage('nalam', imgVal);
             document.getElementById('nalamDesc').value = item.desc;
             document.getElementById('nalamDoctors').value = item.doctors || '';
             document.getElementById('nalamScreenings').value = item.screenings || '';
@@ -1877,7 +1912,7 @@
             document.getElementById('teamRole').value = '';
             document.getElementById('teamBadge').value = 'Core Leadership';
             document.getElementById('teamImg').value = 'images/uploads/about.jpg';
-            updateCoverPreview('team', 'images/uploads/about.jpg');
+            setDropzoneImage('team', 'images/uploads/about.jpg');
             document.getElementById('teamModal').classList.remove('hidden');
         }
 
@@ -1890,8 +1925,8 @@
             document.getElementById('teamRole').value = m.role;
             document.getElementById('teamBadge').value = m.badge || 'Core Leadership';
             const imgVal = m.img || 'images/uploads/about.jpg';
-            ensureSelectValue('teamImg', imgVal, `Current: ${imgVal}`);
-            updateCoverPreview('team', imgVal);
+            document.getElementById('teamImg').value = imgVal;
+            setDropzoneImage('team', imgVal);
             document.getElementById('teamModal').classList.remove('hidden');
         }
 
@@ -2269,6 +2304,7 @@
 
         // Auto login on session restore
         document.addEventListener('DOMContentLoaded', () => {
+            initDropzones();
             const user = sessionStorage.getItem('sezhiyam_admin_user') || localStorage.getItem('sezhiyam_admin_user');
             if (user && user.toLowerCase() === VALID_EMAIL.toLowerCase()) {
                 showDashboard();

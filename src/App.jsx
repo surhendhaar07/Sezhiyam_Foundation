@@ -41,3 +41,4 @@ export default function App() {
 
   return <Home onNavigateAdmin={navigateToAdmin} />;
 }
+

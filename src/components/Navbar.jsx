@@ -87,3 +87,4 @@ export default function Navbar({ onOpenDonation, currentPage = 'home' }) {
     </header>
   );
 }
+

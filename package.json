@@ -4,10 +4,11 @@
   "description": "Sezhiyam Foundation - Official Social Impact Organization Website",
   "main": "server.js",
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js",
-    "serve": "npx -y serve . -p 3000",
-    "build": "echo \"Static site ready for deployment\""
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "node server.js",
+    "start": "node server.js"
   },
   "keywords": [
     "sezhiyam-foundation",
@@ -17,5 +18,16 @@
     "tailwind"
   ],
   "author": "Sezhiyam Foundation",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.3.7"
+  },
+  "dependencies": {
+    "lucide-react": "^1.70.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
 }

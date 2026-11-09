@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sezhiyam Foundation | Official Social Impact Organization</title>
+    <meta name="description" content="Sezhiyam Foundation - A youth-led non-profit trust dedicated to education, healthcare, community welfare and environmental sustainability across Tamil Nadu.">
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    
+    <!-- Tailwind CDN for 1:1 color palette & classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            50: '#F2FAF4',
+                            100: '#E2F3E7',
+                            200: '#C5E7D0',
+                            300: '#9DD7B2',
+                            400: '#6FC190',
+                            500: '#48A870',
+                            600: '#348A57',
+                            700: '#2D6A4F',
+                            800: '#1B4332',
+                            900: '#133024',
+                            950: '#0A1B14',
+                        },
+                        gold: {
+                            50: '#FCF9EE',
+                            100: '#F7F1D5',
+                            200: '#EFE1AA',
+                            300: '#E4CE78',
+                            400: '#D4AF37',
+                            500: '#B89225',
+                            600: '#96711B',
+                            700: '#755317',
+                            800: '#5E4117',
+                            900: '#4E3617',
+                        },
+                        cream: {
+                            50: '#FDFCF9',
+                            100: '#FAF8F5',
+                            200: '#F3EFEA',
+                            300: '#E8E2D9',
+                            400: '#D6CFC3',
+                        },
+                        brand: {
+                            orange: '#F97316',
+                            orangeHover: '#EA580C',
+                            darkGreen: '#13502E',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Razorpay Checkout -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="font-sans text-forest-950 bg-cream-50 antialiased selection:bg-forest-800 selection:text-gold-300">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

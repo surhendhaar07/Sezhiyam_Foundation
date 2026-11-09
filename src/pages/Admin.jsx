@@ -441,14 +441,7 @@ export default function Admin({ onBackToPublic }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <button
-              onClick={onBackToPublic}
-              className="text-xs font-semibold text-gray-600 hover:text-emerald-800 transition flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-gray-100"
-            >
-              <i className="fas fa-external-link-alt text-[11px]"></i> View Public Website
-            </button>
-            <div className="h-4 w-[1px] bg-gray-200"></div>
+          <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-emerald-800 text-white flex items-center justify-center font-bold text-xs">
                 SF

@@ -2,13 +2,6 @@
 
 A comprehensive, state-of-the-art replication of [Sezhiyam Foundation](https://sezhiyam-foundation.web.app/) with full design fidelity, identical theme colors, typography, media assets, and a **complete Admin Panel**.
 
----
-
-## 🔐 Admin Panel Credentials
-
-- **Portal URL**: [http://localhost:3000/#admin](http://localhost:3000/#admin)
-- **Email ID**: `sezhiyamfoundation@gmail.com`
-- **Password**: `Sezhiyam@2026`
 
 ---
 

@@ -398,10 +398,66 @@ export default function Home({ onNavigateAdmin }) {
     locationsList[0] ||
     DEFAULT_LOCATIONS[0];
 
-  // Merge regional activities with matching dynamic projects and NALAM editions
+  // Merge regional activities with matching dynamic projects and NALAM editions (deduplicated)
   const regionActivities = (() => {
     const acts = [...(activeRegionData.activities || [])];
-    const seenTitles = new Set(acts.map((a) => (a.title || '').toLowerCase().trim()));
+
+    const normalizeTitle = (str) =>
+      String(str || '')
+        .toLowerCase()
+        .replace(/[—–\-&.,:;()/]+/g, ' ')
+        .replace(/\b(mr|ms|mrs|dr)\b/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    const normalizeDate = (str) => String(str || '').trim().toLowerCase();
+
+    const getImgKey = (src) => {
+      if (!src || typeof src !== 'string') return '';
+      const clean = src.split('?')[0].split('#')[0].trim().toLowerCase();
+      const parts = clean.split('/');
+      return parts[parts.length - 1] || '';
+    };
+
+    const getWords = (str) =>
+      normalizeTitle(str)
+        .split(' ')
+        .filter((w) => w.length >= 3);
+
+    const findDuplicateIndex = (candidate) => {
+      const cTitle = normalizeTitle(candidate.title);
+      const cDate = normalizeDate(candidate.date);
+      const cImg = getImgKey(candidate.img);
+      const cWords = new Set(getWords(candidate.title));
+
+      return acts.findIndex((existing) => {
+        const eTitle = normalizeTitle(existing.title);
+        if (!cTitle || !eTitle) return false;
+        if (cTitle === eTitle) return true;
+
+        const eDate = normalizeDate(existing.date);
+        const eImg = getImgKey(existing.img);
+        const sameDate = /^\d{2}\/\d{2}\/\d{4}$/.test(cDate) && cDate === eDate;
+
+        // Same photo on the same date or with matching title words means it is the same event
+        if (cImg && eImg && cImg === eImg) {
+          if (sameDate) return true;
+          const overlapCount = getWords(existing.title).filter((w) => cWords.has(w)).length;
+          if (overlapCount >= 2) return true;
+        }
+
+        // Same exact date with overlapping meaningful title words
+        if (sameDate) {
+          const eWords = getWords(existing.title);
+          const overlapCount = eWords.filter((w) => cWords.has(w)).length;
+          if (overlapCount >= 2 || eTitle.includes(cTitle) || cTitle.includes(eTitle)) {
+            return true;
+          }
+        }
+
+        return false;
+      });
+    };
 
     currentProjects.forEach((p) => {
       const fullTitle = (p.fullTitle || p.title || '').trim();
@@ -415,9 +471,9 @@ export default function Home({ onNavigateAdmin }) {
         (pDist && (locName.includes(pDist) || locId.includes(pDist))) ||
         (pCity && localities.includes(pCity));
 
-      if (matches && fullTitle && !seenTitles.has(fullTitle.toLowerCase())) {
+      if (matches && fullTitle) {
         const photos = p.photos && p.photos.length > 0 ? p.photos : (p.cover ? [p.cover] : []);
-        acts.unshift({
+        const entry = {
           title: fullTitle,
           fullTitle,
           location: p.city ? `${p.city}, ${p.district || activeRegionData.name}` : (p.district || activeRegionData.name),
@@ -433,8 +489,14 @@ export default function Home({ onNavigateAdmin }) {
           cover: p.cover || photos[0] || '',
           photos,
           rawProject: p
-        });
-        seenTitles.add(fullTitle.toLowerCase());
+        };
+
+        const dupIdx = findDuplicateIndex(entry);
+        if (dupIdx !== -1) {
+          acts[dupIdx] = entry;
+        } else {
+          acts.unshift(entry);
+        }
       }
     });
 
@@ -449,16 +511,22 @@ export default function Home({ onNavigateAdmin }) {
         (nDist && (locName.includes(nDist) || locId.includes(nDist))) ||
         (nLoc && locName.includes(nLoc));
 
-      if (matches && title && !seenTitles.has(title.toLowerCase())) {
-        acts.unshift({
+      if (matches && title) {
+        const entry = {
           title: title,
           location: n.location || activeRegionData.name,
           date: n.date || 'Festive Initiative',
           desc: n.desc || 'NALAM Community Welfare Initiative',
           img: n.img || 'projects/nalam-1-0-diwali-special-welfare-initiative/images/nalam-01.png',
           photos: n.img ? [n.img] : []
-        });
-        seenTitles.add(title.toLowerCase());
+        };
+
+        const dupIdx = findDuplicateIndex(entry);
+        if (dupIdx !== -1) {
+          acts[dupIdx] = entry;
+        } else {
+          acts.unshift(entry);
+        }
       }
     });
 

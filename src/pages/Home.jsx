@@ -148,6 +148,47 @@ export default function Home({ onNavigateAdmin }) {
     [locationsList, mapSize.width, mapSize.height]
   );
 
+  // Measure actual rendered pin & label pill centers so dotted lines always reach the pill with zero gap
+  const [leaderSegments, setLeaderSegments] = useState([]);
+  useEffect(() => {
+    const el = mapWrapperRef.current;
+    if (!el || typeof el.querySelectorAll !== 'function') return;
+
+    const updateSegments = () => {
+      const wrapRect = el.getBoundingClientRect();
+      if (wrapRect.width <= 0 || wrapRect.height <= 0) return;
+      const buttons = el.querySelectorAll('.map-marker-btn');
+      const segs = Array.from(buttons).map((btn) => {
+        const pinEl = btn.querySelector('.map-pin-icon-box') || btn;
+        const labelEl = btn.querySelector('.map-marker-label');
+        const pRect = pinEl.getBoundingClientRect();
+        const x1 = pRect.left + pRect.width / 2 - wrapRect.left;
+        const y1 = pRect.top + pRect.height / 2 - wrapRect.top;
+        if (!labelEl) return { x1, y1, x2: x1, y2: y1 };
+        const lRect = labelEl.getBoundingClientRect();
+        return {
+          x1,
+          y1,
+          x2: lRect.left + lRect.width / 2 - wrapRect.left,
+          y2: lRect.top + lRect.height / 2 - wrapRect.top,
+        };
+      });
+      setLeaderSegments(segs);
+    };
+
+    const raf = requestAnimationFrame(updateSegments);
+    let cancelled = false;
+    if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) updateSegments();
+      });
+    }
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+    };
+  }, [resolvedMapLayout, mapSize.width, mapSize.height, locationsList]);
+
   // Contact form state
   const [contactForm, setContactForm] = useState({
     name: '',
@@ -1036,7 +1077,7 @@ export default function Home({ onNavigateAdmin }) {
                 <circle cx="397.2" cy="295.0" r="22" fill="#52B788" opacity="0.2" />
               </svg>
 
-              {/* Dotted leader lines connecting every pin to its label */}
+              {/* Dotted leader lines connecting every pin all the way to its label pill */}
               {resolvedMapLayout.length > 0 && (
                 <svg
                   className="absolute inset-0 w-full h-full pointer-events-none"
@@ -1044,19 +1085,22 @@ export default function Home({ onNavigateAdmin }) {
                   preserveAspectRatio="none"
                   style={{ zIndex: 15 }}
                 >
-                  {resolvedMapLayout.map((layout, idx) => (
-                    <line
-                      key={`leader-${idx}`}
-                      x1={layout.pinPx.x}
-                      y1={layout.pinPx.y}
-                      x2={layout.leaderTargetPx ? layout.leaderTargetPx.x : layout.labelCenterPx.x}
-                      y2={layout.leaderTargetPx ? layout.leaderTargetPx.y : layout.labelCenterPx.y}
-                      stroke="#2D6A4F"
-                      strokeOpacity="0.55"
-                      strokeWidth="1.25"
-                      strokeDasharray="3 2"
-                    />
-                  ))}
+                  {resolvedMapLayout.map((layout, idx) => {
+                    const seg = leaderSegments[idx];
+                    return (
+                      <line
+                        key={`leader-${idx}`}
+                        x1={seg ? seg.x1 : layout.pinPx.x}
+                        y1={seg ? seg.y1 : layout.pinPx.y}
+                        x2={seg ? seg.x2 : layout.labelCenterPx.x}
+                        y2={seg ? seg.y2 : layout.labelCenterPx.y}
+                        stroke="#2D6A4F"
+                        strokeOpacity="0.6"
+                        strokeWidth="1.25"
+                        strokeDasharray="3 2"
+                      />
+                    );
+                  })}
                 </svg>
               )}
 

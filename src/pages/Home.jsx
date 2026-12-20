@@ -1036,29 +1036,27 @@ export default function Home({ onNavigateAdmin }) {
                     <circle cx="397.2" cy="295.0" r="22" fill="#52B788" opacity="0.2" />
                   </svg>
 
-                  {/* Leader lines if dense clusters require offset label placement */}
-                  {resolvedMapLayout.some((l) => l.needsLeader) && (
+                  {/* Dotted leader lines connecting every pin to its label */}
+                  {resolvedMapLayout.length > 0 && (
                     <svg
                       className="absolute inset-0 w-full h-full pointer-events-none"
                       viewBox={`0 0 ${mapSize.width} ${mapSize.height}`}
                       preserveAspectRatio="none"
                       style={{ zIndex: 15 }}
                     >
-                      {resolvedMapLayout.map((layout, idx) =>
-                        layout.needsLeader ? (
-                          <line
-                            key={`leader-${idx}`}
-                            x1={layout.pinPx.x}
-                            y1={layout.pinPx.y}
-                            x2={layout.leaderTargetPx ? layout.leaderTargetPx.x : layout.labelCenterPx.x}
-                            y2={layout.leaderTargetPx ? layout.leaderTargetPx.y : layout.labelCenterPx.y}
-                            stroke="#2D6A4F"
-                            strokeOpacity="0.55"
-                            strokeWidth="1.25"
-                            strokeDasharray="3 2"
-                          />
-                        ) : null
-                      )}
+                      {resolvedMapLayout.map((layout, idx) => (
+                        <line
+                          key={`leader-${idx}`}
+                          x1={layout.pinPx.x}
+                          y1={layout.pinPx.y}
+                          x2={layout.leaderTargetPx ? layout.leaderTargetPx.x : layout.labelCenterPx.x}
+                          y2={layout.leaderTargetPx ? layout.leaderTargetPx.y : layout.labelCenterPx.y}
+                          stroke="#2D6A4F"
+                          strokeOpacity="0.55"
+                          strokeWidth="1.25"
+                          strokeDasharray="3 2"
+                        />
+                      ))}
                     </svg>
                   )}
 

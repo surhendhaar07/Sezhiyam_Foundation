@@ -277,7 +277,7 @@ export function computeNonOverlappingMapLayout(locations = [], mapWidth = 500, m
   const pinHalf = isMobile ? 12 : 14;
   const minPinDist = isMobile ? 32 : 38;
   const minAxisGap = pinHalf * 2 + 6;
-  const gap = 8;
+  const gap = isMobile ? 10 : 14;
 
   // 1. Separate pins if any two coordinates sit closer than minPinDist / overlap box
   const rawPins = locations.map((loc, idx) => ({

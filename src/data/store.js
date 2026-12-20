@@ -915,16 +915,25 @@ export const initialData = {
 
 export async function fetchCollection(key, fallback) {
   try {
-    const res = await fetch(`/api/content/${key}`);
+    const res = await fetch(`/api/content/${key}`, { cache: 'no-store' });
     if (res.ok) {
       const data = await res.json();
       if (data && data.data !== undefined && data.data !== null) {
+        let resolved = null;
         if (Array.isArray(fallback)) {
-          if (Array.isArray(data.data) && data.data.length > 0) return data.data;
+          if (Array.isArray(data.data) && data.data.length > 0) resolved = data.data;
         } else if (typeof fallback === 'object') {
-          return { ...fallback, ...data.data };
+          resolved = { ...fallback, ...data.data };
         } else {
-          return data.data;
+          resolved = data.data;
+        }
+
+        if (resolved !== null) {
+          // Keep localStorage synced with the authoritative server copy
+          try {
+            localStorage.setItem(`sezhiyam_admin_${key}`, JSON.stringify(resolved));
+          } catch (e) {}
+          return resolved;
         }
       }
     }
@@ -955,11 +964,20 @@ export async function saveCollectionData(key, list) {
   } catch (e) {}
 
   try {
-    await fetch(`/api/content/${key}`, {
+    const res = await fetch(`/api/content/${key}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ data: list })
     });
-  } catch (e) {}
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      console.warn(`[saveCollectionData] Remote save failed for "${key}" (${res.status}):`, errText);
+      return { ok: false, error: errText || `HTTP ${res.status}` };
+    }
+    return { ok: true };
+  } catch (e) {
+    console.warn(`[saveCollectionData] Remote save error for "${key}":`, e);
+    return { ok: false, error: e.message };
+  }
 }
 

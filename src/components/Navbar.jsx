@@ -33,7 +33,7 @@ export default function Navbar({ onOpenDonation, sections: propSections }) {
 
   const effectiveSections = (propSections && propSections.length > 0) ? propSections : localSections;
   const visibleNavSections = effectiveSections.filter(
-    (s) => s.visible !== false && (s.showInNav || s.navLabel)
+    (s) => s.visible !== false && s.showInNav === true
   );
 
   const navLinks = visibleNavSections.map((s) => ({

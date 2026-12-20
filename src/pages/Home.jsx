@@ -257,34 +257,6 @@ export default function Home({ onNavigateAdmin }) {
       } catch (e) { }
     })();
 
-
-    // Fetch latest collections from server
-    (async () => {
-      try {
-        const [projects, nalam, locations, team, sections, sitCont] = await Promise.all([
-          fetchCollection('projects', DEFAULT_PROJECTS),
-          fetchCollection('nalam', DEFAULT_NALAM),
-          fetchCollection('locations', DEFAULT_LOCATIONS),
-          fetchCollection('team', DEFAULT_TEAM),
-          fetchCollection('site_sections', DEFAULT_SECTIONS),
-          fetchCollection('site_content', DEFAULT_SITE_CONTENT)
-        ]);
-        setData((prev) => ({
-          ...prev,
-          projects: projects && projects.length ? projects : prev.projects,
-          nalam: nalam && nalam.length ? nalam : prev.nalam,
-          locations: locations && locations.length ? locations : prev.locations,
-          team: team && team.length ? team : prev.team,
-        }));
-        if (sections && Array.isArray(sections) && sections.length > 0) {
-          setSiteSections(sections);
-        }
-        if (sitCont && typeof sitCont === 'object') {
-          setSiteContent((prev) => ({ ...prev, ...sitCont }));
-        }
-      } catch (e) { }
-    })();
-
     return () => window.removeEventListener('storage', handleStorage);
   }, []);
 

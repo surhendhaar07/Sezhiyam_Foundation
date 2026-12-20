@@ -1174,8 +1174,8 @@ export default function Admin({ onBackToPublic }) {
 
   const toggleSectionVisibility = async (index) => {
     const updated = [...siteSections];
-    const current = updated[index];
-    current.visible = current.visible === false ? true : false;
+    const current = { ...updated[index], visible: updated[index].visible === false ? true : false };
+    updated[index] = current;
     setSiteSections(updated);
     await saveCollectionData('site_sections', updated);
     triggerToast(
@@ -1187,8 +1187,8 @@ export default function Admin({ onBackToPublic }) {
 
   const toggleShowInNav = async (index) => {
     const updated = [...siteSections];
-    const current = updated[index];
-    current.showInNav = !current.showInNav;
+    const current = { ...updated[index], showInNav: !updated[index].showInNav };
+    updated[index] = current;
     setSiteSections(updated);
     await saveCollectionData('site_sections', updated);
     triggerToast(
@@ -1200,7 +1200,7 @@ export default function Admin({ onBackToPublic }) {
 
   const updateSectionNavLabel = async (index, newLabel) => {
     const updated = [...siteSections];
-    updated[index].navLabel = newLabel;
+    updated[index] = { ...updated[index], navLabel: newLabel };
     setSiteSections(updated);
     await saveCollectionData('site_sections', updated);
   };

@@ -4,6 +4,45 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 const BASE_DIR = __dirname;
+const PROJECTS_DIR = path.join(BASE_DIR, 'projects');
+
+function slugifyProjectName(name) {
+    if (!name || typeof name !== 'string') return 'untitled-project';
+    const cleaned = name
+        .toLowerCase()
+        .replace(/—/g, '-')
+        .replace(/&/g, 'and')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    return cleaned || 'untitled-project';
+}
+
+function sanitizeUploadFileName(originalName, fallbackBase, ext) {
+    let base = '';
+    if (originalName && typeof originalName === 'string') {
+        const parsed = path.parse(originalName);
+        base = parsed.name
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '');
+    }
+    if (!base) {
+        base = String(fallbackBase || `file-${Date.now()}`)
+            .toLowerCase()
+            .replace(/[^a-z0-9_-]+/g, '-');
+    }
+    return `${base}.${ext}`;
+}
+
+function ensureProjectFolders(projectSlug) {
+    const safeSlug = slugifyProjectName(projectSlug);
+    const projectRoot = path.join(PROJECTS_DIR, safeSlug);
+    const imagesDir = path.join(projectRoot, 'images');
+    const reportsDir = path.join(projectRoot, 'reports');
+    fs.mkdirSync(imagesDir, { recursive: true });
+    fs.mkdirSync(reportsDir, { recursive: true });
+    return { safeSlug, projectRoot, imagesDir, reportsDir };
+}
 
 const MIME_TYPES = {
     '.html': 'text/html; charset=utf-8',
@@ -20,7 +59,8 @@ const MIME_TYPES = {
     '.txt': 'text/plain; charset=utf-8',
     '.woff2': 'font/woff2',
     '.woff': 'font/woff',
-    '.ttf': 'font/ttf'
+    '.ttf': 'font/ttf',
+    '.pdf': 'application/pdf'
 };
 
 const server = http.createServer((req, res) => {
@@ -37,29 +77,59 @@ const server = http.createServer((req, res) => {
     const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
     let pathname = decodeURIComponent(parsedUrl.pathname);
 
-    // API: Upload photo replacement to disk
+    // API: Upload photo or report directly to disk (per-project folder when projectSlug is supplied)
     if (req.method === 'POST' && pathname === '/api/upload') {
         let body = '';
         req.on('data', chunk => { body += chunk; });
         req.on('end', () => {
             try {
-                const { photoId, dataUrl } = JSON.parse(body);
+                const { photoId, dataUrl, projectSlug, assetType, fileName } = JSON.parse(body);
                 if (!photoId || !dataUrl) {
                     res.writeHead(400, { 'Content-Type': 'application/json' });
                     return res.end(JSON.stringify({ error: 'Missing photoId or dataUrl' }));
                 }
 
-                const matches = dataUrl.match(/^data:image\/([a-zA-Z0-9+]+);base64,(.+)$/);
+                const matches = dataUrl.match(/^data:([a-zA-Z0-9\/\-+.]+);base64,(.+)$/);
                 if (!matches) {
                     res.writeHead(400, { 'Content-Type': 'application/json' });
                     return res.end(JSON.stringify({ error: 'Invalid dataUrl format' }));
                 }
 
-                let ext = matches[1].toLowerCase();
-                if (ext === 'jpeg') ext = 'jpg';
+                const mimeType = matches[1].toLowerCase();
+                let ext = 'bin';
+                if (mimeType === 'application/pdf') {
+                    ext = 'pdf';
+                } else if (mimeType.startsWith('image/')) {
+                    ext = mimeType.replace('image/', '');
+                    if (ext === 'jpeg') ext = 'jpg';
+                } else {
+                    ext = mimeType.split('/')[1] || 'bin';
+                }
                 const base64Data = matches[2];
                 const buffer = Buffer.from(base64Data, 'base64');
 
+                // If projectSlug is provided, save inside projects/<projectSlug>/<images|reports>/
+                if (projectSlug && typeof projectSlug === 'string' && projectSlug.trim()) {
+                    const isReport = assetType === 'reports' || mimeType === 'application/pdf' || String(photoId).startsWith('report-');
+                    const subFolder = isReport ? 'reports' : 'images';
+                    const { safeSlug, imagesDir, reportsDir } = ensureProjectFolders(projectSlug.trim());
+                    const targetDir = isReport ? reportsDir : imagesDir;
+
+                    let finalFilename = sanitizeUploadFileName(fileName, photoId, ext);
+                    let filePath = path.join(targetDir, finalFilename);
+                    if (fs.existsSync(filePath)) {
+                        const parsed = path.parse(finalFilename);
+                        finalFilename = `${parsed.name}-${Date.now().toString().slice(-6)}${parsed.ext}`;
+                        filePath = path.join(targetDir, finalFilename);
+                    }
+
+                    fs.writeFileSync(filePath, buffer);
+                    const assetUrl = `projects/${safeSlug}/${subFolder}/${finalFilename}`;
+                    res.writeHead(200, { 'Content-Type': 'application/json' });
+                    return res.end(JSON.stringify({ url: assetUrl, filename: finalFilename, folder: `projects/${safeSlug}/${subFolder}` }));
+                }
+
+                // Default flat upload behavior (team portraits, hero/about images, etc.)
                 const filename = `${photoId}.${ext}`;
                 const uploadDir = path.join(BASE_DIR, 'images', 'uploads');
                 if (!fs.existsSync(uploadDir)) {
@@ -85,6 +155,59 @@ const server = http.createServer((req, res) => {
                 return res.end(JSON.stringify({ url: assetUrl, filename }));
             } catch (err) {
                 console.error('Upload error:', err);
+                res.writeHead(500, { 'Content-Type': 'application/json' });
+                return res.end(JSON.stringify({ error: err.message }));
+            }
+        });
+        return;
+    }
+
+    // API: Move draft project folder to final named project folder
+    if (req.method === 'POST' && pathname === '/api/move-project-folder') {
+        let body = '';
+        req.on('data', chunk => { body += chunk; });
+        req.on('end', () => {
+            try {
+                const { fromSlug, toSlug } = JSON.parse(body);
+                if (!fromSlug || !toSlug) {
+                    res.writeHead(400, { 'Content-Type': 'application/json' });
+                    return res.end(JSON.stringify({ error: 'Missing fromSlug or toSlug' }));
+                }
+                const safeFrom = slugifyProjectName(fromSlug);
+                const safeTo = slugifyProjectName(toSlug);
+                const fromRoot = path.join(PROJECTS_DIR, safeFrom);
+                if (safeFrom === safeTo || !fs.existsSync(fromRoot)) {
+                    ensureProjectFolders(safeTo);
+                    res.writeHead(200, { 'Content-Type': 'application/json' });
+                    return res.end(JSON.stringify({
+                        fromPrefix: `projects/${safeFrom}/`,
+                        toPrefix: `projects/${safeTo}/`
+                    }));
+                }
+
+                const { imagesDir: toImages, reportsDir: toReports } = ensureProjectFolders(safeTo);
+                for (const [sub, destDir] of [['images', toImages], ['reports', toReports]]) {
+                    const srcSub = path.join(fromRoot, sub);
+                    if (fs.existsSync(srcSub)) {
+                        for (const f of fs.readdirSync(srcSub)) {
+                            const srcFile = path.join(srcSub, f);
+                            let destFile = path.join(destDir, f);
+                            if (fs.existsSync(destFile)) {
+                                const parsed = path.parse(f);
+                                destFile = path.join(destDir, `${parsed.name}-${Date.now().toString().slice(-5)}${parsed.ext}`);
+                            }
+                            fs.renameSync(srcFile, destFile);
+                        }
+                    }
+                }
+                fs.rmSync(fromRoot, { recursive: true, force: true });
+
+                res.writeHead(200, { 'Content-Type': 'application/json' });
+                return res.end(JSON.stringify({
+                    fromPrefix: `projects/${safeFrom}/`,
+                    toPrefix: `projects/${safeTo}/`
+                }));
+            } catch (err) {
                 res.writeHead(500, { 'Content-Type': 'application/json' });
                 return res.end(JSON.stringify({ error: err.message }));
             }
@@ -211,7 +334,16 @@ const server = http.createServer((req, res) => {
             req.on('end', () => {
                 try {
                     const parsed = JSON.parse(body);
-                    fs.writeFileSync(collectionFile, JSON.stringify(parsed.data !== undefined ? parsed.data : parsed, null, 2));
+                    const payload = parsed.data !== undefined ? parsed.data : parsed;
+                    if ((collection === 'projects' || collection === 'nalam') && Array.isArray(payload)) {
+                        for (const item of payload) {
+                            const name = item && (item.fullTitle || item.title);
+                            if (name) {
+                                ensureProjectFolders(name);
+                            }
+                        }
+                    }
+                    fs.writeFileSync(collectionFile, JSON.stringify(payload, null, 2));
                     res.writeHead(200, { 'Content-Type': 'application/json' });
                     return res.end(JSON.stringify({ success: true }));
                 } catch (err) {
@@ -294,6 +426,6 @@ server.listen(PORT, () => {
     console.log(`  Sezhiyam Foundation Server Running:`);
     console.log(`  Local URL:   http://localhost:${PORT}`);
     console.log(`  Gallery:     http://localhost:${PORT}/gallery.html`);
-    console.log(`  Admin:       http://localhost:${PORT}/admin.html`);
+    console.log(`  Admin:       http://localhost:${PORT}/#admin`);
     console.log(`===============================================`);
 });

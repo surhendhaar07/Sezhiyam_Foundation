@@ -1,0 +1,167 @@
+{
+  "hero": {
+    "welcomeBadge": "WELCOME TO SEZHIYAM FOUNDATION",
+    "headlinePart1": "Shaping Tamil Nadu with",
+    "headlineHighlight": "Heart",
+    "headlinePart2": "& Purpose",
+    "tagline": "Together, We Can Create a Better Tomorrow",
+    "primaryBtnText": "Donate Now",
+    "secondaryBtnText": "Explore Our Work",
+    "secondaryBtnLink": "#about",
+    "trustMarkers": [
+      "✓ Registered NGO",
+      "✓ Transparent Financials"
+    ],
+    "bgImage": "/images/uploads/hero-bg.jpg"
+  },
+  "stats": {
+    "metric1": {
+      "icon": "far fa-heart",
+      "number": "2024",
+      "label": "ESTABLISHED YEAR"
+    },
+    "metric2": {
+      "icon": "fas fa-users",
+      "number": "5,000+",
+      "label": "BENEFICIARIES REACHED",
+      "autoSync": true
+    },
+    "metric3": {
+      "icon": "fas fa-indian-rupee-sign",
+      "number": "₹2,00,000+",
+      "label": "FUNDS MOBILIZED",
+      "autoSync": true
+    },
+    "metric4": {
+      "icon": "fas fa-building-ngo",
+      "number": "20+",
+      "label": "PROJECTS COMPLETED",
+      "autoSync": true
+    },
+    "metric5": {
+      "icon": "fas fa-people-carry-box",
+      "number": "100+",
+      "label": "ACTIVE VOLUNTEERS"
+    }
+  },
+  "about": {
+    "tag": "About Us",
+    "badge": "2+ Years",
+    "titlePart1": "Building a Better Future Through",
+    "titleHighlight": "Compassion",
+    "paragraphs": [
+      "Sezhiyam Foundation is a social service organization dedicated to uplifting underserved communities and creating opportunities for a better tomorrow. What began as Makkalil Oruvan Foundation continues its journey as Sezhiyam Foundation, carrying forward the same commitment to compassion, service, and meaningful change.",
+      "Through community welfare initiatives, educational support, health-related activities, livelihood development, and youth participation, we strive to address real community needs with care and responsibility. We believe that even a small act of kindness can create a lasting difference when people come together for a common purpose.",
+      "Our mission is not just to provide immediate support, but to encourage self-reliance, strengthen communities, and create sustainable positive change."
+    ],
+    "pillars": [
+      "Community Empowerment",
+      "Education for All",
+      "Health and Well-being",
+      "Sustainable Livelihoods",
+      "Youth Volunteering"
+    ],
+    "mainImage": "/images/uploads/about-volunteers.png",
+    "accentImage": "/images/uploads/about-moment.jpg",
+    "ctaText": "Learn More About Us",
+    "ctaLink": "#reach"
+  },
+  "wings": {
+    "badge": "Organizational Wings",
+    "title": "Four Wings, One Mission",
+    "subtitle": "Focused organizational wings driving specialized humanitarian initiatives.",
+    "items": [
+      {
+        "code": "WING 01",
+        "name": "Education Wing",
+        "desc": "Providing term school fee aid, notebooks, stationery, and learning materials to underprivileged students.",
+        "icon": "fas fa-graduation-cap",
+        "iconTheme": "gold",
+        "inchargeName": "SURYAKANT.K",
+        "inchargeRole": "Wing Incharge",
+        "inchargeDept": "Education Wing",
+        "inchargePhoto": "images/uploads/wing-suryakant.jpg",
+        "fallbackIcon": "fas fa-user-tie"
+      },
+      {
+        "code": "WING 02",
+        "name": "Women's Empowerment",
+        "desc": "Menstrual health hygiene programs, sanitary kit distribution, and vocational skill support for women.",
+        "icon": "fas fa-venus font-bold",
+        "iconTheme": "pink",
+        "inchargeName": "KAVITHA.R",
+        "inchargeRole": "Wing Incharge",
+        "inchargeDept": "Women's Empowerment",
+        "inchargePhoto": "images/uploads/wing-kavitha.jpg",
+        "fallbackIcon": "fas fa-user"
+      },
+      {
+        "code": "WING 03",
+        "name": "Medical & Health Wing",
+        "desc": "NALAM welfare fests, free medical checkup camps, and essential health kit distribution.",
+        "icon": "fas fa-heart-pulse",
+        "iconTheme": "forest",
+        "inchargeName": "Medical Team",
+        "inchargeRole": "Wing Incharge",
+        "inchargeDept": "Medical & Health Wing",
+        "inchargePhoto": "",
+        "fallbackIcon": "fas fa-user-doctor"
+      },
+      {
+        "code": "WING 04",
+        "name": "Skill Development",
+        "desc": "Environmental drives, youth skill training workshops, and practical career mentoring.",
+        "icon": "fas fa-seedling",
+        "iconTheme": "emerald",
+        "inchargeName": "MANISH KUMAR.V",
+        "inchargeRole": "Wing Incharge",
+        "inchargeDept": "Skill Development",
+        "inchargePhoto": "images/uploads/wing-manish-kumar.jpg",
+        "fallbackIcon": "fas fa-user-gear"
+      }
+    ]
+  },
+  "volunteer": {
+    "badge": "Join Our Mission",
+    "title": "\"YOUR TIME. YOUR SUPPORT. YOUR IMPACT.\"",
+    "tagline": "Collaborate with Sezhiyam Foundation to expand ground welfare drives across Tamil Nadu.",
+    "cards": [
+      {
+        "title": "Volunteer Squad",
+        "desc": "Join our field operations during healthcare camps, student drives, and food distributions.",
+        "icon": "fas fa-hands-helping",
+        "actionText": "Register as Volunteer"
+      },
+      {
+        "title": "Corporate CSR",
+        "desc": "Direct CSR partnerships with rigorous audit trails and on-the-ground impact documentation.",
+        "icon": "fas fa-building",
+        "actionText": "Partner with Us"
+      },
+      {
+        "title": "Monthly Guardian",
+        "desc": "Sponsor recurring monthly educational fees and nutrition for underprivileged children.",
+        "icon": "fas fa-heart",
+        "actionText": "Start Monthly Giving"
+      },
+      {
+        "title": "In-Kind Provisions",
+        "desc": "Contribute food grains, stationery kits, medical supplies, and clothes directly.",
+        "icon": "fas fa-box-open",
+        "actionText": "Contribute Goods"
+      }
+    ]
+  },
+  "contact": {
+    "bankName": "Canara Bank",
+    "accountName": "SEZHIYAM FOUNDATION",
+    "accountNumber": "120038891583",
+    "ifsc": "CNRB0016008",
+    "branch": "Tambaram, Chennai",
+    "upiId": "sezhiyamfoundation@upi",
+    "regNotice": "Registered Non-Profit Organization under Indian Trusts Act, 1882. 80G & 12A Certified.",
+    "phone": "+91 97899 44383",
+    "email": "sezhiyamfoundation@gmail.com",
+    "address": "Chennai & Madurai Regional Wings, Tamil Nadu, India"
+  }
+}

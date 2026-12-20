@@ -1,0 +1,120 @@
+[
+  {
+    "id": "hero",
+    "name": "Hero / Landing Screen",
+    "navLabel": "Home",
+    "href": "#hero",
+    "visible": true,
+    "showInNav": true,
+    "description": "Hero banner with title, tagline, donation button & trust markers"
+  },
+  {
+    "id": "stats",
+    "name": "Impact Numbers Strip",
+    "navLabel": "",
+    "href": "",
+    "visible": true,
+    "showInNav": false,
+    "description": "5 verified impact metric cards (Beneficiaries, Funds, Projects, etc.)"
+  },
+  {
+    "id": "about",
+    "name": "About Us",
+    "navLabel": "About",
+    "href": "#about",
+    "visible": true,
+    "showInNav": true,
+    "description": "Editorial story, values checklist, and community photography"
+  },
+  {
+    "id": "pillars",
+    "name": "Core Pillars & Mission",
+    "navLabel": "",
+    "href": "",
+    "visible": true,
+    "showInNav": false,
+    "description": "Direct Action, Radical Transparency, Sustainable Impact"
+  },
+  {
+    "id": "nalam",
+    "name": "Project NALAM Fest",
+    "navLabel": "NALAM",
+    "href": "#nalam",
+    "visible": true,
+    "showInNav": true,
+    "description": "Festive community welfare drives (NALAM 1.0 & 2.0)"
+  },
+  {
+    "id": "timeline",
+    "name": "Chronological Timeline (Page)",
+    "navLabel": "Timeline",
+    "href": "#timeline",
+    "visible": true,
+    "showInNav": true,
+    "description": "Dedicated standalone page showcasing verified milestones from 2024 to 2026"
+  },
+  {
+    "id": "impact",
+    "name": "Journey & Impact Showcase",
+    "navLabel": "Journey & Impact",
+    "href": "#impact",
+    "visible": true,
+    "showInNav": true,
+    "description": "Dominant featured story + supporting cards with photo lightboxes"
+  },
+  {
+    "id": "reach",
+    "name": "Statewide Presence (Map)",
+    "navLabel": "Where We Work",
+    "href": "#reach",
+    "visible": true,
+    "showInNav": true,
+    "description": "Interactive Tamil Nadu SVG map with live pins & district activities"
+  },
+  {
+    "id": "gallery",
+    "name": "Gallery Page",
+    "navLabel": "Gallery",
+    "href": "gallery.html",
+    "visible": true,
+    "showInNav": true,
+    "isExternal": true,
+    "description": "Link to official standalone 16-project gallery"
+  },
+  {
+    "id": "team",
+    "name": "Team & Leadership",
+    "navLabel": "Team",
+    "href": "#team",
+    "visible": true,
+    "showInNav": true,
+    "description": "Core leadership trustees & state management team"
+  },
+  {
+    "id": "wings",
+    "name": "Strategic Wings",
+    "navLabel": "Wings",
+    "href": "#wings",
+    "visible": true,
+    "showInNav": true,
+    "description": "Health Wing, Education Wing, Welfare Wing, Environment Wing"
+  },
+  {
+    "id": "volunteer",
+    "name": "Join Our Mission (Volunteer)",
+    "navLabel": "Volunteer",
+    "href": "#get-involved",
+    "visible": true,
+    "showInNav": true,
+    "description": "Volunteer Squad, CSR Partnership, Monthly Giving, In-Kind Support"
+  },
+  {
+    "id": "contact",
+    "name": "Contact & Transparency",
+    "navLabel": "Contact",
+    "href": "#contact",
+    "visible": true,
+    "showInNav": true,
+    "description": "Bank transfer details, 80G tax exemption, contact form & address"
+  }
+]

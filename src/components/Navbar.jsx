@@ -1,219 +1,197 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { DEFAULT_SECTIONS, fetchCollection } from '../data/store';
 
-export default function Navbar({ onOpenDonation, currentPage = 'home' }) {
+export default function Navbar({ onOpenDonation, sections: propSections }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('hero');
+  const [localSections, setLocalSections] = useState(propSections || DEFAULT_SECTIONS);
+  const progressRef = useRef(null);
+
+  // Sync with propSections if provided, otherwise fetch and listen for storage updates
+  useEffect(() => {
+    if (propSections && propSections.length > 0) {
+      setLocalSections(propSections);
+    }
+  }, [propSections]);
+
+  useEffect(() => {
+    const loadSections = async () => {
+      const data = await fetchCollection('site_sections', DEFAULT_SECTIONS);
+      if (data && Array.isArray(data) && data.length > 0) {
+        setLocalSections(data);
+      }
+    };
+    loadSections();
+
+    const handleStorage = () => {
+      loadSections();
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, []);
+
+  const effectiveSections = (propSections && propSections.length > 0) ? propSections : localSections;
+  const visibleNavSections = effectiveSections.filter(
+    (s) => s.visible !== false && (s.showInNav || s.navLabel)
+  );
+
+  const navLinks = visibleNavSections.map((s) => ({
+    href: s.href || `#${s.id}`,
+    label: s.navLabel || s.name,
+    id: s.id,
+    isExternal: s.isExternal || (s.href && !s.href.startsWith('#'))
+  }));
+
+  // High-performance scroll tracking: GPU-accelerated requestAnimationFrame with direct DOM transform
+  useEffect(() => {
+    let ticking = false;
+
+    const updateScrollMetrics = () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const ratio = height > 0 ? Math.min(Math.max(winScroll / height, 0), 1) : 0;
+
+      // Update progress bar scale directly on GPU thread (zero reflow, instantaneous tracking)
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
+
+      // Update scrolled state only when changed
+      const scrolled = winScroll > 30;
+      setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+
+      // ScrollSpy logic matching currently visible on-page section targets
+      const spyTargets = visibleNavSections
+        .map((s) => (s.href && s.href.startsWith('#') ? s.href.substring(1) : s.id))
+        .filter(Boolean);
+
+      for (let i = spyTargets.length - 1; i >= 0; i--) {
+        const el = document.getElementById(spyTargets[i]);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 140) {
+            setActiveSection((prev) => (prev !== spyTargets[i] ? spyTargets[i] : prev));
+            break;
+          }
+        }
+      }
+
+      ticking = false;
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateScrollMetrics);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    updateScrollMetrics();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [visibleNavSections]);
 
   return (
-    <header className="sticky top-0 z-[9999] w-full transition-all duration-300 bg-cream shadow-sm">
-      {/* Top Value Banner */}
-      <div className="hidden md:block bg-forest text-cream/90 text-xs">
-        <div className="mx-auto max-w-[1400px] px-6 lg:px-12 py-2 text-center">
-          <p className="tracking-[0.2em] uppercase font-semibold">Compassion · Integrity · Respect</p>
-        </div>
-      </div>
+    <header
+      id="navbar"
+      className={`sticky top-0 z-40 transition-all duration-300 shadow-md ${
+        isScrolled ? 'is-scrolled' : ''
+      }`}
+      style={{ backgroundColor: '#133024' }}
+    >
+      {/* Scroll Progress Bar (Instant GPU scaleX without CSS transition delay) */}
+      <div
+        id="scrollProgressBar"
+        ref={progressRef}
+        style={{ transform: 'scaleX(0)' }}
+      />
 
-      {/* Main Nav Bar */}
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-12">
-        <div className="flex h-20 items-center justify-between gap-6">
-          {/* Brand Logo & Wordmark */}
-          <a className="flex items-center gap-3 shrink-0 min-w-0" href="#hero">
-            <span className="relative h-12 w-12 shrink-0 rounded-full overflow-hidden bg-white ring-1 ring-forest/10 flex items-center justify-center p-1">
-              <img
-                alt="SEZHIYAM FOUNDATION"
-                className="object-contain w-full h-full"
-                src="/images/logo.png"
-              />
-            </span>
-            <span className="font-serif font-bold text-forest text-lg sm:text-2xl leading-tight">
-              sezhiyam
-              <span className="block text-[10px] sm:text-[12px] font-sans font-semibold text-gold tracking-[0.25em] uppercase mt-0.5">
+      <div className="max-w-[1500px] w-full mx-auto px-3 sm:px-5 lg:px-6 xl:px-8 h-16 sm:h-[68px] flex items-center justify-between gap-2 lg:gap-3 xl:gap-4">
+        {/* Left: Brand Logo */}
+        <div className="flex items-center shrink-0">
+          <a href="#hero" className="flex items-center gap-2 lg:gap-2.5 group">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 lg:w-9 lg:h-9 xl:w-10 xl:h-10 2xl:w-11 2xl:h-11 rounded-xl bg-forest-50 p-1 flex items-center justify-center border border-forest-200 group-hover:border-forest-600 transition duration-300 shrink-0 shadow-sm">
+              <img src="/images/logo.png" alt="Sezhiyam Foundation Logo" className="w-full h-full object-contain" />
+            </div>
+            <div>
+              <span className="text-base lg:text-[15px] xl:text-lg 2xl:text-xl font-bold font-serif text-white tracking-tight block leading-none">
+                SEZHIYAM
+              </span>
+              <span className="text-[8px] lg:text-[7.5px] xl:text-[8.5px] 2xl:text-[9.5px] font-bold tracking-[0.2em] text-gold-400 uppercase block mt-0.5">
                 Foundation
               </span>
-            </span>
+            </div>
           </a>
+        </div>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-8">
-            <a
-              className="relative text-sm font-semibold transition-colors text-charcoal-muted hover:text-forest"
-              href="#hero"
-            >
-              Home
-            </a>
-            <a
-              className="relative text-sm font-semibold transition-colors text-charcoal-muted hover:text-forest"
-              href="#about"
-            >
-              About
-            </a>
-            <a
-              className="relative text-sm font-semibold transition-colors text-charcoal-muted hover:text-forest"
-              href="#projects"
-            >
-              Projects
-            </a>
-            <a
-              className="relative text-sm font-semibold transition-colors text-charcoal-muted hover:text-forest"
-              href="#nalam"
-            >
-              NALAM
-            </a>
-            <a
-              className="relative text-sm font-semibold transition-colors text-charcoal-muted hover:text-forest"
-              href="#wings"
-            >
-              Wings
-            </a>
-            <a
-              className="relative text-sm font-semibold transition-colors text-charcoal-muted hover:text-forest"
-              href="#team"
-            >
-              Team
-            </a>
-            <a
-              className="relative text-sm font-semibold transition-colors text-charcoal-muted hover:text-forest"
-              href="#contact"
-            >
-              Contact
-            </a>
-          </nav>
-
-          {/* Action / Donate Button */}
-          <div className="hidden lg:flex items-center gap-3">
-            <button
-              onClick={onOpenDonation}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-gold text-forest-dark text-sm font-bold rounded-full hover:bg-gold-dark hover:text-cream transition-colors shadow-sm cursor-pointer"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-4 w-4"
+        {/* Center: Navigation Links */}
+        <nav className="hidden lg:flex items-center justify-center flex-1 mx-1 xl:mx-3 2xl:mx-5 min-w-0">
+          <div className="flex items-center gap-0.5 xl:gap-1.5 2xl:gap-3 font-bold uppercase text-gold-400 shrink-0 text-xs xl:text-[13px]">
+            {navLinks.map((link) => (
+              <a
+                key={link.id}
+                href={link.href}
+                className={`nav-link transition ${
+                  activeSection === link.id ? 'text-white' : 'text-gold-400 hover:text-white'
+                }`}
               >
-                <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path>
-              </svg>
-              Donate Now
-            </button>
+                {link.label}
+              </a>
+            ))}
           </div>
+        </nav>
 
-          {/* Mobile Menu Toggle Button */}
+        {/* Right: Donate Now CTA */}
+        <div className="hidden lg:flex items-center shrink-0">
           <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden grid place-items-center h-10 w-10 shrink-0 rounded-lg text-forest hover:bg-forest-soft cursor-pointer transition-colors"
-            aria-label="Toggle menu"
+            type="button"
+            id="desktopDonateBtn"
+            onClick={onOpenDonation}
+            className="px-3.5 xl:px-4.5 2xl:px-5 py-2 xl:py-2.2 2xl:py-2.5 rounded-full bg-forest-800 hover:bg-forest-700 text-gold-400 text-[11px] xl:text-xs font-bold uppercase tracking-wider shadow-md hover:shadow-lg transition transform active:scale-95 flex items-center gap-1.5 xl:gap-2 border-2 border-gold-500 cursor-pointer whitespace-nowrap"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-6 w-6"
-            >
-              {isMobileMenuOpen ? (
-                <>
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </>
-              ) : (
-                <>
-                  <line x1="4" y1="6" x2="20" y2="6"></line>
-                  <line x1="4" y1="12" x2="20" y2="12"></line>
-                  <line x1="4" y1="18" x2="20" y2="18"></line>
-                </>
-              )}
-            </svg>
+            <i className="fas fa-heart text-rose-500 text-xs"></i> <span>Donate Now</span>
           </button>
         </div>
+
+        {/* Mobile Hamburger Toggle */}
+        <button
+          id="mobileMenuBtn"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="lg:hidden p-2.5 rounded-xl text-gold-400 hover:bg-forest-800 transition focus:outline-none"
+          aria-label="Toggle Navigation Menu"
+        >
+          <i className={`fas ${isMobileMenuOpen ? 'fa-times' : 'fa-bars'} text-xl`} id="menuIcon"></i>
+        </button>
       </div>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile Drawer Menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden border-t border-forest/10 bg-cream px-6 py-6 space-y-4 shadow-xl">
-          <nav className="flex flex-col space-y-3 font-semibold text-charcoal">
+        <div
+          id="mobileDrawer"
+          className="lg:hidden border-t border-forest-800 bg-[#133024]/98 backdrop-blur-lg px-6 pt-4 pb-6 space-y-3 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto"
+        >
+          {navLinks.map((link) => (
             <a
-              href="#hero"
+              key={link.id}
+              href={link.href}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="py-1 hover:text-forest"
+              className="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800"
             >
-              Home
+              {link.label}
             </a>
-            <a
-              href="#about"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="py-1 hover:text-forest"
-            >
-              About
-            </a>
-            <a
-              href="#projects"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="py-1 hover:text-forest"
-            >
-              Projects
-            </a>
-            <a
-              href="#nalam"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="py-1 hover:text-forest"
-            >
-              NALAM
-            </a>
-            <a
-              href="#wings"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="py-1 hover:text-forest"
-            >
-              Wings
-            </a>
-            <a
-              href="#team"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="py-1 hover:text-forest"
-            >
-              Team
-            </a>
-            <a
-              href="#contact"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="py-1 hover:text-forest"
-            >
-              Contact
-            </a>
-          </nav>
-          <div className="pt-2">
+          ))}
+          <div className="pt-4">
             <button
+              type="button"
+              id="mobileDonateBtn"
               onClick={() => {
                 setIsMobileMenuOpen(false);
                 onOpenDonation();
               }}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gold text-forest-dark text-sm font-bold rounded-full hover:bg-gold-dark hover:text-cream shadow-md cursor-pointer"
+              className="w-full py-3 rounded-full bg-forest-800 hover:bg-forest-700 text-gold-400 font-bold text-center flex items-center justify-center gap-2 shadow-md uppercase text-xs tracking-wider border border-gold-500 cursor-pointer"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-4 w-4"
-              >
-                <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path>
-              </svg>
-              Donate Now
+              <i className="fas fa-heart text-rose-500"></i> Donate Now
             </button>
           </div>
         </div>

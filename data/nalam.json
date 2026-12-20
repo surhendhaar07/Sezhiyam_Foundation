@@ -1,16 +1,71 @@
 [
   {
-    "title": "NALAM Fest 2025",
-    "status": "Active",
-    "img": "images/uploads/nalam-01.png",
-    "desc": "Integrated community fest celebrating holistic wellness, youth empowerment workshops, and traditional cultural joy-sharing for 1,200+ local families.",
-    "screenings": "1,200+ Beneficiaries"
+    "title": "NALAM 1.0 Diwali Special Welfare Initiative",
+    "fullTitle": "NALAM 1.0 Diwali Special Welfare Initiative",
+    "badge": "NALAM 1.0",
+    "category": "Community Welfare",
+    "location": "Good Life Centre, Tambaram",
+    "district": "Chennai",
+    "city": "Tambaram",
+    "date": "18/10/2025",
+    "duration": "1 day",
+    "beneficiaries": "1,200",
+    "status": "Completed",
+    "img": "projects/nalam-1-0-diwali-special-welfare-initiative/images/nalam-01.png",
+    "cover": "projects/nalam-1-0-diwali-special-welfare-initiative/images/nalam-01.png",
+    "photos": [
+      "projects/nalam-1-0-diwali-special-welfare-initiative/images/nalam-01.png",
+      "projects/nalam-1-0-diwali-special-welfare-initiative/images/impact-04.jpg",
+      "projects/nalam-1-0-diwali-special-welfare-initiative/images/impact-05.png"
+    ],
+    "fundsReceived": "₹85,000",
+    "fundsUsed": "₹82,500",
+    "fundsUtilized": "97%",
+    "desc": "The NALAM 1.0 Diwali Special Welfare Initiative was organized at Good Life Centre, Tambaram, bringing festive joy, essential provisions, and community nourishment to 1,200+ individuals.\n\nThe foundation's field volunteers distributed full ration packages, newly tailored festive clothes, slippers, sweets, and celebratory items to underprivileged families, homeless residents, and elders.\n\nEvery rupee contributed by donors directly empowered beneficiaries, leaving complete financial transparency and verified community impact across Tambaram.",
+    "screenings": "1,200+ Beneficiaries",
+    "items": [
+      "Food",
+      "Ration Kits",
+      "Clothes",
+      "Slippers",
+      "Sweets",
+      "Crackers",
+      "Games"
+    ]
   },
   {
-    "title": "NALAM Fest 2024 (Inaugural)",
+    "title": "NALAM 2.0 Pongal Special Welfare Initiative",
+    "fullTitle": "NALAM 2.0 Pongal Special Welfare Initiative",
+    "badge": "NALAM 2.0",
+    "category": "Community Welfare",
+    "location": "Sriperumbudur",
+    "district": "Sriperumbudur",
+    "city": "Sriperumbudur Town",
+    "date": "14/01/2026",
+    "duration": "1 day",
+    "beneficiaries": "850",
     "status": "Completed",
-    "img": "images/uploads/nalam-02.png",
-    "desc": "Inaugural edition in Tambaram celebrating holistic community welfare, skill workshops, educational counseling, and senior citizen aid.",
-    "screenings": "850+ Beneficiaries"
+    "img": "projects/nalam-2-0-pongal-special-welfare-initiative/images/nalam-02.png",
+    "cover": "projects/nalam-2-0-pongal-special-welfare-initiative/images/nalam-02.png",
+    "photos": [
+      "projects/nalam-2-0-pongal-special-welfare-initiative/images/nalam-02.png",
+      "projects/nalam-2-0-pongal-special-welfare-initiative/images/impact-07.jpg",
+      "projects/nalam-2-0-pongal-special-welfare-initiative/images/impact-08.png"
+    ],
+    "fundsReceived": "₹95,000",
+    "fundsUsed": "₹92,800",
+    "fundsUtilized": "98%",
+    "desc": "The NALAM 2.0 Pongal Special Welfare Initiative was conducted in Sriperumbudur supporting 40 underserved families with comprehensive harvest celebration kits, fresh cooked meals, and traditional festivities.\n\nEach verified family received high-quality raw provisions including rice, wheat flour, cold-pressed cooking oil, lentils, rava, and harvest sugarcane along with festive community recreation.\n\nThe drive was made possible through dedicated local contributions, youth volunteers, and transparent grassroots financial deployment.",
+    "screenings": "850+ Beneficiaries",
+    "items": [
+      "Rice",
+      "Wheat Flour",
+      "Cooking Oil",
+      "Dal",
+      "Rava",
+      "Sugarcane",
+      "Fresh Food",
+      "Community Activities"
+    ]
   }
 ]

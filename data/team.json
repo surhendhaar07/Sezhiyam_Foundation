@@ -1,50 +1,58 @@
 [
   {
+    "name": "Mr.Rubeswaran A",
+    "role": "Founder & Chairman",
     "img": "images/uploads/team-rubeswaran.jpg",
-    "badge": "Core Leadership",
-    "name": "Rubeswaran",
-    "role": "Founder & President"
+    "badge": "Founder & Chairman",
+    "bio": "As Founder & Chairman of Sezhiyam Foundation, Mr. Rubeswaran A drives the organization's overarching vision, core humanitarian principles, and strategic ground welfare initiatives across Tamil Nadu. Dedicated to transparent community empowerment, he leads grassroots programs with uncompromising integrity and devotion."
   },
   {
+    "name": "Ms.Priyadharshini A",
+    "role": "Managing Director",
     "img": "images/uploads/team-priyadarshini.jpg",
-    "badge": "Core Leadership",
-    "name": "Priyadarshini",
-    "role": "Co-Founder & VP"
+    "badge": "Managing Director",
+    "bio": "As Managing Director, Ms. Priyadharshini A guides organizational governance, community partnerships, and flagship programs like NALAM Fest. Her leadership ensures every initiative fosters dignity, sustainable livelihoods, and measurable health support for underserved families."
   },
   {
-    "img": "images/uploads/team-jobel.jpg",
-    "badge": "Core Leadership",
-    "name": "Jobel",
-    "role": "General Secretary"
-  },
-  {
-    "img": "images/uploads/team-surhendhaar.jpg",
-    "badge": "Core Leadership",
-    "name": "Surhendhaar",
-    "role": "Executive Director"
-  },
-  {
+    "name": "Mr.Thineshwar",
+    "role": "Manager",
     "img": "images/uploads/team-thineshwar.jpg",
-    "badge": "Core Leadership",
-    "name": "Thineshwar",
-    "role": "Joint Secretary"
+    "badge": "Manager",
+    "bio": "The Manager oversees day-to-day activities, coordinates volunteers, and supports the execution of community projects. Their focus is on ensuring that every initiative is organized, practical, and meaningful to its beneficiaries."
   },
   {
-    "img": "images/uploads/team-manish.jpg",
-    "badge": "Core Leadership",
+    "name": "Mr.Surhendhaar V",
+    "role": "Treasurer",
+    "img": "images/uploads/team-surhendhaar.jpg",
+    "badge": "Treasurer",
+    "bio": "As Treasurer, Mr. Surhendhaar V stewards the foundation's financial governance, budget compliance, and complete donor transparency. He ensures every single rupee contributed directly empowers verified beneficiaries with strict accounting accountability."
+  },
+  {
+    "name": "Mr.jobel Creflo C",
+    "role": "Secretary",
+    "img": "images/uploads/team-jobel.jpg",
+    "badge": "Secretary",
+    "bio": "As Secretary, Mr. Jobel Creflo C manages institutional records, legal documentation, and official correspondence. He coordinates communication across partner organizations, volunteers, and public institutions to maintain seamless operational efficiency."
+  },
+  {
     "name": "Manish Kumar",
-    "role": "Head of Operations"
+    "role": "Advisor",
+    "img": "images/uploads/team-manish.jpg",
+    "badge": "Advisor",
+    "bio": "As Advisor, Manish Kumar brings strategic counsel, youth mobilization expertise, and community welfare guidance. He assists the core leadership in expanding outreach programs and forging impactful social collaborations across regions."
   },
   {
+    "name": "Mr.Jitesh J",
+    "role": "Fundraiser",
     "img": "images/uploads/team-jitesh.jpg",
-    "badge": "Core Leadership",
-    "name": "Jitesh",
-    "role": "PRO & Media"
+    "badge": "Fundraiser",
+    "bio": "As Fundraiser, Mr. Jitesh J leads resource mobilization, donor relations, and campaign outreach. He connects philanthropic contributors with grassroots community causes, ensuring continuous funding for emergency drives and welfare distributions."
   },
   {
+    "name": "Mr.Vimal R V",
+    "role": "Project Director",
     "img": "images/uploads/team-vimal.jpg",
-    "badge": "Core Leadership",
-    "name": "Vimal",
-    "role": "Field Coordinator"
+    "badge": "Project Director",
+    "bio": "As Project Director, Mr. Vimal R V leads field drives, logistics deployment, and direct on-ground distribution. He supervises volunteer operations during relief missions, ensuring compassionate and prompt aid delivery to target communities."
   }
 ]

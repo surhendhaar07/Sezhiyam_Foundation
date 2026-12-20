@@ -7,7 +7,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: './index.html',
-        app: './app.html'
+        timeline: './timeline.html'
       }
     }
   },

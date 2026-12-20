@@ -79,16 +79,19 @@ body {
     background: var(--forest-primary);
 }
 
-/* Scroll Progress Indicator */
+/* Scroll Progress Indicator — Instant, GPU-Accelerated at 120Hz/144Hz with zero lag */
 #scrollProgressBar {
     position: absolute;
     bottom: 0;
     left: 0;
     height: 3px;
     background: linear-gradient(90deg, var(--forest-emerald), var(--gold-warm));
-    width: 0%;
+    width: 100%;
+    transform-origin: left;
+    transform: scaleX(0);
     z-index: 50;
-    transition: width 0.1s ease-out;
+    will-change: transform;
+    pointer-events: none;
 }
 
 /* ================= NAVIGATION BAR (#navbar) ================= */
@@ -1025,13 +1028,19 @@ body {
 }
 
 .map-marker-btn:hover {
-    transform: translate(-50%, -50%) scale(1.15);
     z-index: 30;
 }
 
 .map-marker-btn.is-active {
-    transform: translate(-50%, -50%) scale(1.22);
     z-index: 35;
+}
+
+.map-marker-btn:hover .map-pin-icon-box {
+    transform: scale(1.12);
+}
+
+.map-marker-btn.is-active .map-pin-icon-box {
+    transform: scale(1.18);
 }
 
 /* Pulsing radar ring */
@@ -1132,8 +1141,8 @@ body {
     background-color: var(--forest-deep);
     border-color: var(--gold-primary);
     color: var(--gold-light);
-    transform: translateX(-50%) translateY(7px) scale(1.05);
     opacity: 1;
+    box-shadow: 0 4px 12px rgba(10, 48, 28, 0.28);
 }
 
 /* Region Activity Item in Right Panel */
@@ -1197,7 +1206,7 @@ section[id],
 #nalam,
 #get-involved,
 #contact {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 4.5rem;
 }
 
 @media (min-width: 1024px) {
@@ -1213,31 +1222,33 @@ section[id],
     #nalam,
     #get-involved,
     #contact {
-        scroll-margin-top: 6rem;
+        scroll-margin-top: 4.75rem;
     }
 }
 
-/* Directional Map Marker Label Positions (Zero Overlap) */
+/* Directional Map Marker Label Positions (Zero Overlap, 8-Way + Offset Support) */
 .map-marker-label.label-pos-top {
     top: auto;
     bottom: 100%;
     left: 50%;
-    transform: translateX(-50%) translateY(-7px);
+    right: auto;
+    transform: translate(calc(-50% + var(--label-dx, 0px)), calc(-7px + var(--label-dy, 0px)));
 }
 
 .map-marker-btn.is-active .map-marker-label.label-pos-top {
-    transform: translateX(-50%) translateY(-9px) scale(1.05);
+    transform: translate(calc(-50% + var(--label-dx, 0px)), calc(-8px + var(--label-dy, 0px)));
 }
 
 .map-marker-label.label-pos-bottom {
     top: 100%;
     bottom: auto;
     left: 50%;
-    transform: translateX(-50%) translateY(7px);
+    right: auto;
+    transform: translate(calc(-50% + var(--label-dx, 0px)), calc(7px + var(--label-dy, 0px)));
 }
 
 .map-marker-btn.is-active .map-marker-label.label-pos-bottom {
-    transform: translateX(-50%) translateY(9px) scale(1.05);
+    transform: translate(calc(-50% + var(--label-dx, 0px)), calc(8px + var(--label-dy, 0px)));
 }
 
 .map-marker-label.label-pos-left {
@@ -1245,11 +1256,11 @@ section[id],
     bottom: auto;
     left: auto;
     right: 100%;
-    transform: translateY(-50%) translateX(-8px);
+    transform: translate(calc(-8px + var(--label-dx, 0px)), calc(-50% + var(--label-dy, 0px)));
 }
 
 .map-marker-btn.is-active .map-marker-label.label-pos-left {
-    transform: translateY(-50%) translateX(-10px) scale(1.05);
+    transform: translate(calc(-9px + var(--label-dx, 0px)), calc(-50% + var(--label-dy, 0px)));
 }
 
 .map-marker-label.label-pos-right {
@@ -1257,11 +1268,76 @@ section[id],
     bottom: auto;
     left: 100%;
     right: auto;
-    transform: translateY(-50%) translateX(8px);
+    transform: translate(calc(8px + var(--label-dx, 0px)), calc(-50% + var(--label-dy, 0px)));
 }
 
 .map-marker-btn.is-active .map-marker-label.label-pos-right {
-    transform: translateY(-50%) translateX(10px) scale(1.05);
+    transform: translate(calc(9px + var(--label-dx, 0px)), calc(-50% + var(--label-dy, 0px)));
+}
+
+.map-marker-label.label-pos-top-right {
+    top: auto;
+    bottom: 100%;
+    left: 50%;
+    right: auto;
+    transform: translate(calc(6px + var(--label-dx, 0px)), calc(-5px + var(--label-dy, 0px)));
+}
+
+.map-marker-btn.is-active .map-marker-label.label-pos-top-right {
+    transform: translate(calc(6px + var(--label-dx, 0px)), calc(-6px + var(--label-dy, 0px)));
+}
+
+.map-marker-label.label-pos-top-left {
+    top: auto;
+    bottom: 100%;
+    left: auto;
+    right: 50%;
+    transform: translate(calc(-6px + var(--label-dx, 0px)), calc(-5px + var(--label-dy, 0px)));
+}
+
+.map-marker-btn.is-active .map-marker-label.label-pos-top-left {
+    transform: translate(calc(-6px + var(--label-dx, 0px)), calc(-6px + var(--label-dy, 0px)));
+}
+
+.map-marker-label.label-pos-bottom-right {
+    top: 100%;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translate(calc(6px + var(--label-dx, 0px)), calc(5px + var(--label-dy, 0px)));
+}
+
+.map-marker-btn.is-active .map-marker-label.label-pos-bottom-right {
+    transform: translate(calc(6px + var(--label-dx, 0px)), calc(6px + var(--label-dy, 0px)));
+}
+
+.map-marker-label.label-pos-bottom-left {
+    top: 100%;
+    bottom: auto;
+    left: auto;
+    right: 50%;
+    transform: translate(calc(-6px + var(--label-dx, 0px)), calc(5px + var(--label-dy, 0px)));
+}
+
+.map-marker-btn.is-active .map-marker-label.label-pos-bottom-left {
+    transform: translate(calc(-6px + var(--label-dx, 0px)), calc(6px + var(--label-dy, 0px)));
+}
+
+@media (max-width: 640px) {
+    .map-marker-label {
+        font-size: 8.5px;
+        padding: 2px 5px;
+        letter-spacing: 0;
+    }
+    .map-pin-icon-box {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+    }
+    .map-marker-pulse {
+        width: 26px;
+        height: 26px;
+    }
 }
 
 /* ================= DONATION MODAL & OVERLAYS ================= */
@@ -1323,9 +1399,12 @@ section[id],
     body * {
         visibility: hidden;
     }
-    #printableReceipt, #printableReceipt * {
+
+    #printableReceipt,
+    #printableReceipt * {
         visibility: visible;
     }
+
     #printableReceipt {
         position: absolute;
         left: 0;
@@ -1544,110 +1623,6 @@ textarea:focus {
     outline-offset: 3px;
 }
 
-/* ================= PREMIUM ADMIN NAVBAR BUTTON (Pill-shaped, matches DONATE NOW) ================= */
-.nav-admin-btn {
-    display: inline-flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 0.45rem !important;
-    background-color: #174C38 !important;
-    color: #FFFFFF !important;
-    font-size: 0.6875rem !important;
-    /* 11px */
-    font-weight: 700 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.05em !important;
-    padding: 0.45rem 0.9rem !important;
-    border-radius: 9999px !important;
-    /* Full pill-shape like DONATE NOW */
-    border: 1px solid #174C38 !important;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    white-space: nowrap !important;
-    text-decoration: none !important;
-    box-shadow: 0 2px 6px rgba(23, 76, 56, 0.2) !important;
-    cursor: pointer !important;
-    line-height: 1 !important;
-    flex-shrink: 0 !important;
-}
-
-.nav-admin-btn:hover {
-    background-color: #1E5E47 !important;
-    color: #FFFFFF !important;
-    border-color: #D4AF37 !important;
-    /* Thin gold accent */
-    transform: translateY(-1px) scale(1.02) !important;
-    box-shadow: 0 4px 14px rgba(23, 76, 56, 0.28), 0 0 0 1px rgba(212, 175, 55, 0.5) !important;
-}
-
-.nav-admin-btn:active {
-    transform: scale(0.97) translateY(0) !important;
-}
-
-/* Tasteful Gold Accent for Active State (when on admin.html) */
-.nav-admin-btn.active,
-.nav-admin-btn[aria-current="page"] {
-    background-color: #174C38 !important;
-    border-color: #D4AF37 !important;
-    box-shadow: 0 0 0 1.5px #D4AF37, 0 3px 12px rgba(23, 76, 56, 0.3) !important;
-    color: #FFFFFF !important;
-}
-
-/* Dedicated Icon sizing: 22px to 26px wide, strictly inline-block */
-.nav-admin-btn .nav-admin-icon {
-    width: 22px !important;
-    height: 22px !important;
-    min-width: 22px !important;
-    max-width: 26px !important;
-    display: inline-block !important;
-    flex-shrink: 0 !important;
-    vertical-align: middle !important;
-    transition: transform 0.2s ease !important;
-}
-
-.nav-admin-btn:hover .nav-admin-icon,
-.nav-admin-btn.active .nav-admin-icon {
-    transform: scale(1.08);
-}
-
-.nav-admin-btn .nav-admin-label {
-    display: inline-block !important;
-    white-space: nowrap !important;
-    color: #FFFFFF !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.05em !important;
-    line-height: 1 !important;
-}
-
-@media (min-width: 1280px) {
-    .nav-admin-btn {
-        padding: 0.5rem 1rem !important;
-        font-size: 0.75rem !important;
-        /* 12px */
-        gap: 0.5rem !important;
-    }
-
-    .nav-admin-btn .nav-admin-icon {
-        width: 24px !important;
-        height: 24px !important;
-        min-width: 24px !important;
-    }
-}
-
-@media (min-width: 1536px) {
-    .nav-admin-btn {
-        padding: 0.55rem 1.15rem !important;
-        font-size: 0.75rem !important;
-        gap: 0.55rem !important;
-    }
-
-    .nav-admin-btn .nav-admin-icon {
-        width: 25px !important;
-        height: 25px !important;
-        min-width: 25px !important;
-    }
-}
-
 /* Compact nav links at exactly 1024-1199px to prevent crowding */
 @media (min-width: 1024px) and (max-width: 1199px) {
     .nav-link {
@@ -1655,49 +1630,4 @@ textarea:focus {
         font-size: 0.65rem !important;
         letter-spacing: 0.02em !important;
     }
-
-    .nav-admin-btn {
-        padding: 0.38rem 0.7rem !important;
-        font-size: 0.65rem !important;
-    }
-}
-
-/* Mobile Drawer Admin Button (Pill-shaped, touch friendly) */
-.mobile-admin-btn {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    background-color: #174C38 !important;
-    color: #FFFFFF !important;
-    padding: 0.75rem 1.25rem !important;
-    border-radius: 9999px !important;
-    font-weight: 700 !important;
-    font-size: 0.8rem !important;
-    letter-spacing: 0.05em !important;
-    text-transform: uppercase !important;
-    transition: all 0.22s ease !important;
-    border: 1px solid #174C38 !important;
-    box-shadow: 0 2px 8px rgba(23, 76, 56, 0.2) !important;
-    margin-top: 0.5rem !important;
-    margin-bottom: 0.25rem !important;
-    text-decoration: none !important;
-}
-
-.mobile-admin-btn:hover {
-    background-color: #1E5E47 !important;
-    border-color: #D4AF37 !important;
-}
-
-.mobile-admin-btn.active {
-    border-color: #D4AF37 !important;
-    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.7) !important;
-}
-
-.mobile-admin-btn .mobile-admin-icon {
-    width: 24px !important;
-    height: 24px !important;
-    min-width: 24px !important;
-    display: inline-block !important;
-    flex-shrink: 0 !important;
 }

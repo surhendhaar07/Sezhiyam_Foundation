@@ -1,0 +1,35 @@
+[
+  {
+    "id": "user_main_admin",
+    "name": "Main Admin (Executive Director)",
+    "email": "sezhiyamfoundation@gmail.com",
+    "password": "sha256$033cacfb578c59cfd376f9c437d3b18dce454a6c19e0de0efb19e328c38fb34c",
+    "role": "main_admin",
+    "roleTitle": "Executive Director & Super Admin",
+    "isMainAdmin": true,
+    "createdAt": "2024-01-01",
+    "status": "Active"
+  },
+  {
+    "id": "user_ops_01",
+    "name": "Kavin Kumar",
+    "email": "kavin@sezhiyam.org",
+    "password": "sha256$42cc40f2ebc5779d5de722c93b854206e51ef2af7144e3edb66b49499c357c97",
+    "role": "staff",
+    "roleTitle": "Field Operations Coordinator",
+    "isMainAdmin": false,
+    "createdAt": "2025-02-15",
+    "status": "Active"
+  },
+  {
+    "id": "user_ops_02",
+    "name": "Priyadharshini S",
+    "email": "priya@sezhiyam.org",
+    "password": "sha256$e56a5b8dcfdc88b025cca931f37c9faa0f9241b69ead3d1f541fd88b60b58890",
+    "role": "staff",
+    "roleTitle": "Community Welfare Lead",
+    "isMainAdmin": false,
+    "createdAt": "2025-04-10",
+    "status": "Active"
+  }
+]

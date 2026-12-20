@@ -1,23 +1,4 @@
 {
-  "about": "images/uploads/about.jpg?v=1790672202",
-  "education-farhaana": "images/uploads/education-farhaana.png?v=1790672202",
-  "education-merlin": "images/uploads/education-merlin.png?v=1790672202",
-  "impact-01": "images/uploads/impact-01.png?v=1790672202",
-  "impact-02": "images/uploads/impact-02.png?v=1790672202",
-  "impact-03": "images/uploads/impact-03.jpg?v=1790672202",
-  "impact-04": "images/uploads/impact-04.jpg?v=1790672202",
-  "impact-05": "images/uploads/impact-05.png?v=1790672202",
-  "impact-07": "images/uploads/impact-07.jpg?v=1790672202",
-  "impact-08": "images/uploads/impact-08.png?v=1790672202",
-  "impact-09": "images/uploads/impact-09.png?v=1790672203",
-  "impact-10": "images/uploads/impact-10.jpg?v=1790672203",
-  "impact-11": "images/uploads/impact-11.jpg?v=1790672203",
-  "impact-12": "images/uploads/impact-12.png?v=1790672203",
-  "impact-13": "images/uploads/impact-13.png?v=1790672203",
-  "impact-14": "images/uploads/impact-14.png?v=1790672203",
-  "impact-15": "images/uploads/impact-15.png?v=1790672203",
-  "nalam-01": "images/uploads/nalam-01.png?v=1790672203",
-  "nalam-02": "images/uploads/nalam-02.png?v=1790672203",
   "team-rubeswaran": "images/uploads/team-rubeswaran.jpg?v=1790655486",
   "team-priyadarshini": "images/uploads/team-priyadarshini.jpg?v=1790655486",
   "team-jobel": "images/uploads/team-jobel.jpg?v=1790655486",
@@ -28,5 +9,8 @@
   "team-vimal": "images/uploads/team-vimal.jpg?v=1790655486",
   "wing-kavitha": "images/uploads/wing-kavitha.jpg?v=1790672203",
   "wing-manish-kumar": "images/uploads/wing-manish-kumar.jpg?v=1790672203",
-  "wing-suryakant": "images/uploads/wing-suryakant.jpg?v=1790672203"
+  "wing-suryakant": "images/uploads/wing-suryakant.jpg?v=1790672203",
+  "about-moment": "images/uploads/about-moment.jpg",
+  "about-volunteers": "images/uploads/about-volunteers.png",
+  "hero-bg": "images/uploads/hero-bg.jpg"
 }

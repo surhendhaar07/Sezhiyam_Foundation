@@ -541,7 +541,7 @@ const whereWeWorkData = {
                 location: 'Good Life Centre Orphanage, Mannivakkam',
                 date: '04/08/2024',
                 desc: 'Special dinner and recreational engagement bringing joy and warmth to children.',
-                img: 'images/uploads/impact-01.png',
+                img: 'projects/orphanage-visit-and-special-dinner/images/impact-01.png',
                 photoId: 'impact-01'
             },
             {
@@ -549,7 +549,7 @@ const whereWeWorkData = {
                 location: 'Tambaram',
                 date: '14/09/2024',
                 desc: 'Freshly prepared meals and comfort provided to those living on the streets.',
-                img: 'images/uploads/impact-02.png',
+                img: 'projects/roadside-food-drive-and-direct-relief/images/impact-02.png',
                 photoId: 'impact-02'
             },
             {
@@ -557,7 +557,7 @@ const whereWeWorkData = {
                 location: 'Good Shepherd School, Nungambakkam',
                 date: '22/09/2024',
                 desc: 'Youth educational awareness drive in collaboration with Rotaract Club of Madras.',
-                img: 'images/uploads/impact-03.jpg',
+                img: 'projects/fizz-event-with-rotaract-club/images/impact-03.jpg',
                 photoId: 'impact-03'
             },
             {
@@ -565,7 +565,7 @@ const whereWeWorkData = {
                 location: 'Pallavaram Slums',
                 date: '31/10/2024',
                 desc: 'Festive supplies distribution in partnership with Seyal Foundation and emergency disaster support.',
-                img: 'images/uploads/impact-05.png',
+                img: 'projects/diwali-celebration-and-slum-welfare-drive/images/impact-05.png',
                 photoId: 'impact-05'
             },
             {
@@ -573,7 +573,7 @@ const whereWeWorkData = {
                 location: 'Tambaram, Sanatorium & Chrompet',
                 date: '16/02/2025',
                 desc: 'Freshly prepared idly packs and water bottles distributed across transit points.',
-                img: 'images/uploads/impact-09.png',
+                img: 'projects/suburban-transit-food-relief-drive/images/impact-09.png',
                 photoId: 'impact-09'
             },
             {
@@ -581,7 +581,7 @@ const whereWeWorkData = {
                 location: 'Tambaram & Sanatorium',
                 date: '01/05/2025',
                 desc: 'Food packets, biscuits, juice, and water bottles distributed to dedicated workers.',
-                img: 'images/uploads/impact-10.jpg',
+                img: 'projects/labour-day-workers-care-drive/images/impact-10.jpg',
                 photoId: 'impact-10'
             },
             {
@@ -589,7 +589,7 @@ const whereWeWorkData = {
                 location: 'Boaz Public School, Sembakkam',
                 date: '23/06/2025',
                 desc: 'Menstrual health awareness session with 200 organic sanitary pads sponsored by Mahinsure.',
-                img: 'images/uploads/impact-11.jpg',
+                img: 'projects/menstrual-health-and-hygiene-awareness-program/images/impact-11.jpg',
                 photoId: 'impact-11'
             },
             {
@@ -597,7 +597,7 @@ const whereWeWorkData = {
                 location: 'Akshaya Trust',
                 date: '07/09/2025',
                 desc: 'Warm breakfast and a joyful day spent with elders, creating cherished togetherness.',
-                img: 'images/uploads/impact-12.png',
+                img: 'projects/old-age-home-visit-and-care-day/images/impact-12.png',
                 photoId: 'impact-12'
             }
         ]
@@ -613,7 +613,7 @@ const whereWeWorkData = {
                 location: 'Thiruvenkaranai, Kanchipuram District',
                 date: '05/08/2024',
                 desc: 'Vital groceries, rice, wheat flour, rava, and cooking oil distributed to village families.',
-                img: 'images/uploads/impact-04.jpg',
+                img: 'projects/distribution-of-essentials-to-families/images/impact-04.jpg',
                 photoId: 'impact-04'
             },
             {
@@ -621,7 +621,7 @@ const whereWeWorkData = {
                 location: 'Thenambakkam Village, Kanchipuram District',
                 date: '18/10/2025',
                 desc: 'Diwali welfare initiative: food, ration kits, clothes, slippers, sweets, crackers, and games for village families.',
-                img: 'images/uploads/nalam-01.png',
+                img: 'projects/nalam-1-0-diwali-special-welfare-initiative/images/nalam-01.png',
                 photoId: 'nalam-01'
             },
             {
@@ -629,7 +629,7 @@ const whereWeWorkData = {
                 location: 'St. Francis Orphanage, Kaliyanoor',
                 date: '28/12/2024',
                 desc: 'New dresses, bed sheets, rice, and essentials bringing smiles and hope for the year ahead.',
-                img: 'images/uploads/impact-07.jpg',
+                img: 'projects/pre-new-year-celebration-and-warmth-drive/images/impact-07.jpg',
                 photoId: 'impact-07'
             }
         ]
@@ -645,7 +645,7 @@ const whereWeWorkData = {
                 location: 'Irular Community, Puligundram, Chengalpattu',
                 date: '11/01/2025',
                 desc: 'Celebrated Pongal with Irular community in collaboration with Seyal Foundation with festive meals and broomstick machine support.',
-                img: 'images/uploads/impact-08.png',
+                img: 'projects/pongal-community-welfare-and-ration-drive/images/impact-08.png',
                 photoId: 'impact-08'
             }
         ]
@@ -661,7 +661,7 @@ const whereWeWorkData = {
                 location: 'Our Lady of Health School, Velankanni',
                 date: '14/06/2025',
                 desc: 'Assistance towards 11th Standard school fees, school supplies, and uniform aid for student Merlin.',
-                img: 'images/uploads/education-merlin.png',
+                img: 'projects/education-support-merlin/images/education-merlin.png',
                 photoId: 'education-merlin'
             }
         ]
@@ -677,7 +677,7 @@ const whereWeWorkData = {
                 location: 'Kongu Matric School, P. Velur',
                 date: '24/05/2026',
                 desc: '₹20,000 Term-I fee assistance, school bag, and complete stationery items for student B. Farhaana.',
-                img: 'images/uploads/education-farhaana.png',
+                img: 'projects/education-support-b-farhaana/images/education-farhaana.png',
                 photoId: 'education-farhaana'
             }
         ]
@@ -693,7 +693,7 @@ const whereWeWorkData = {
                 location: 'Sriperumbudur',
                 date: 'Pongal Initiative',
                 desc: '40 families received full provision kits (rice, wheat flour, cooking oil, dal, rava, sugarcane), fresh food, and community activities.',
-                img: 'images/uploads/nalam-02.png',
+                img: 'projects/nalam-2-0-pongal-special-welfare-initiative/images/nalam-02.png',
                 photoId: 'nalam-02'
             },
             {
@@ -701,7 +701,7 @@ const whereWeWorkData = {
                 location: 'Isaac Newton Hall, Sri Sairam Engineering College',
                 date: '12/08/2026',
                 desc: 'Youth leadership and social change conference organized in association with Sri Sairam Engineering College.',
-                img: 'images/uploads/impact-13.png',
+                img: 'projects/annual-labour-day-food-relief/images/impact-13.png',
                 photoId: 'impact-13'
             }
         ]

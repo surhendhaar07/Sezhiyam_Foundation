@@ -6,7 +6,7 @@ A comprehensive, state-of-the-art replication of [Sezhiyam Foundation](https://s
 
 ## 🔐 Admin Panel Credentials
 
-- **Portal URL**: [http://localhost:3000/admin.html](http://localhost:3000/admin.html)
+- **Portal URL**: [http://localhost:3000/#admin](http://localhost:3000/#admin)
 - **Email ID**: `sezhiyamfoundation@gmail.com`
 - **Password**: `Sezhiyam@2026`
 
@@ -85,7 +85,7 @@ The Admin Panel features a modern floating sidebar layout with 9 operational mod
 The server is already running on port **3000**:
 - **Public Site**: [http://localhost:3000](http://localhost:3000)
 - **Gallery**: [http://localhost:3000/gallery.html](http://localhost:3000/gallery.html)
-- **Admin Panel**: [http://localhost:3000/admin.html](http://localhost:3000/admin.html)
+- **Admin Panel**: [http://localhost:3000/#admin](http://localhost:3000/#admin)
 
 To restart the server in any terminal:
 ```bash

@@ -1,20 +1,246 @@
 [
   {
+    "id": "chennai",
     "number": "01",
-    "name": "Tambaram & Chennai HQ",
+    "name": "Chennai Region",
+    "tag": "Chennai Metropolitan Area",
     "status": "Primary Hub",
-    "desc": "Registered Office, Volunteer coordination hub, Central supplies depot, and slum welfare projects."
+    "initiativesCount": "9 Documented Initiatives",
+    "localities": "Mannivakkam, Tambaram, Nungambakkam, Pallavaram Slums, Sanatorium, Chrompet, Sembakkam",
+    "left": 87.6,
+    "top": 13,
+    "labelPos": "top",
+    "desc": "Registered Office, volunteer coordination hub, transit food drives, and slum welfare projects.",
+    "activities": [
+      {
+        "title": "NALAM Fest 2026",
+        "location": "Chennai",
+        "date": "10 Nov 2026",
+        "desc": "Inaugural edition in Tambaram celebrating holistic community welfare, skill workshops, educational counseling, and senior citizen aid.",
+        "img": "projects/nalam-2-0-pongal-special-welfare-initiative/images/nalam-02.png",
+        "sourceId": "NALAM Fest 2026",
+        "sourceType": "NALAM"
+      },
+      {
+        "title": "Orphanage Visit & Dinner",
+        "location": "Good Life Centre Orphanage, Mannivakkam",
+        "date": "04/08/2024",
+        "desc": "Special dinner and recreational engagement bringing joy and warmth to children.",
+        "img": "projects/orphanage-visit-and-special-dinner/images/impact-01.png"
+      },
+      {
+        "title": "Roadside Food Drive",
+        "location": "Tambaram",
+        "date": "14/09/2024",
+        "desc": "Freshly prepared meals and comfort provided to those living on the streets.",
+        "img": "projects/roadside-food-drive-and-direct-relief/images/impact-02.png"
+      },
+      {
+        "title": "Fizz Event with Rotaract Club",
+        "location": "Good Shepherd School, Nungambakkam",
+        "date": "22/09/2024",
+        "desc": "Youth educational awareness drive in collaboration with Rotaract Club of Madras.",
+        "img": "projects/fizz-event-with-rotaract-club/images/impact-03.jpg"
+      },
+      {
+        "title": "Diwali Celebration & Relief",
+        "location": "Pallavaram Slums",
+        "date": "31/10/2024",
+        "desc": "Festive supplies distribution in partnership with Seyal Foundation and emergency disaster support.",
+        "img": "projects/diwali-celebration-and-slum-welfare-drive/images/impact-05.png"
+      },
+      {
+        "title": "Suburban Food Relief Drive",
+        "location": "Tambaram, Sanatorium & Chrompet",
+        "date": "16/02/2025",
+        "desc": "Freshly prepared idly packs and water bottles distributed across transit points.",
+        "img": "projects/suburban-transit-food-relief-drive/images/impact-09.png"
+      },
+      {
+        "title": "Labour Day Care Drive",
+        "location": "Tambaram & Sanatorium",
+        "date": "01/05/2025",
+        "desc": "Food packets, biscuits, juice, and water bottles distributed to dedicated workers.",
+        "img": "projects/labour-day-workers-care-drive/images/impact-10.jpg"
+      },
+      {
+        "title": "Nangai Menstrual Hygiene Program",
+        "location": "Boaz Public School, Sembakkam",
+        "date": "23/06/2025",
+        "desc": "Menstrual health awareness session with 200 organic sanitary pads sponsored by Mahinsure.",
+        "img": "projects/menstrual-health-and-hygiene-awareness-program/images/impact-11.jpg"
+      },
+      {
+        "title": "Old Age Home Visit",
+        "location": "Akshaya Trust",
+        "date": "07/09/2025",
+        "desc": "Warm breakfast and a joyful day spent with elders, creating cherished togetherness.",
+        "img": "projects/old-age-home-visit-and-care-day/images/impact-12.png"
+      }
+    ]
   },
   {
+    "id": "sriperumbudur",
     "number": "02",
-    "name": "Kanchipuram & Tiruvallur",
+    "name": "Sriperumbudur",
+    "tag": "Industrial & Educational Corridor",
     "status": "Field Operations",
-    "desc": "Rural education drives, community water purification installations, and periodic medical screening camps."
+    "initiativesCount": "2 Documented Initiatives",
+    "localities": "Sriperumbudur & Sri Sairam Engineering College",
+    "left": 81.3,
+    "top": 14.9,
+    "labelPos": "top-left",
+    "desc": "Pongal welfare drives for 40 families, and youth empowerment conferences.",
+    "activities": [
+      {
+        "title": "NALAM 2.0 — Pongal Special Welfare Initiative",
+        "location": "Sriperumbudur",
+        "date": "Pongal Initiative",
+        "desc": "40 families received full provision kits (rice, wheat flour, cooking oil, dal, rava, sugarcane), fresh food, and community activities.",
+        "img": "projects/nalam-2-0-pongal-special-welfare-initiative/images/nalam-02.png"
+      },
+      {
+        "title": "International Youth Day Conference",
+        "location": "Sriperumbudur, Sriperumbudur",
+        "date": "12/08/2026",
+        "desc": "In association with Sri Sairam Engineering College, youth leadership and social change conference.",
+        "img": "projects/international-youth-day-conference/images/impact-15.png",
+        "sourceId": "International Youth Day Conference",
+        "sourceType": "Project"
+      }
+    ]
   },
   {
+    "id": "kanchipuram",
     "number": "03",
+    "name": "Kanchipuram Region",
+    "tag": "Kanchipuram District",
+    "status": "Field Operations",
+    "initiativesCount": "3 Documented Drives",
+    "localities": "Thiruvenkaranai, Thenambakkam Village, Kaliyanoor",
+    "left": 76.8,
+    "top": 17.1,
+    "labelPos": "bottom-left",
+    "desc": "Rural education drives, village grocery distributions, and NALAM 1.0 Diwali community fest.",
+    "activities": [
+      {
+        "title": "Distribution of Essentials",
+        "location": "Thiruvenkaranai, Kanchipuram District",
+        "date": "05/08/2024",
+        "desc": "Vital groceries, rice, wheat flour, rava, and cooking oil distributed to village families.",
+        "img": "projects/distribution-of-essentials-to-families/images/impact-04.jpg"
+      },
+      {
+        "title": "NALAM 1.0 — Diwali Special Welfare Initiative",
+        "location": "Thenambakkam Village, Kanchipuram District",
+        "date": "18/10/2025",
+        "desc": "Diwali welfare initiative: food, ration kits, clothes, slippers, sweets, crackers, and games for village families.",
+        "img": "projects/nalam-1-0-diwali-special-welfare-initiative/images/nalam-01.png"
+      },
+      {
+        "title": "Pre-New Year Celebration",
+        "location": "St. Francis Orphanage, Kaliyanoor",
+        "date": "28/12/2024",
+        "desc": "New dresses, bed sheets, rice, and essentials bringing smiles and hope for the year ahead.",
+        "img": "projects/pre-new-year-celebration-and-warmth-drive/images/impact-07.jpg"
+      }
+    ]
+  },
+  {
+    "id": "chengalpattu",
+    "number": "04",
+    "name": "Chengalpattu Region",
+    "tag": "Chengalpattu District",
+    "status": "Community Outreach",
+    "initiativesCount": "2 Documented Initiatives",
+    "localities": "Irular Community at Puligundram",
+    "left": 82.1,
+    "top": 19.5,
+    "labelPos": "bottom-right",
+    "desc": "Support for tribal and underserved communities with festive food and livelihood tools.",
+    "activities": [
+      {
+        "title": "NALAM Fest 2024 (Inaugural)",
+        "location": "Chengalpattu Region",
+        "date": "NALAM Fest",
+        "desc": "Inaugural edition in Tambaram celebrating holistic community welfare, skill workshops, educational counseling, and senior citizen aid.",
+        "img": "projects/nalam-2-0-pongal-special-welfare-initiative/images/nalam-02.png",
+        "sourceId": "NALAM Fest 2024 (Inaugural)",
+        "sourceType": "NALAM"
+      },
+      {
+        "title": "NALAM Pongal Celebration",
+        "location": "Irular Community, Puligundram, Chengalpattu",
+        "date": "11/01/2025",
+        "desc": "Celebrated Pongal with Irular community in collaboration with Seyal Foundation with festive meals and broomstick machine support.",
+        "img": "projects/pongal-community-welfare-and-ration-drive/images/impact-08.png"
+      }
+    ]
+  },
+  {
+    "id": "namakkal",
+    "number": "05",
+    "name": "Namakkal",
+    "tag": "Central Western Tamil Nadu",
+    "status": "Educational Aid",
+    "initiativesCount": "1 Documented Initiative",
+    "localities": "P. Velur (Kongu Matric Higher Secondary School)",
+    "left": 47.7,
+    "top": 43.5,
+    "labelPos": "left",
+    "desc": "Grassroots student fee sponsorships and complete stationery kits.",
+    "activities": [
+      {
+        "title": "Education Support — B. Farhaana",
+        "location": "Kongu Matric School, P. Velur",
+        "date": "24/05/2026",
+        "desc": "₹20,000 Term-I fee assistance, school bag, and complete stationery items for student B. Farhaana.",
+        "img": "projects/education-support-b-farhaana/images/education-farhaana.png"
+      }
+    ]
+  },
+  {
+    "id": "nagapattinam",
+    "number": "06",
+    "name": "Nagapattinam",
+    "tag": "Coastal Tamil Nadu",
+    "status": "Educational Aid",
+    "initiativesCount": "1 Documented Initiative",
+    "localities": "Velankanni (Our Lady of Health Higher Secondary School)",
+    "left": 79.4,
+    "top": 50.9,
+    "labelPos": "left",
+    "desc": "School fees, uniform, and higher secondary educational empowerment.",
+    "activities": [
+      {
+        "title": "Education Support — Ms. Merlin",
+        "location": "Our Lady of Health School, Velankanni",
+        "date": "14/06/2025",
+        "desc": "Assistance towards 11th Standard school fees, school supplies, and uniform aid for student Merlin.",
+        "img": "projects/education-support-merlin/images/education-merlin.png"
+      }
+    ]
+  },
+  {
+    "id": "madurai",
+    "number": "07",
     "name": "Madurai & Kallikudi",
+    "tag": "Southern Tamil Nadu",
     "status": "Active Extension",
-    "desc": "Village environmental afforestation projects, student kits distribution, and livelihood support."
+    "initiativesCount": "1 Documented Initiative",
+    "localities": "Kallikudi Village & Tirumangalam",
+    "left": 48,
+    "top": 68,
+    "labelPos": "bottom",
+    "desc": "Village environmental transformation, community afforestation, and student kits.",
+    "activities": [
+      {
+        "title": "Kallikudi Village Community Transformation Drive",
+        "location": "Kallikudi Village, Madurai District",
+        "date": "10 Jan 2025",
+        "desc": "Village environmental afforestation, tree plantation, student kit distribution, and community welfare.",
+        "img": "projects/diwali-celebration-and-slum-welfare-drive/images/impact-05.png"
+      }
+    ]
   }
 ]

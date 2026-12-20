@@ -168,12 +168,12 @@ function buildCandidates(loc, pin, labelW, labelH, width, height, pinHalf, gap) 
 
   const tiers = [
     { tier: 0, step: 0, penalty: 0 },
-    { tier: 0.5, step: 10, penalty: 18 },
-    { tier: 1, step: 20, penalty: 50 },
-    { tier: 2, step: 36, penalty: 120 },
-    { tier: 3, step: 54, penalty: 200 },
-    { tier: 4, step: 72, penalty: 290 },
-    { tier: 5, step: 92, penalty: 380 },
+    { tier: 0.5, step: 8, penalty: 18 },
+    { tier: 1, step: 16, penalty: 50 },
+    { tier: 2, step: 28, penalty: 120 },
+    { tier: 3, step: 44, penalty: 200 },
+    { tier: 4, step: 64, penalty: 290 },
+    { tier: 5, step: 88, penalty: 380 },
     { tier: 6, step: 118, penalty: 490 },
     { tier: 7, step: 148, penalty: 620 },
   ];
@@ -253,14 +253,14 @@ function scoreCandidate(cand, pinRects, selfIdx, placedRects, width, height) {
 
   for (let k = 0; k < pinRects.length; k++) {
     // Allow close attachment to self pin gap, enforce breathing space around other pins
-    const pad = k === selfIdx ? 2 : 6;
+    const pad = k === selfIdx ? 1 : 4;
     const area = rectsOverlapArea(rect, pinRects[k], pad);
     if (area > 0) hard += 50000 + area * 10;
   }
 
   for (let j = 0; j < placedRects.length; j++) {
     if (!placedRects[j]) continue;
-    const area = rectsOverlapArea(rect, placedRects[j], 8);
+    const area = rectsOverlapArea(rect, placedRects[j], 5);
     if (area > 0) hard += 20000 + area * 10;
   }
 
@@ -277,7 +277,7 @@ export function computeNonOverlappingMapLayout(locations = [], mapWidth = 500, m
   const pinHalf = isMobile ? 12 : 14;
   const minPinDist = isMobile ? 32 : 38;
   const minAxisGap = pinHalf * 2 + 6;
-  const gap = isMobile ? 10 : 14;
+  const gap = isMobile ? 6 : 8;
 
   // 1. Separate pins if any two coordinates sit closer than minPinDist / overlap box
   const rawPins = locations.map((loc, idx) => ({

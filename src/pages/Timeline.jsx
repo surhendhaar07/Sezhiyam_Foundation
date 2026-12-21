@@ -695,7 +695,7 @@ export default function Timeline({ onNavigateHome, onNavigateAdmin }) {
       </main>
 
       {/* 6. Global Modals & Footers */}
-      <Footer onOpenDonation={() => setIsDonationOpen(true)} />
+      <Footer onOpenDonation={() => setIsDonationOpen(true)} sections={siteSections} />
       <BackToTop />
 
       <DonationModal isOpen={isDonationOpen} onClose={() => setIsDonationOpen(false)} />

@@ -1,6 +1,49 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { DEFAULT_SECTIONS, fetchCollection } from '../data/store';
 
-export default function Footer({ onNavigateAdmin, onOpenDonation }) {
+export default function Footer({ onNavigateAdmin, onOpenDonation, sections: propSections }) {
+  const [localSections, setLocalSections] = useState(() => {
+    if (propSections && propSections.length > 0) return propSections;
+    try {
+      const saved = localStorage.getItem('sezhiyam_admin_site_sections');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+    return DEFAULT_SECTIONS;
+  });
+
+  useEffect(() => {
+    if (propSections && propSections.length > 0) {
+      setLocalSections(propSections);
+      return;
+    }
+
+    const loadSections = async () => {
+      const data = await fetchCollection('site_sections', DEFAULT_SECTIONS);
+      if (data && Array.isArray(data) && data.length > 0) {
+        setLocalSections(data);
+      }
+    };
+    loadSections();
+
+    const handleStorage = () => {
+      loadSections();
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, [propSections]);
+
+  const effectiveSections = (propSections && propSections.length > 0) ? propSections : localSections;
+  const quickNavLinks = effectiveSections
+    .filter((s) => s.visible !== false && s.showInNav === true)
+    .map((s) => ({
+      id: s.id,
+      href: s.href || `#${s.id}`,
+      label: s.navLabel || s.name,
+    }));
+
   return (
     <footer className="bg-[#133024] text-cream-200 border-t border-forest-800 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -43,18 +86,17 @@ export default function Footer({ onNavigateAdmin, onOpenDonation }) {
             </div>
           </div>
 
-          {/* Col 2: Quick Navigation */}
+          {/* Col 2: Quick Navigation (synced with Navbar & Admin Sections & Layout) */}
           <div className="md:col-span-3">
             <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-4 border-b border-forest-800 pb-2">Quick Navigation</h4>
             <ul className="space-y-2 text-xs text-cream-300">
-              <li><a href="#hero" className="hover:text-gold-400 transition">Home</a></li>
-              <li><a href="#about" className="hover:text-gold-400 transition">About Sezhiyam</a></li>
-              <li><a href="#reach" className="hover:text-gold-400 transition">Where We Work</a></li>
-              <li><a href="#impact" className="hover:text-gold-400 transition">Journey & Impact</a></li>
-              <li><a href="#wings" className="hover:text-gold-400 transition">Our Wings</a></li>
-              <li><a href="#team" className="hover:text-gold-400 transition">Our Team</a></li>
-              <li><a href="#nalam" className="hover:text-gold-400 transition">NALAM Fest</a></li>
-              <li><a href="gallery.html" className="hover:text-gold-400 transition">Impact Gallery</a></li>
+              {quickNavLinks.map((link) => (
+                <li key={link.id}>
+                  <a href={link.href} className="hover:text-gold-400 transition">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

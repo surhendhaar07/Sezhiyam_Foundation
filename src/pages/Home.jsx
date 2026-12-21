@@ -2195,7 +2195,7 @@ export default function Home({ onNavigateAdmin }) {
       </main>
 
       {/* 3. FOOTER */}
-      <Footer onNavigateAdmin={onNavigateAdmin} onOpenDonation={() => setIsDonationOpen(true)} />
+      <Footer onNavigateAdmin={onNavigateAdmin} onOpenDonation={() => setIsDonationOpen(true)} sections={siteSections} />
 
       {/* 4. FLOATING BACK TO TOP BUTTON */}
       <BackToTop />

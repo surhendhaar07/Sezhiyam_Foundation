@@ -2233,31 +2233,33 @@ export default function Admin({ onBackToPublic }) {
     e.preventDefault();
     const list = [...news];
     const record = {
-      title: formData.title || 'News Title',
-      category: formData.category || 'Announcement',
+      title: formData.title || 'Upcoming Project',
+      category: formData.category || 'Upcoming Drive',
       date: formData.date || getTodayFormatted(),
+      location: formData.location || '',
+      img: formData.img || '',
       summary: formData.summary || ''
     };
     if (editingIndex >= 0) {
       const prevState = { ...list[editingIndex] };
       list[editingIndex] = record;
-      triggerToast('News article updated');
+      triggerToast('Upcoming project updated');
       recordAuditLog({
         actionType: 'update',
         targetCollection: 'news',
         targetTitle: record.title,
-        summary: `Updated news release "${record.title}".`,
+        summary: `Updated upcoming project "${record.title}".`,
         previousState: prevState,
         newState: record
       });
     } else {
       list.unshift(record);
-      triggerToast('News article published');
+      triggerToast('Upcoming project published');
       recordAuditLog({
         actionType: 'create',
         targetCollection: 'news',
         targetTitle: record.title,
-        summary: `Published news release "${record.title}".`,
+        summary: `Published upcoming project "${record.title}".`,
         previousState: null,
         newState: record
       });
@@ -2268,12 +2270,12 @@ export default function Admin({ onBackToPublic }) {
   };
 
   const deleteNews = async (idx) => {
-    if (confirm('Delete this news release?')) {
+    if (confirm('Delete this upcoming project?')) {
       const deletedItem = news[idx];
       const list = news.filter((_, i) => i !== idx);
       setNews(list);
       await saveCollectionData('news', list);
-      triggerToast('News article deleted');
+      triggerToast('Upcoming project deleted');
       recordAuditLog({
         actionType: 'delete',
         targetCollection: 'news',
@@ -2505,7 +2507,7 @@ export default function Admin({ onBackToPublic }) {
                     { key: 'projects', label: 'Projects', icon: 'far fa-folder-open' },
                     { key: 'nalam', label: 'NALAM', icon: 'far fa-heart' },
                     { key: 'team', label: 'Team', icon: 'far fa-user' },
-                    { key: 'news', label: 'News', icon: 'far fa-file-lines' },
+                    { key: 'news', label: 'Upcoming Projects', icon: 'fas fa-bullhorn' },
                     { key: 'locations', label: 'Locations', icon: 'fas fa-location-dot' },
                     { key: 'enquiries', label: 'Donations & Enquiries', icon: 'far fa-envelope' },
                     { key: 'users', label: 'Users & Permissions', icon: 'fas fa-users-gear' },
@@ -2514,7 +2516,7 @@ export default function Admin({ onBackToPublic }) {
                 : [
                     { key: 'projects', label: 'Projects', icon: 'far fa-folder-open' },
                     { key: 'nalam', label: 'NALAM', icon: 'far fa-heart' },
-                    { key: 'news', label: 'News', icon: 'far fa-file-lines' },
+                    { key: 'news', label: 'Upcoming Projects', icon: 'fas fa-bullhorn' },
                     { key: 'locations', label: 'Locations', icon: 'fas fa-location-dot' }
                   ]
               ).map((tab) => (
@@ -4585,62 +4587,102 @@ export default function Admin({ onBackToPublic }) {
             </div>
           )}
 
-          {/* TAB: NEWS */}
+          {/* TAB: UPCOMING PROJECTS */}
           {activeTab === 'news' && (
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h1 className="text-3xl font-bold text-brand-darkGreen tracking-tight">News & Press Releases</h1>
-                  <p className="text-sm font-medium text-gray-500 mt-0.5">Official releases and media coverage of Sezhiyam Foundation.</p>
+                  <h1 className="text-3xl font-bold text-brand-darkGreen tracking-tight">Upcoming Projects</h1>
+                  <p className="text-sm font-medium text-gray-500 mt-0.5">The latest upcoming project is automatically shown as an announcement on the homepage with a Donate Now button.</p>
                 </div>
                 <button
                   onClick={() => {
                     setEditingIndex(-1);
                     setFormData({
                       title: '',
-                      category: 'Community Update',
+                      category: 'Upcoming Drive',
                       date: getTodayFormatted(),
+                      location: '',
+                      img: '',
                       summary: ''
                     });
                     setModalType('news');
                   }}
                   className="px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm tracking-wide shadow-sm flex items-center gap-2 cursor-pointer"
                 >
-                  <i className="fas fa-plus text-xs"></i> <span>Add News Release</span>
+                  <i className="fas fa-plus text-xs"></i> <span>Add Upcoming Project</span>
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {news.map((item, idx) => (
-                  <div key={idx} className="bg-white rounded-3xl border border-gray-200/90 p-6 shadow-sm space-y-3 flex flex-col justify-between">
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800">
-                          {item.category || 'News'}
-                        </span>
-                        <span className="text-xs text-gray-400 font-medium">{item.date}</span>
+              {news.length === 0 ? (
+                <div className="bg-white rounded-3xl border border-dashed border-gray-300 p-10 text-center space-y-2">
+                  <i className="fas fa-bullhorn text-2xl text-gray-300"></i>
+                  <p className="text-sm font-bold text-gray-700">No upcoming projects yet</p>
+                  <p className="text-xs text-gray-500">Click "Add Upcoming Project" to publish a homepage announcement.</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {news.map((item, idx) => (
+                    <div key={idx} className="bg-white rounded-3xl border border-gray-200/90 overflow-hidden shadow-sm flex flex-col justify-between">
+                      {item.img && (
+                        <div className="relative h-44 bg-gray-100 overflow-hidden">
+                          <img src={item.img} alt={item.title} className="w-full h-full object-cover" />
+                          {idx === 0 && (
+                            <span className="absolute top-3 left-3 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-amber-400 text-emerald-950 shadow-sm">
+                              <i className="fas fa-bullhorn mr-1"></i> Live on Homepage
+                            </span>
+                          )}
+                        </div>
+                      )}
+                      <div className="p-6 space-y-2.5 flex-grow">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800">
+                              {item.category || 'Upcoming Drive'}
+                            </span>
+                            {!item.img && idx === 0 && (
+                              <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                                Live on Homepage
+                              </span>
+                            )}
+                          </div>
+                          <span className="text-xs text-gray-400 font-medium">{item.date}</span>
+                        </div>
+                        <h3 className="text-base font-bold text-gray-900 font-serif leading-snug">{item.title}</h3>
+                        {item.location && (
+                          <p className="text-xs font-semibold text-emerald-800 flex items-center gap-1.5">
+                            <i className="fas fa-location-dot text-amber-600"></i>
+                            <span>{item.location}</span>
+                          </p>
+                        )}
+                        <p className="text-xs text-gray-600 leading-relaxed">{item.summary}</p>
                       </div>
-                      <h3 className="text-base font-bold text-gray-900 font-serif leading-snug">{item.title}</h3>
-                      <p className="text-xs text-gray-600 leading-relaxed">{item.summary}</p>
+                      <div className="px-6 py-3 border-t border-gray-100 flex items-center justify-end gap-3 text-xs">
+                        <button
+                          onClick={() => {
+                            setEditingIndex(idx);
+                            setFormData({
+                              title: item.title || '',
+                              category: item.category || 'Upcoming Drive',
+                              date: item.date || getTodayFormatted(),
+                              location: item.location || '',
+                              img: item.img || '',
+                              summary: item.summary || ''
+                            });
+                            setModalType('news');
+                          }}
+                          className="hover:text-emerald-800 text-gray-500 font-medium cursor-pointer"
+                        >
+                          <i className="far fa-pen-to-square"></i> Edit
+                        </button>
+                        <button onClick={() => deleteNews(idx)} className="hover:text-red-600 text-gray-400 cursor-pointer">
+                          <i className="far fa-trash-can text-red-500"></i> Delete
+                        </button>
+                      </div>
                     </div>
-                    <div className="pt-3 border-t border-gray-100 flex items-center justify-end gap-3 text-xs">
-                      <button
-                        onClick={() => {
-                          setEditingIndex(idx);
-                          setFormData(item);
-                          setModalType('news');
-                        }}
-                        className="hover:text-emerald-800 text-gray-500 font-medium"
-                      >
-                        <i className="far fa-pen-to-square"></i> Edit
-                      </button>
-                      <button onClick={() => deleteNews(idx)} className="hover:text-red-600 text-gray-400">
-                        <i className="far fa-trash-can text-red-500"></i> Delete
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
@@ -6127,26 +6169,26 @@ export default function Admin({ onBackToPublic }) {
         </div>
       )}
 
-      {/* POPUP MODAL: NEWS */}
+      {/* POPUP MODAL: UPCOMING PROJECTS */}
       {modalType === 'news' && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <h3 className="text-xl font-bold font-serif text-gray-900">
-                {editingIndex >= 0 ? 'Edit News Release' : 'Add News Release'}
+                {editingIndex >= 0 ? 'Edit Upcoming Project' : 'Add Upcoming Project'}
               </h3>
-              <button onClick={() => setModalType(null)} className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600">
+              <button onClick={() => setModalType(null)} className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 cursor-pointer">
                 <i className="fas fa-times text-xs"></i>
               </button>
             </div>
 
             <form onSubmit={saveNews} className="space-y-4 text-xs font-medium">
               <div className="space-y-1">
-                <label className="block uppercase text-gray-700 font-bold">News Title *</label>
+                <label className="block uppercase text-gray-700 font-bold">Project Title *</label>
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Sezhiyam Foundation Reaches Milestone..."
+                  placeholder="e.g. Winter Blanket & Food Relief Drive"
                   value={formData.title || ''}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   className="w-full p-3 rounded-xl border border-gray-300 text-sm"
@@ -6157,20 +6199,23 @@ export default function Admin({ onBackToPublic }) {
                 <div className="space-y-1">
                   <label className="block uppercase text-gray-700 font-bold">Category</label>
                   <select
-                    value={formData.category || 'Community Update'}
+                    value={formData.category || 'Upcoming Drive'}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                     className="w-full p-3 rounded-xl border border-gray-300 text-sm"
                   >
-                    <option value="Community Update">Community Update</option>
+                    <option value="Upcoming Drive">Upcoming Drive</option>
+                    <option value="Community Welfare">Community Welfare</option>
+                    <option value="Food Relief">Food Relief</option>
                     <option value="Health Wing">Health Wing</option>
                     <option value="Education Aid">Education Aid</option>
-                    <option value="Press Release">Press Release</option>
+                    <option value="NALAM Fest">NALAM Fest</option>
                   </select>
                 </div>
                 <div className="space-y-1">
                   <label className="block uppercase text-gray-700 font-bold">Date</label>
                   <input
                     type="text"
+                    placeholder="e.g. 25 Dec 2026"
                     value={formData.date !== undefined ? formData.date : getTodayFormatted()}
                     onChange={(e) => setFormData({ ...formData, date: e.target.value })}
                     className="w-full p-3 rounded-xl border border-gray-300 text-sm"
@@ -6179,10 +6224,39 @@ export default function Admin({ onBackToPublic }) {
               </div>
 
               <div className="space-y-1">
-                <label className="block uppercase text-gray-700 font-bold">Summary / Highlights *</label>
+                <label className="block uppercase text-gray-700 font-bold">Location *</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Tambaram, Chennai"
+                  value={formData.location || ''}
+                  onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                  className="w-full p-3 rounded-xl border border-gray-300 text-sm"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <ImageDropzone
+                  label="Project Photo"
+                  value={formData.img || ''}
+                  onChange={(val) => setFormData((prev) => ({ ...prev, img: val }))}
+                  triggerToast={triggerToast}
+                />
+                <input
+                  type="text"
+                  placeholder="Or paste an image URL / path (e.g. https://... or images/...)"
+                  value={formData.img || ''}
+                  onChange={(e) => setFormData({ ...formData, img: e.target.value })}
+                  className="w-full p-2.5 rounded-xl border border-gray-300 text-xs"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="block uppercase text-gray-700 font-bold">Small Description *</label>
                 <textarea
                   required
-                  rows="4"
+                  rows="3"
+                  placeholder="Short description shown on the homepage announcement..."
                   value={formData.summary || ''}
                   onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
                   className="w-full p-3 rounded-xl border border-gray-300 text-sm"
@@ -6190,11 +6264,11 @@ export default function Admin({ onBackToPublic }) {
               </div>
 
               <div className="pt-3 flex justify-end gap-3 border-t border-gray-100">
-                <button type="button" onClick={() => setModalType(null)} className="px-5 py-2.5 rounded-xl border border-gray-300 text-gray-700 font-bold">
+                <button type="button" onClick={() => setModalType(null)} className="px-5 py-2.5 rounded-xl border border-gray-300 text-gray-700 font-bold cursor-pointer">
                   Cancel
                 </button>
-                <button type="submit" className="px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold">
-                  Save News
+                <button type="submit" className="px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold cursor-pointer">
+                  Save Project
                 </button>
               </div>
             </form>

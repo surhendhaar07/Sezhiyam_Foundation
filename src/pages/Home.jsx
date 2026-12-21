@@ -7,7 +7,7 @@ import BackToTop from '../components/BackToTop';
 import LightboxModal from '../components/LightboxModal';
 import VolunteerModal from '../components/VolunteerModal';
 import ProjectDetailModal from '../components/ProjectDetailModal';
-import { initialData, DEFAULT_LOCATIONS, DEFAULT_PROJECTS, DEFAULT_NALAM, DEFAULT_TEAM, DEFAULT_SECTIONS, DEFAULT_SITE_CONTENT, fetchCollection, sortProjectsDescending } from '../data/store';
+import { initialData, DEFAULT_LOCATIONS, DEFAULT_PROJECTS, DEFAULT_NALAM, DEFAULT_TEAM, DEFAULT_NEWS, DEFAULT_SECTIONS, DEFAULT_SITE_CONTENT, fetchCollection, sortProjectsDescending } from '../data/store';
 import { computeNonOverlappingMapLayout } from '../utils/mapLayout';
 
 // Smooth Animated Stat Counter with Indian locale & live target updates
@@ -213,12 +213,14 @@ export default function Home({ onNavigateAdmin }) {
         const nalam = localStorage.getItem('sezhiyam_admin_nalam');
         const locations = localStorage.getItem('sezhiyam_admin_locations');
         const team = localStorage.getItem('sezhiyam_admin_team');
+        const news = localStorage.getItem('sezhiyam_admin_news');
         setData((prev) => ({
           ...prev,
           ...(projects ? { projects: JSON.parse(projects) } : {}),
           ...(nalam ? { nalam: JSON.parse(nalam) } : {}),
           ...(locations ? { locations: JSON.parse(locations) } : {}),
-          ...(team ? { team: JSON.parse(team) } : {})
+          ...(team ? { team: JSON.parse(team) } : {}),
+          ...(news ? { news: JSON.parse(news) } : {})
         }));
       } catch (e) { }
       try {
@@ -233,11 +235,12 @@ export default function Home({ onNavigateAdmin }) {
     // Fetch latest collections from server
     (async () => {
       try {
-        const [projects, nalam, locations, team, sections, content] = await Promise.all([
+        const [projects, nalam, locations, team, news, sections, content] = await Promise.all([
           fetchCollection('projects', DEFAULT_PROJECTS),
           fetchCollection('nalam', DEFAULT_NALAM),
           fetchCollection('locations', DEFAULT_LOCATIONS),
           fetchCollection('team', DEFAULT_TEAM),
+          fetchCollection('news', DEFAULT_NEWS),
           fetchCollection('site_sections', DEFAULT_SECTIONS),
           fetchCollection('site_content', DEFAULT_SITE_CONTENT)
         ]);
@@ -247,6 +250,7 @@ export default function Home({ onNavigateAdmin }) {
           nalam: nalam && nalam.length ? nalam : prev.nalam,
           locations: locations && locations.length ? locations : prev.locations,
           team: team && team.length ? team : prev.team,
+          news: Array.isArray(news) ? news : prev.news,
         }));
         if (sections && Array.isArray(sections) && sections.length > 0) {
           setSiteSections(sections);
@@ -2067,6 +2071,81 @@ export default function Home({ onNavigateAdmin }) {
     </section>
   );
 
+  const latestUpcomingProject = (() => {
+    const list = Array.isArray(data.news) ? data.news : [];
+    return list.length > 0 ? list[0] : null;
+  })();
+
+  const renderUpcomingAnnouncement = () => {
+    if (!latestUpcomingProject) return null;
+    return (
+      <section aria-label="Upcoming Project Announcement" className="bg-[#F3EFEA] border-b border-cream-300 py-5 sm:py-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-3xl border border-gold-400/40 shadow-md overflow-hidden flex flex-col md:flex-row items-stretch">
+            {latestUpcomingProject.img && (
+              <div className="md:w-56 lg:w-64 h-44 md:h-auto shrink-0 bg-cream-100 overflow-hidden">
+                <img
+                  src={latestUpcomingProject.img}
+                  alt={latestUpcomingProject.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+            <div className="flex-1 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="space-y-1.5 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-100 text-gold-900 border border-gold-300">
+                    <i className="fas fa-bullhorn text-gold-600"></i>
+                    <span>Upcoming Project</span>
+                  </span>
+                  {latestUpcomingProject.date && (
+                    <span className="text-[11px] font-semibold text-forest-700 bg-forest-50 border border-forest-200 px-2.5 py-0.5 rounded-full">
+                      <i className="far fa-calendar mr-1 text-gold-600"></i>
+                      {latestUpcomingProject.date}
+                    </span>
+                  )}
+                  {latestUpcomingProject.category && (
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-forest-700/80">
+                      {latestUpcomingProject.category}
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="text-lg sm:text-xl font-bold font-serif text-forest-950 leading-snug">
+                  {latestUpcomingProject.title}
+                </h3>
+
+                {latestUpcomingProject.location && (
+                  <p className="text-xs font-semibold text-forest-800 flex items-center gap-1.5">
+                    <i className="fas fa-location-dot text-gold-600"></i>
+                    <span>{latestUpcomingProject.location}</span>
+                  </p>
+                )}
+
+                {latestUpcomingProject.summary && (
+                  <p className="text-xs sm:text-sm text-forest-800/80 leading-relaxed max-w-3xl">
+                    {latestUpcomingProject.summary}
+                  </p>
+                )}
+              </div>
+
+              <div className="shrink-0 pt-1 lg:pt-0">
+                <button
+                  type="button"
+                  onClick={() => setIsDonationOpen(true)}
+                  className="w-full lg:w-auto px-6 py-3 rounded-full bg-forest-800 hover:bg-forest-700 text-gold-300 border-2 border-gold-500 text-xs font-bold uppercase tracking-wider shadow-md hover:shadow-lg transition transform active:scale-95 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                >
+                  <i className="fas fa-heart text-rose-400"></i>
+                  <span>Donate Now</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-forest-950 font-sans selection:bg-forest-700 selection:text-white">
       {/* 1. SEZHIYAM INTRO PRELOADER */}
@@ -2081,7 +2160,12 @@ export default function Home({ onNavigateAdmin }) {
           if (sec.visible === false) return null;
           switch (sec.id) {
             case 'hero':
-              return renderHeroSection();
+              return (
+                <React.Fragment key="hero-with-announcement">
+                  {renderHeroSection()}
+                  {renderUpcomingAnnouncement()}
+                </React.Fragment>
+              );
             case 'stats':
               return renderStatsSection();
             case 'about':

@@ -644,16 +644,20 @@ export const DEFAULT_LOCATIONS = [
 
 export const DEFAULT_NEWS = [
   {
-    title: 'Sezhiyam Foundation Completes 15th Major Field Project in Chennai',
-    category: 'Community Action',
+    title: 'Sezhiyam Foundation Upcoming Community Welfare Drive',
+    category: 'Upcoming Drive',
     date: '10 Oct 2025',
-    summary: 'Official release documenting milestone flood relief and student welfare distributions across Chennai metropolitan slums.'
+    location: 'Chennai, Tamil Nadu',
+    img: 'projects/orphanage-visit-and-special-dinner/images/impact-01.png',
+    summary: 'Upcoming field initiative delivering food relief kits and student welfare support to underserved families.'
   },
   {
-    title: 'NALAM Fest 2025 Reaches Over 1,200 Beneficiaries Across Tamil Nadu',
+    title: 'NALAM Fest Medical & Health Outreach Camp',
     category: 'Health Wing',
     date: '15 Sept 2025',
-    summary: 'Multi-specialty doctors join hands with Sezhiyam volunteers for comprehensive health screenings and medical distribution.'
+    location: 'Sriperumbudur, Tamil Nadu',
+    img: 'projects/nalam-1-0-diwali-special-welfare-initiative/images/nalam-01.png',
+    summary: 'Multi-specialty doctors and Sezhiyam volunteers coming together for free health screenings and medical support.'
   }
 ];
 

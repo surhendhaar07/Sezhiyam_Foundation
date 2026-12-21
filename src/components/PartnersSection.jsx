@@ -47,14 +47,14 @@ export default function PartnersSection({ partners = [] }) {
   const renderPartnerCard = (partner, key, isClone = false) => {
     const inner = (
       <div
-        className="h-20 sm:h-24 min-w-[150px] sm:min-w-[175px] px-5 sm:px-6 bg-white rounded-2xl border border-cream-300/90 shadow-xs hover:shadow-md hover:border-gold-400/60 transition flex items-center justify-center shrink-0"
+        className="h-24 sm:h-28 min-w-[180px] sm:min-w-[220px] px-5 sm:px-7 bg-white rounded-2xl border border-cream-300/90 shadow-xs hover:shadow-md hover:border-gold-400/60 transition flex items-center justify-center shrink-0"
         title={partner.name || 'Partner'}
       >
         {partner.logo ? (
           <img
             src={partner.logo}
             alt={isClone ? '' : (partner.name || 'Partner logo')}
-            className="max-h-12 sm:max-h-14 max-w-[140px] w-auto object-contain"
+            className="max-h-16 sm:max-h-20 max-w-[180px] w-auto object-contain"
             loading="lazy"
             onLoad={() => {
               const container = containerRef.current;

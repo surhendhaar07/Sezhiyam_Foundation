@@ -1030,6 +1030,26 @@ export default function Admin({ onBackToPublic }) {
   const [projectDateSortOrder, setProjectDateSortOrder] = useState('desc'); // 'desc' (newest first) | 'asc' (oldest first)
   const [toastMsg, setToastMsg] = useState('');
   const [activePdfViewer, setActivePdfViewer] = useState(null); // { url, title, fileName }
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const userMenuRef = useRef(null);
+
+  useEffect(() => {
+    if (!isUserMenuOpen) return;
+    const handleOutsideClick = (e) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target)) {
+        setIsUserMenuOpen(false);
+      }
+    };
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') setIsUserMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [isUserMenuOpen]);
 
   // RBAC & User Management Datasets
   const [users, setUsers] = useState(DEFAULT_USERS);
@@ -2386,10 +2406,10 @@ export default function Admin({ onBackToPublic }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-gray-900 font-sans flex flex-col">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#F8F9FA] text-gray-900 font-sans flex flex-col">
       {/* Top Navbar */}
-      <header className="bg-white border-b border-gray-200/80 sticky top-0 z-30 shadow-xs h-16">
-        <div className="max-w-[1700px] mx-auto px-6 h-full flex items-center justify-between">
+      <header className="bg-white border-b border-gray-200/80 shrink-0 sticky top-0 z-40 shadow-xs h-16">
+        <div className="max-w-[1700px] mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 p-1 flex items-center justify-center">
               <img src="/images/logo.png" alt="Sezhiyam Logo" className="w-full h-full object-contain" />
@@ -2400,9 +2420,17 @@ export default function Admin({ onBackToPublic }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2.5 bg-gray-50 border border-gray-200/80 px-3 py-1.5 rounded-full">
-              <div className="w-7 h-7 rounded-full bg-emerald-800 text-white flex items-center justify-center font-bold text-xs">
+          <div className="relative flex items-center gap-3" ref={userMenuRef}>
+            <button
+              type="button"
+              onClick={() => setIsUserMenuOpen((prev) => !prev)}
+              aria-expanded={isUserMenuOpen}
+              aria-haspopup="menu"
+              className={`flex items-center gap-2.5 bg-gray-50 hover:bg-gray-100 border px-3 py-1.5 rounded-full transition cursor-pointer ${
+                isUserMenuOpen ? 'border-emerald-300 ring-2 ring-emerald-100 bg-white' : 'border-gray-200/80'
+              }`}
+            >
+              <div className="w-7 h-7 rounded-full bg-emerald-800 text-white flex items-center justify-center font-bold text-xs shrink-0">
                 {currentUser?.name ? currentUser.name.charAt(0) : 'A'}
               </div>
               <div className="text-left">
@@ -2411,15 +2439,47 @@ export default function Admin({ onBackToPublic }) {
                   {currentUser?.isMainAdmin ? '👑 Main Admin (Full Access)' : `👤 ${currentUser?.roleTitle || 'Staff Member'}`}
                 </span>
               </div>
-            </div>
+              <i className={`fas fa-chevron-down text-[10px] text-gray-400 ml-1 transition-transform ${isUserMenuOpen ? 'rotate-180' : ''}`}></i>
+            </button>
+
+            {isUserMenuOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 top-full mt-2 w-60 bg-white rounded-2xl border border-gray-200/90 shadow-xl py-2 z-50"
+              >
+                <div className="px-4 py-2.5 border-b border-gray-100">
+                  <p className="text-xs font-bold text-gray-900 truncate">{currentUser?.name || 'Administrator'}</p>
+                  <p className="text-[11px] text-gray-500 truncate">{currentUser?.email || 'sezhiyamfoundation@gmail.com'}</p>
+                  <span className={`inline-block text-[9px] font-bold px-2 py-0.5 rounded-md mt-1.5 ${
+                    currentUser?.isMainAdmin ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'
+                  }`}>
+                    {currentUser?.isMainAdmin ? 'Super Admin' : (currentUser?.roleTitle || 'Operations Staff')}
+                  </span>
+                </div>
+                <div className="px-2 pt-1.5">
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setIsUserMenuOpen(false);
+                      handleSignOut();
+                    }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-red-600 hover:bg-red-50 transition cursor-pointer"
+                  >
+                    <i className="fas fa-arrow-right-from-bracket text-sm"></i>
+                    <span>Sign out</span>
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </header>
 
       {/* Main Layout */}
-      <div className="flex-grow max-w-[1700px] w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col lg:flex-row items-start gap-6">
-        {/* Sidebar */}
-        <aside className="w-full lg:w-72 bg-white rounded-3xl border border-gray-200/90 shadow-sm p-6 flex flex-col justify-between shrink-0 sticky top-20">
+      <div className="flex-1 lg:min-h-0 max-w-[1700px] w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col lg:flex-row items-start gap-6 lg:overflow-hidden">
+        {/* Sidebar (Permanent / Fixed while scrolling content) */}
+        <aside className="w-full lg:w-72 lg:h-full lg:overflow-y-auto bg-white rounded-3xl border border-gray-200/90 shadow-sm p-6 flex flex-col shrink-0">
           <div className="space-y-6">
             <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
               <div className="w-10 h-10 rounded-2xl bg-emerald-800 text-white flex items-center justify-center font-bold text-sm shadow-xs">
@@ -2473,20 +2533,10 @@ export default function Admin({ onBackToPublic }) {
               ))}
             </nav>
           </div>
-
-          <div className="pt-4 border-t border-gray-100 mt-6">
-            <button
-              onClick={handleSignOut}
-              className="w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl text-xs font-semibold text-red-600 hover:bg-red-50 transition"
-            >
-              <i className="fas fa-arrow-right-from-bracket text-sm"></i>
-              <span>Sign out</span>
-            </button>
-          </div>
         </aside>
 
-        {/* Content Pane */}
-        <section className="flex-1 w-full min-w-0 space-y-6">
+        {/* Content Pane (Scrolls independently beside the fixed sidebar) */}
+        <section className="flex-1 w-full min-w-0 lg:h-full lg:overflow-y-auto lg:pr-2 space-y-6 pb-8">
           {/* TAB: OVERVIEW */}
           {activeTab === 'overview' && (
             <div className="space-y-6">

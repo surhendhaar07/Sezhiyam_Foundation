@@ -8,7 +8,7 @@ export default function Footer({ onNavigateAdmin, onOpenDonation }) {
           {/* Col 1: Brand & Mission */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-forest-800 border border-forest-700 p-1 flex items-center justify-center shadow">
+              <div className="w-10 h-10 rounded-xl bg-white border border-white/80 p-1 flex items-center justify-center shadow">
                 <img src="/images/logo.png" alt="Sezhiyam Logo" className="w-full h-full object-contain" />
               </div>
               <div>

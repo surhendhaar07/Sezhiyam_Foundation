@@ -107,30 +107,29 @@ export default function Navbar({ onOpenDonation, sections: propSections }) {
   return (
     <header
       id="navbar"
-      className={`sticky top-0 z-40 transition-all duration-300 shadow-md ${
+      className={`fixed top-3 sm:top-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none transition-all duration-300 ${
         isScrolled ? 'is-scrolled' : ''
       }`}
-      style={{ backgroundColor: '#133024' }}
     >
-      {/* Scroll Progress Bar (Instant GPU scaleX without CSS transition delay) */}
-      <div
-        id="scrollProgressBar"
-        ref={progressRef}
-        style={{ transform: 'scaleX(0)' }}
-      />
+      <div className="floating-nav-pill pointer-events-auto relative max-w-[1400px] w-full mx-auto px-4 sm:px-6 h-14 sm:h-16 rounded-full flex items-center justify-between gap-2 lg:gap-4 overflow-hidden">
+        {/* Scroll Progress Bar tucked along bottom of pill */}
+        <div
+          id="scrollProgressBar"
+          ref={progressRef}
+          style={{ transform: 'scaleX(0)' }}
+        />
 
-      <div className="max-w-[1500px] w-full mx-auto px-3 sm:px-5 lg:px-6 xl:px-8 h-16 sm:h-[68px] flex items-center justify-between gap-2 lg:gap-3 xl:gap-4">
         {/* Left: Brand Logo */}
         <div className="flex items-center shrink-0">
           <a href="#hero" className="flex items-center gap-2 lg:gap-2.5 group">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 lg:w-9 lg:h-9 xl:w-10 xl:h-10 2xl:w-11 2xl:h-11 rounded-xl bg-forest-50 p-1 flex items-center justify-center border border-forest-200 group-hover:border-forest-600 transition duration-300 shrink-0 shadow-sm">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white p-1 flex items-center justify-center border border-cream-300 group-hover:border-forest-600 transition duration-300 shrink-0 shadow-xs">
               <img src="/images/logo.png" alt="Sezhiyam Foundation Logo" className="w-full h-full object-contain" />
             </div>
             <div>
-              <span className="text-base lg:text-[15px] xl:text-lg 2xl:text-xl font-bold font-serif text-white tracking-tight block leading-none">
+              <span className="text-base lg:text-[15px] xl:text-lg font-bold font-serif text-[#133024] tracking-tight block leading-none">
                 SEZHIYAM
               </span>
-              <span className="text-[8px] lg:text-[7.5px] xl:text-[8.5px] 2xl:text-[9.5px] font-bold tracking-[0.2em] text-gold-400 uppercase block mt-0.5">
+              <span className="text-[8px] xl:text-[8.5px] font-bold tracking-[0.2em] text-gold-600 uppercase block mt-0.5">
                 Foundation
               </span>
             </div>
@@ -138,19 +137,21 @@ export default function Navbar({ onOpenDonation, sections: propSections }) {
         </div>
 
         {/* Center: Navigation Links */}
-        <nav className="hidden lg:flex items-center justify-center flex-1 mx-1 xl:mx-3 2xl:mx-5 min-w-0">
-          <div className="flex items-center gap-0.5 xl:gap-1.5 2xl:gap-3 font-bold uppercase text-gold-400 shrink-0 text-xs xl:text-[13px]">
-            {navLinks.map((link) => (
-              <a
-                key={link.id}
-                href={link.href}
-                className={`nav-link transition ${
-                  activeSection === link.id ? 'text-white' : 'text-gold-400 hover:text-white'
-                }`}
-              >
-                {link.label}
-              </a>
-            ))}
+        <nav className="hidden lg:flex items-center justify-center flex-1 mx-1 xl:mx-3 min-w-0">
+          <div className="flex items-center gap-1 xl:gap-1.5 2xl:gap-2 font-bold shrink-0">
+            {navLinks.map((link) => {
+              const targetId = link.href && link.href.startsWith('#') ? link.href.substring(1) : link.id;
+              const isActive = activeSection === link.id || activeSection === targetId;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  className={`nav-link transition ${isActive ? 'active' : ''}`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </div>
         </nav>
 
@@ -160,9 +161,9 @@ export default function Navbar({ onOpenDonation, sections: propSections }) {
             type="button"
             id="desktopDonateBtn"
             onClick={onOpenDonation}
-            className="px-3.5 xl:px-4.5 2xl:px-5 py-2 xl:py-2.2 2xl:py-2.5 rounded-full bg-forest-800 hover:bg-forest-700 text-gold-400 text-[11px] xl:text-xs font-bold uppercase tracking-wider shadow-md hover:shadow-lg transition transform active:scale-95 flex items-center gap-1.5 xl:gap-2 border-2 border-gold-500 cursor-pointer whitespace-nowrap"
+            className="px-5 py-2.5 rounded-full bg-[#133024] hover:bg-[#1B4332] text-gold-300 text-xs font-bold uppercase tracking-wider shadow-md hover:shadow-lg transition transform active:scale-95 flex items-center gap-2 border border-[#133024] cursor-pointer whitespace-nowrap"
           >
-            <i className="fas fa-heart text-rose-500 text-xs"></i> <span>Donate Now</span>
+            <i className="fas fa-heart text-rose-400 text-xs"></i> <span>Donate Now</span>
           </button>
         </div>
 
@@ -170,30 +171,34 @@ export default function Navbar({ onOpenDonation, sections: propSections }) {
         <button
           id="mobileMenuBtn"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="lg:hidden p-2.5 rounded-xl text-gold-400 hover:bg-forest-800 transition focus:outline-none"
+          className="lg:hidden w-10 h-10 rounded-full text-[#133024] hover:bg-forest-50 transition focus:outline-none flex items-center justify-center cursor-pointer"
           aria-label="Toggle Navigation Menu"
         >
-          <i className={`fas ${isMobileMenuOpen ? 'fa-times' : 'fa-bars'} text-xl`} id="menuIcon"></i>
+          <i className={`fas ${isMobileMenuOpen ? 'fa-times' : 'fa-bars'} text-lg`} id="menuIcon"></i>
         </button>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Floating Drawer Card */}
       {isMobileMenuOpen && (
         <div
           id="mobileDrawer"
-          className="lg:hidden border-t border-forest-800 bg-[#133024]/98 backdrop-blur-lg px-6 pt-4 pb-6 space-y-3 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto"
+          className="pointer-events-auto lg:hidden max-w-[1400px] mx-auto mt-2 rounded-3xl border border-cream-300 px-5 pt-4 pb-5 space-y-1.5 shadow-2xl max-h-[calc(100vh-5.5rem)] overflow-y-auto"
         >
-          {navLinks.map((link) => (
-            <a
-              key={link.id}
-              href={link.href}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800"
-            >
-              {link.label}
-            </a>
-          ))}
-          <div className="pt-4">
+          {navLinks.map((link) => {
+            const targetId = link.href && link.href.startsWith('#') ? link.href.substring(1) : link.id;
+            const isActive = activeSection === link.id || activeSection === targetId;
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`block py-2.5 text-sm font-bold transition ${isActive ? 'active' : ''}`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+          <div className="pt-3">
             <button
               type="button"
               id="mobileDonateBtn"
@@ -201,9 +206,9 @@ export default function Navbar({ onOpenDonation, sections: propSections }) {
                 setIsMobileMenuOpen(false);
                 onOpenDonation();
               }}
-              className="w-full py-3 rounded-full bg-forest-800 hover:bg-forest-700 text-gold-400 font-bold text-center flex items-center justify-center gap-2 shadow-md uppercase text-xs tracking-wider border border-gold-500 cursor-pointer"
+              className="w-full py-3 rounded-full bg-[#133024] hover:bg-[#1B4332] text-gold-300 font-bold text-center flex items-center justify-center gap-2 shadow-md uppercase text-xs tracking-wider cursor-pointer"
             >
-              <i className="fas fa-heart text-rose-500"></i> Donate Now
+              <i className="fas fa-heart text-rose-400"></i> Donate Now
             </button>
           </div>
         </div>

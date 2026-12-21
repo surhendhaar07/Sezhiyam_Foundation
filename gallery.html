@@ -85,61 +85,61 @@
 <body
     class="font-sans text-forest-950 bg-[#FAF8F5] antialiased selection:bg-forest-700 selection:text-white flex flex-col min-h-screen">
 
-    <!-- Sticky Navigation Header -->
+    <!-- Sticky Floating Pill Navigation Header -->
     <header
-        class="sticky top-0 z-40 bg-[#133024] backdrop-blur-md border-b border-[#1B4332] transition-all duration-300 shadow-md"
-        id="navbar" style="background-color: #133024;">
-        <div id="scrollProgressBar"></div>
+        class="fixed top-3 sm:top-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none transition-all duration-300"
+        id="navbar">
         <div
-            class="max-w-[1500px] w-full mx-auto px-3 sm:px-5 lg:px-6 xl:px-8 h-16 sm:h-[68px] flex items-center justify-between gap-2 lg:gap-3 xl:gap-4">
+            class="floating-nav-pill pointer-events-auto relative max-w-[1400px] w-full mx-auto px-4 sm:px-6 h-14 sm:h-16 rounded-full flex items-center justify-between gap-2 lg:gap-4 overflow-hidden">
+            <div id="scrollProgressBar"></div>
 
-            <!-- 1. LEFT: Brand Logo (Untouched Logo) -->
+            <!-- 1. LEFT: Brand Logo -->
             <div class="flex items-center shrink-0">
                 <a href="index.html#hero" class="flex items-center gap-2 lg:gap-2.5 group">
                     <div
-                        class="w-9 h-9 sm:w-10 sm:h-10 lg:w-9 lg:h-9 xl:w-10 xl:h-10 2xl:w-11 2xl:h-11 rounded-xl bg-forest-50 p-1 flex items-center justify-center border border-forest-200 group-hover:border-forest-600 transition duration-300 shrink-0 shadow-sm">
+                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white p-1 flex items-center justify-center border border-cream-300 group-hover:border-forest-600 transition duration-300 shrink-0 shadow-xs">
                         <img src="images/logo.png" alt="Sezhiyam Foundation Logo" class="w-full h-full object-contain">
                     </div>
                     <div>
                         <span
-                            class="text-base lg:text-[15px] xl:text-lg 2xl:text-xl font-bold font-serif text-white tracking-tight block leading-none">SEZHIYAM</span>
+                            class="text-base lg:text-[15px] xl:text-lg font-bold font-serif text-[#133024] tracking-tight block leading-none">SEZHIYAM</span>
                         <span
-                            class="text-[8px] lg:text-[7.5px] xl:text-[8.5px] 2xl:text-[9.5px] font-bold tracking-[0.2em] text-gold-400 uppercase block mt-0.5">Foundation</span>
+                            class="text-[8px] xl:text-[8.5px] font-bold tracking-[0.2em] text-gold-600 uppercase block mt-0.5">Foundation</span>
                     </div>
                 </a>
             </div>
 
             <!-- 2. CENTER: Dynamic Navigation Links (synced synchronously to avoid flash) -->
-            <nav class="hidden lg:flex items-center justify-center flex-1 mx-1 xl:mx-3 2xl:mx-5 min-w-0">
+            <nav class="hidden lg:flex items-center justify-center flex-1 mx-1 xl:mx-3 min-w-0">
                 <div id="galleryDesktopNavLinks"
-                    class="flex items-center gap-0.5 xl:gap-1.5 2xl:gap-3 font-bold uppercase text-gold-400 shrink-0 min-h-[28px]">
+                    class="flex items-center gap-1 xl:gap-1.5 2xl:gap-2 font-bold shrink-0 min-h-[28px]">
                 </div>
             </nav>
 
             <!-- 3. RIGHT: DONATE NOW CTA -->
             <div class="hidden lg:flex items-center shrink-0">
                 <button type="button" id="desktopDonateBtn" onclick="openDonationModal(event)"
-                    class="px-3.5 xl:px-4.5 2xl:px-5 py-2 xl:py-2.2 2xl:py-2.5 rounded-full bg-forest-800 hover:bg-forest-700 text-gold-400 text-[11px] xl:text-xs font-bold uppercase tracking-wider shadow-md hover:shadow-lg transition transform active:scale-95 flex items-center gap-1.5 xl:gap-2 border-2 border-gold-500 cursor-pointer whitespace-nowrap">
-                    <i class="fas fa-heart text-rose-500 text-xs"></i> <span>Donate Now</span>
+                    class="px-5 py-2.5 rounded-full bg-[#133024] hover:bg-[#1B4332] text-gold-300 text-xs font-bold uppercase tracking-wider shadow-md hover:shadow-lg transition transform active:scale-95 flex items-center gap-2 border border-[#133024] cursor-pointer whitespace-nowrap">
+                    <i class="fas fa-heart text-rose-400 text-xs"></i> <span>Donate Now</span>
                 </button>
             </div>
 
             <!-- Mobile / Tablet Hamburger Toggle (< lg screens) -->
             <button id="mobileMenuBtn"
-                class="lg:hidden p-2.5 rounded-xl text-gold-400 hover:bg-forest-800 transition focus:outline-none"
+                class="lg:hidden w-10 h-10 rounded-full text-[#133024] hover:bg-forest-50 transition focus:outline-none flex items-center justify-center cursor-pointer"
                 aria-label="Toggle Navigation Menu">
-                <i class="fas fa-bars text-xl" id="menuIcon"></i>
+                <i class="fas fa-bars text-lg" id="menuIcon"></i>
             </button>
         </div>
 
-        <!-- Mobile Drawer Menu -->
+        <!-- Mobile Floating Drawer Card -->
         <div id="mobileDrawer"
-            class="hidden lg:hidden border-t border-forest-800 bg-[#133024] backdrop-blur-lg px-6 pt-4 pb-6 space-y-3 shadow-xl">
-            <div id="galleryMobileNavLinks" class="space-y-3"></div>
-            <div class="pt-4">
+            class="hidden pointer-events-auto lg:hidden max-w-[1400px] mx-auto mt-2 rounded-3xl border border-cream-300 px-5 pt-4 pb-5 space-y-1.5 shadow-2xl">
+            <div id="galleryMobileNavLinks" class="space-y-1.5"></div>
+            <div class="pt-3">
                 <button type="button" id="mobileDonateBtn" onclick="closeMobileDrawer(); openDonationModal(event);"
-                    class="w-full py-3 rounded-full bg-forest-800 hover:bg-forest-700 text-white font-bold text-center flex items-center justify-center gap-2 shadow-md uppercase text-xs tracking-wider border border-forest-700 cursor-pointer">
-                    <i class="fas fa-heart text-rose-500"></i> Donate Now
+                    class="w-full py-3 rounded-full bg-[#133024] hover:bg-[#1B4332] text-gold-300 font-bold text-center flex items-center justify-center gap-2 shadow-md uppercase text-xs tracking-wider cursor-pointer">
+                    <i class="fas fa-heart text-rose-400"></i> Donate Now
                 </button>
             </div>
         </div>
@@ -199,7 +199,7 @@
 
                     var ma = document.createElement('a');
                     ma.href = href;
-                    ma.className = 'block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800' + (isGallery ? ' active' : '');
+                    ma.className = 'block py-2.5 text-sm font-bold transition' + (isGallery ? ' active' : '');
                     ma.textContent = label;
                     ma.addEventListener('click', function () {
                         if (typeof closeMobileDrawer === 'function') closeMobileDrawer();
@@ -249,7 +249,7 @@
 
         <!-- ================= GALLERY HERO HEADER ================= -->
         <section
-            class="relative py-12 sm:py-16 bg-gradient-to-b from-white to-[#FAF8F5] border-b border-cream-300 overflow-hidden">
+            class="relative pt-28 pb-12 sm:pt-32 sm:pb-16 bg-gradient-to-b from-white to-[#FAF8F5] border-b border-cream-300 overflow-hidden">
             <!-- Subtle Ambient Luxury Lighting -->
             <div
                 class="absolute -top-20 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-b from-forest-200/20 via-gold-200/15 to-transparent rounded-full blur-3xl pointer-events-none -z-0">

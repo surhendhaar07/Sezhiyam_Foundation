@@ -705,7 +705,7 @@ export default function Home({ onNavigateAdmin }) {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0d281c]/95 via-[#133024]/85 to-[#1b4332]/65"></div>
       </div>
 
-      <div className="relative mx-auto max-w-[1400px] px-6 lg:px-12 py-16 md:py-20 lg:py-24">
+      <div className="relative mx-auto max-w-[1400px] px-6 lg:px-12 pt-28 pb-16 md:pt-32 md:pb-20 lg:pt-36 lg:pb-24">
         <div className="max-w-3xl">
           {/* Top welcome pill */}
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-gold-400/20 backdrop-blur border border-gold-400/40 rounded-full text-gold-400 text-xs font-semibold tracking-wider uppercase mb-6">

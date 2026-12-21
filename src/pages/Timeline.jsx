@@ -381,7 +381,7 @@ export default function Timeline({ onNavigateHome, onNavigateAdmin }) {
       <Navbar onOpenDonation={() => setIsDonationOpen(true)} sections={siteSections} />
 
       {/* 2. Page Hero Header */}
-      <section className="relative bg-[#133024] text-white pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-[#1B4332] overflow-hidden">
+      <section className="relative bg-[#133024] text-white pt-28 pb-16 lg:pt-32 lg:pb-20 border-b border-[#1B4332] overflow-hidden">
         {/* Ambient subtle glow background */}
         <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-gold-400/40 via-forest-700/20 to-transparent"></div>
 

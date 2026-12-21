@@ -108,9 +108,6 @@ export default function PartnersSection({ partners = [] }) {
             <i className="fas fa-handshake text-gold-600"></i>
             <span>Our Partners</span>
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold font-serif text-forest-950 tracking-tight">
-            Collaborating for Greater Impact
-          </h2>
         </div>
 
         {/* Viewport container used to decide whether logos fit still or scroll LTR */}

@@ -104,10 +104,10 @@ export default function PartnersSection({ partners = [] }) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <div className="text-center">
-          <h2 className="inline-flex items-center justify-center gap-2.5 text-2xl sm:text-3xl font-bold font-serif text-forest-950 tracking-tight">
-            <i className="fas fa-handshake text-gold-600 text-xl sm:text-2xl"></i>
+          <span className="inline-flex items-center gap-2.5 text-sm sm:text-base font-bold uppercase tracking-[0.2em] px-5 py-2 rounded-full bg-forest-50 text-forest-800 border border-forest-200 shadow-xs">
+            <i className="fas fa-handshake text-gold-600 text-base sm:text-lg"></i>
             <span>Our Partners</span>
-          </h2>
+          </span>
         </div>
 
         {/* Viewport container used to decide whether logos fit still or scroll LTR */}

@@ -1476,7 +1476,7 @@ export default function Home({ onNavigateAdmin }) {
       <section
         key="team"
         id="team"
-        className="py-9 sm:py-11 bg-[#FAF7F2] border-b border-cream-300 relative overflow-hidden"
+        className="py-8 sm:py-11 bg-[#FAF7F2] border-b border-cream-300 relative overflow-hidden"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10">
           {/* Header matching screenshot */}
@@ -2096,7 +2096,7 @@ export default function Home({ onNavigateAdmin }) {
   const renderUpcomingAnnouncement = () => {
     if (!latestUpcomingProject) return null;
     return (
-      <section aria-label="Upcoming Project Announcement" className="bg-[#F3EFEA] border-b border-cream-300 py-4 sm:py-5">
+      <section aria-label="Upcoming Project Announcement" className="bg-[#F3EFEA] border-b border-cream-300 py-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-3xl border border-gold-400/40 shadow-md overflow-hidden flex flex-col md:flex-row items-stretch">
             {latestUpcomingProject.img && (

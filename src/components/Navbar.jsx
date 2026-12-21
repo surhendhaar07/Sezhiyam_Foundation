@@ -5,7 +5,17 @@ export default function Navbar({ onOpenDonation, sections: propSections }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
-  const [localSections, setLocalSections] = useState(propSections || DEFAULT_SECTIONS);
+  const [localSections, setLocalSections] = useState(() => {
+    if (propSections && propSections.length > 0) return propSections;
+    try {
+      const saved = localStorage.getItem('sezhiyam_admin_site_sections');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+    return DEFAULT_SECTIONS;
+  });
   const progressRef = useRef(null);
 
   // Sync with propSections if provided, otherwise fetch and listen for storage updates
@@ -16,6 +26,8 @@ export default function Navbar({ onOpenDonation, sections: propSections }) {
   }, [propSections]);
 
   useEffect(() => {
+    if (propSections && propSections.length > 0) return;
+
     const loadSections = async () => {
       const data = await fetchCollection('site_sections', DEFAULT_SECTIONS);
       if (data && Array.isArray(data) && data.length > 0) {
@@ -29,7 +41,7 @@ export default function Navbar({ onOpenDonation, sections: propSections }) {
     };
     window.addEventListener('storage', handleStorage);
     return () => window.removeEventListener('storage', handleStorage);
-  }, []);
+  }, [propSections]);
 
   const effectiveSections = (propSections && propSections.length > 0) ? propSections : localSections;
   const visibleNavSections = effectiveSections.filter(

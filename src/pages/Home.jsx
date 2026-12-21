@@ -776,7 +776,7 @@ export default function Home({ onNavigateAdmin }) {
   );
 
   const renderStatsSection = () => (
-    <section key="stats" id="stats" className="bg-[#FAF8F5] py-8 md:py-12 border-b border-cream-300">
+    <section key="stats" id="stats" className="bg-[#FAF8F5] py-6 md:py-8 border-b border-cream-300">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-8">
           {/* Metric 1: Established */}
@@ -852,7 +852,7 @@ export default function Home({ onNavigateAdmin }) {
     <section
       key="about"
       id="about"
-      className="bg-white py-12 md:py-16 border-b border-cream-300 relative overflow-hidden"
+      className="bg-white py-8 md:py-10 border-b border-cream-300 relative overflow-hidden"
     >
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -938,7 +938,7 @@ export default function Home({ onNavigateAdmin }) {
   );
 
   const renderPillarsSection = () => (
-    <section key="pillars" id="pillars" className="py-12 md:py-16 bg-[#FAF8F5] border-b border-cream-300 relative overflow-hidden">
+    <section key="pillars" id="pillars" className="py-8 md:py-10 bg-[#FAF8F5] border-b border-cream-300 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="mb-8 sm:mb-10 space-y-2 text-center sm:text-left">
           <span className="ngo-badge-forest">
@@ -1000,7 +1000,7 @@ export default function Home({ onNavigateAdmin }) {
     <section
       key="reach"
       id="reach"
-      className="scroll-mt-24 py-12 md:py-16 bg-[#FAF8F5] border-b border-cream-300 relative overflow-hidden"
+      className="scroll-mt-24 py-8 md:py-10 bg-[#FAF8F5] border-b border-cream-300 relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
         <div className="space-y-3 text-center sm:text-left max-w-3xl">
@@ -1247,7 +1247,7 @@ export default function Home({ onNavigateAdmin }) {
     <section
       key="impact"
       id="impact"
-      className="py-12 md:py-16 bg-[#FAF8F5] border-b border-cream-300 relative overflow-hidden"
+      className="py-8 md:py-10 bg-[#FAF8F5] border-b border-cream-300 relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -1397,7 +1397,7 @@ export default function Home({ onNavigateAdmin }) {
       <section
         key="wings"
         id="wings"
-        className="py-12 md:py-16 bg-[#FAF8F5] border-b border-cream-300 relative overflow-hidden"
+        className="py-8 md:py-10 bg-[#FAF8F5] border-b border-cream-300 relative overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="mb-8 space-y-2 text-center sm:text-left">
@@ -1476,7 +1476,7 @@ export default function Home({ onNavigateAdmin }) {
       <section
         key="team"
         id="team"
-        className="py-14 sm:py-20 bg-[#FAF7F2] border-b border-cream-300 relative overflow-hidden"
+        className="py-9 sm:py-11 bg-[#FAF7F2] border-b border-cream-300 relative overflow-hidden"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10">
           {/* Header matching screenshot */}
@@ -1692,7 +1692,7 @@ export default function Home({ onNavigateAdmin }) {
     <section
       key="nalam"
       id="nalam"
-      className="py-12 md:py-16 bg-[#1B4332] text-white relative overflow-hidden"
+      className="py-8 md:py-10 bg-[#1B4332] text-white relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="mb-8 space-y-2 text-center sm:text-left">
@@ -1811,7 +1811,7 @@ export default function Home({ onNavigateAdmin }) {
     <section
       key="volunteer"
       id="get-involved"
-      className="py-12 md:py-16 bg-[#133024] text-white relative overflow-hidden"
+      className="py-8 md:py-10 bg-[#133024] text-white relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 relative z-10">
         <div className="mb-8 space-y-2 text-center sm:text-left">
@@ -1912,7 +1912,7 @@ export default function Home({ onNavigateAdmin }) {
     <section
       key="contact"
       id="contact"
-      className="py-12 md:py-16 bg-[#FAF8F5] border-t border-cream-300 relative overflow-hidden"
+      className="py-8 md:py-10 bg-[#FAF8F5] border-t border-cream-300 relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-12 gap-12">
@@ -2096,7 +2096,7 @@ export default function Home({ onNavigateAdmin }) {
   const renderUpcomingAnnouncement = () => {
     if (!latestUpcomingProject) return null;
     return (
-      <section aria-label="Upcoming Project Announcement" className="bg-[#F3EFEA] border-b border-cream-300 py-5 sm:py-6">
+      <section aria-label="Upcoming Project Announcement" className="bg-[#F3EFEA] border-b border-cream-300 py-4 sm:py-5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-3xl border border-gold-400/40 shadow-md overflow-hidden flex flex-col md:flex-row items-stretch">
             {latestUpcomingProject.img && (

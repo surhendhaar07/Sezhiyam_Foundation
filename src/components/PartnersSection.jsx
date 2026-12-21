@@ -100,14 +100,14 @@ export default function PartnersSection({ partners = [] }) {
       key="partners"
       id="partners"
       aria-label="Our Partners"
-      className="py-12 sm:py-16 bg-[#FAF8F5] border-b border-cream-300/80 overflow-hidden"
+      className="py-7 sm:py-9 bg-[#FAF8F5] border-b border-cream-300/80 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="text-center space-y-2">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-forest-50 text-forest-800 border border-forest-200">
-            <i className="fas fa-handshake text-gold-600"></i>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <div className="text-center">
+          <h2 className="inline-flex items-center justify-center gap-2.5 text-2xl sm:text-3xl font-bold font-serif text-forest-950 tracking-tight">
+            <i className="fas fa-handshake text-gold-600 text-xl sm:text-2xl"></i>
             <span>Our Partners</span>
-          </span>
+          </h2>
         </div>
 
         {/* Viewport container used to decide whether logos fit still or scroll LTR */}

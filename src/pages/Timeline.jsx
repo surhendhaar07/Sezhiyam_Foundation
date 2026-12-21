@@ -18,7 +18,16 @@ import {
 export default function Timeline({ onNavigateHome, onNavigateAdmin }) {
   const [projects, setProjects] = useState([]);
   const [nalamList, setNalamList] = useState([]);
-  const [siteSections, setSiteSections] = useState(DEFAULT_SECTIONS);
+  const [siteSections, setSiteSections] = useState(() => {
+    try {
+      const saved = localStorage.getItem('sezhiyam_admin_site_sections');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+    return DEFAULT_SECTIONS;
+  });
   const [selectedYear, setSelectedYear] = useState('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');

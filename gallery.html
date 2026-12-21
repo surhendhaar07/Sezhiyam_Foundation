@@ -91,7 +91,7 @@
         id="navbar" style="background-color: #133024;">
         <div id="scrollProgressBar"></div>
         <div
-            class="max-w-[1500px] w-full mx-auto px-3 sm:px-5 lg:px-6 xl:px-8 h-20 flex items-center justify-between gap-2 lg:gap-3 xl:gap-4">
+            class="max-w-[1500px] w-full mx-auto px-3 sm:px-5 lg:px-6 xl:px-8 h-16 sm:h-[68px] flex items-center justify-between gap-2 lg:gap-3 xl:gap-4">
 
             <!-- 1. LEFT: Brand Logo (Untouched Logo) -->
             <div class="flex items-center shrink-0">
@@ -109,9 +109,9 @@
                 </a>
             </div>
 
-            <!-- 2. CENTER: All 10 Navigation Links (Gold text) -->
+            <!-- 2. CENTER: Dynamic Navigation Links (synced with Admin Sections & Layout) -->
             <nav class="hidden lg:flex items-center justify-center flex-1 mx-1 xl:mx-3 2xl:mx-5 min-w-0">
-                <div
+                <div id="galleryDesktopNavLinks"
                     class="flex items-center gap-0.5 xl:gap-1.5 2xl:gap-3 font-bold uppercase text-gold-400 shrink-0">
                     <a href="index.html#hero" class="nav-link">Home</a>
                     <a href="index.html#about" class="nav-link">About</a>
@@ -145,29 +145,31 @@
         <!-- Mobile Drawer Menu -->
         <div id="mobileDrawer"
             class="hidden lg:hidden border-t border-forest-800 bg-[#133024] backdrop-blur-lg px-6 pt-4 pb-6 space-y-3 shadow-xl">
-            <a href="index.html#hero"
-                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Home</a>
-            <a href="index.html#about"
-                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">About
-                Us</a>
-            <a href="index.html#reach"
-                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Where We
-                Work</a>
-            <a href="index.html#timeline"
-                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Timeline</a>
-            <a href="index.html#impact"
-                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Journey
-                & Impact</a>
-            <a href="gallery.html"
-                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800 active">Gallery</a>
-            <a href="index.html#wings"
-                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Wings</a>
-            <a href="index.html#team"
-                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Team</a>
-            <a href="index.html#nalam"
-                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">NALAM</a>
-            <a href="index.html#contact"
-                class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Contact</a>
+            <div id="galleryMobileNavLinks" class="space-y-3">
+                <a href="index.html#hero"
+                    class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Home</a>
+                <a href="index.html#about"
+                    class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">About
+                    Us</a>
+                <a href="index.html#reach"
+                    class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Where We
+                    Work</a>
+                <a href="index.html#timeline"
+                    class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Timeline</a>
+                <a href="index.html#impact"
+                    class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Journey
+                    & Impact</a>
+                <a href="gallery.html"
+                    class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800 active">Gallery</a>
+                <a href="index.html#wings"
+                    class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Wings</a>
+                <a href="index.html#team"
+                    class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Team</a>
+                <a href="index.html#nalam"
+                    class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">NALAM</a>
+                <a href="index.html#contact"
+                    class="block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800">Contact</a>
+            </div>
             <div class="pt-4">
                 <button type="button" id="mobileDonateBtn" onclick="closeMobileDrawer(); openDonationModal(event);"
                     class="w-full py-3 rounded-full bg-forest-800 hover:bg-forest-700 text-white font-bold text-center flex items-center justify-center gap-2 shadow-md uppercase text-xs tracking-wider border border-forest-700 cursor-pointer">
@@ -1476,6 +1478,79 @@
     </div>
 
     <script src="app.js?v=3.0"></script>
+    <script>
+        (function syncGalleryNavbar() {
+            var desktopEl = document.getElementById('galleryDesktopNavLinks');
+            var mobileEl = document.getElementById('galleryMobileNavLinks');
+            if (!desktopEl || !mobileEl) return;
+
+            function resolveHref(sec) {
+                var raw = (sec && sec.href) ? String(sec.href).trim() : ('#' + (sec && sec.id ? sec.id : 'hero'));
+                if (!raw) return 'index.html#hero';
+                if (raw.charAt(0) === '#') return 'index.html' + raw;
+                return raw;
+            }
+
+            function renderNav(sections) {
+                if (!Array.isArray(sections) || sections.length === 0) return;
+                var links = sections.filter(function (s) {
+                    return s && s.visible !== false && s.showInNav === true;
+                });
+
+                desktopEl.innerHTML = '';
+                mobileEl.innerHTML = '';
+
+                links.forEach(function (s) {
+                    var href = resolveHref(s);
+                    var label = String(s.navLabel || s.name || '');
+                    var isGallery = s.id === 'gallery' || href.indexOf('gallery.html') !== -1;
+
+                    var da = document.createElement('a');
+                    da.href = href;
+                    da.className = 'nav-link' + (isGallery ? ' active' : '');
+                    da.textContent = label;
+                    desktopEl.appendChild(da);
+
+                    var ma = document.createElement('a');
+                    ma.href = href;
+                    ma.className = 'block py-2 text-gold-400 font-bold hover:text-white border-b border-forest-800' + (isGallery ? ' active' : '');
+                    ma.textContent = label;
+                    ma.addEventListener('click', function () {
+                        if (typeof closeMobileDrawer === 'function') closeMobileDrawer();
+                    });
+                    mobileEl.appendChild(ma);
+                });
+            }
+
+            function readLocalSections() {
+                try {
+                    var saved = localStorage.getItem('sezhiyam_admin_site_sections');
+                    if (saved) {
+                        var parsed = JSON.parse(saved);
+                        if (Array.isArray(parsed) && parsed.length > 0) renderNav(parsed);
+                    }
+                } catch (e) {}
+            }
+
+            function fetchRemoteSections() {
+                fetch('/api/content/site_sections', { cache: 'no-store' })
+                    .then(function (res) { return res.ok ? res.json() : null; })
+                    .then(function (json) {
+                        if (json && Array.isArray(json.data) && json.data.length > 0) {
+                            try {
+                                localStorage.setItem('sezhiyam_admin_site_sections', JSON.stringify(json.data));
+                            } catch (e) {}
+                            renderNav(json.data);
+                        }
+                    })
+                    .catch(function () {});
+            }
+
+            readLocalSections();
+            fetchRemoteSections();
+            window.addEventListener('storage', readLocalSections);
+        })();
+    </script>
 </body>
 
 </html>

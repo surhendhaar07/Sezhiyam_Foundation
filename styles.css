@@ -1614,3 +1614,28 @@ textarea:focus {
         letter-spacing: 0.02em !important;
     }
 }
+
+/* ================= PARTNERS MARQUEE (LEFT -> RIGHT) ================= */
+@keyframes partnersScrollLTR {
+    0% {
+        transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+        transform: translate3d(0%, 0, 0);
+    }
+}
+
+.partners-marquee-track {
+    animation: partnersScrollLTR var(--partners-duration, 20s) linear infinite;
+    will-change: transform;
+}
+
+.partners-marquee-track:hover {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .partners-marquee-track {
+        animation: none;
+    }
+}

@@ -7,7 +7,8 @@ import BackToTop from '../components/BackToTop';
 import LightboxModal from '../components/LightboxModal';
 import VolunteerModal from '../components/VolunteerModal';
 import ProjectDetailModal from '../components/ProjectDetailModal';
-import { initialData, DEFAULT_LOCATIONS, DEFAULT_PROJECTS, DEFAULT_NALAM, DEFAULT_TEAM, DEFAULT_NEWS, DEFAULT_SECTIONS, DEFAULT_SITE_CONTENT, fetchCollection, sortProjectsDescending } from '../data/store';
+import PartnersSection from '../components/PartnersSection';
+import { initialData, DEFAULT_LOCATIONS, DEFAULT_PROJECTS, DEFAULT_NALAM, DEFAULT_TEAM, DEFAULT_PARTNERS, DEFAULT_NEWS, DEFAULT_SECTIONS, DEFAULT_SITE_CONTENT, fetchCollection, sortProjectsDescending } from '../data/store';
 import { computeNonOverlappingMapLayout } from '../utils/mapLayout';
 
 // Smooth Animated Stat Counter with Indian locale & live target updates
@@ -73,11 +74,23 @@ export default function Home({ onNavigateAdmin }) {
     currentIndex: 0,
   });
 
+  const ensurePartnersSection = (list) => {
+    if (!Array.isArray(list) || list.length === 0) return DEFAULT_SECTIONS;
+    if (list.some((s) => s && s.id === 'partners')) return list;
+    const copy = [...list];
+    const partnerSec = DEFAULT_SECTIONS.find((s) => s.id === 'partners');
+    if (!partnerSec) return list;
+    const aboutIdx = copy.findIndex((s) => s && s.id === 'about');
+    if (aboutIdx >= 0) copy.splice(aboutIdx, 0, partnerSec);
+    else copy.push(partnerSec);
+    return copy;
+  };
+
   // Dynamic layout & editable content state
   const [siteSections, setSiteSections] = useState(() => {
     try {
       const saved = localStorage.getItem('sezhiyam_admin_site_sections');
-      if (saved) return JSON.parse(saved);
+      if (saved) return ensurePartnersSection(JSON.parse(saved));
     } catch (e) { }
     return DEFAULT_SECTIONS;
   });
@@ -213,6 +226,7 @@ export default function Home({ onNavigateAdmin }) {
         const nalam = localStorage.getItem('sezhiyam_admin_nalam');
         const locations = localStorage.getItem('sezhiyam_admin_locations');
         const team = localStorage.getItem('sezhiyam_admin_team');
+        const partners = localStorage.getItem('sezhiyam_admin_partners');
         const news = localStorage.getItem('sezhiyam_admin_news');
         setData((prev) => ({
           ...prev,
@@ -220,12 +234,13 @@ export default function Home({ onNavigateAdmin }) {
           ...(nalam ? { nalam: JSON.parse(nalam) } : {}),
           ...(locations ? { locations: JSON.parse(locations) } : {}),
           ...(team ? { team: JSON.parse(team) } : {}),
+          ...(partners ? { partners: JSON.parse(partners) } : {}),
           ...(news ? { news: JSON.parse(news) } : {})
         }));
       } catch (e) { }
       try {
         const s = localStorage.getItem('sezhiyam_admin_site_sections');
-        if (s) setSiteSections(JSON.parse(s));
+        if (s) setSiteSections(ensurePartnersSection(JSON.parse(s)));
         const c = localStorage.getItem('sezhiyam_admin_site_content');
         if (c) setSiteContent(JSON.parse(c));
       } catch (e) { }
@@ -235,11 +250,12 @@ export default function Home({ onNavigateAdmin }) {
     // Fetch latest collections from server
     (async () => {
       try {
-        const [projects, nalam, locations, team, news, sections, content] = await Promise.all([
+        const [projects, nalam, locations, team, partners, news, sections, content] = await Promise.all([
           fetchCollection('projects', DEFAULT_PROJECTS),
           fetchCollection('nalam', DEFAULT_NALAM),
           fetchCollection('locations', DEFAULT_LOCATIONS),
           fetchCollection('team', DEFAULT_TEAM),
+          fetchCollection('partners', DEFAULT_PARTNERS),
           fetchCollection('news', DEFAULT_NEWS),
           fetchCollection('site_sections', DEFAULT_SECTIONS),
           fetchCollection('site_content', DEFAULT_SITE_CONTENT)
@@ -250,10 +266,11 @@ export default function Home({ onNavigateAdmin }) {
           nalam: nalam && nalam.length ? nalam : prev.nalam,
           locations: locations && locations.length ? locations : prev.locations,
           team: team && team.length ? team : prev.team,
+          partners: Array.isArray(partners) ? partners : prev.partners,
           news: Array.isArray(news) ? news : prev.news,
         }));
         if (sections && Array.isArray(sections) && sections.length > 0) {
-          setSiteSections(sections);
+          setSiteSections(ensurePartnersSection(sections));
         }
         if (content && typeof content === 'object') {
           setSiteContent((prev) => ({ ...prev, ...content }));
@@ -2168,6 +2185,8 @@ export default function Home({ onNavigateAdmin }) {
               );
             case 'stats':
               return renderStatsSection();
+            case 'partners':
+              return <PartnersSection key="partners" partners={Array.isArray(data.partners) ? data.partners : DEFAULT_PARTNERS} />;
             case 'about':
               return renderAboutSection();
             case 'pillars':

@@ -661,9 +661,12 @@ export const DEFAULT_NEWS = [
   }
 ];
 
+export const DEFAULT_PARTNERS = [];
+
 export const DEFAULT_SECTIONS = [
   { id: 'hero', name: 'Hero / Landing Screen', navLabel: 'Home', href: '#hero', visible: true, showInNav: true, description: 'Hero banner with title, tagline, donation button & trust markers' },
   { id: 'stats', name: 'Impact Numbers Strip', navLabel: '', href: '', visible: true, showInNav: false, description: '5 verified impact metric cards (Beneficiaries, Funds, Projects, etc.)' },
+  { id: 'partners', name: 'Our Partners', navLabel: '', href: '#partners', visible: true, showInNav: false, description: 'Partner logo strip scrolling left-to-right above About Us (stays still if all logos fit)' },
   { id: 'about', name: 'About Us', navLabel: 'About', href: '#about', visible: true, showInNav: true, description: 'Editorial story, values checklist, and community photography' },
   { id: 'pillars', name: 'Core Pillars & Mission', navLabel: '', href: '', visible: true, showInNav: false, description: 'Direct Action, Radical Transparency, Sustainable Impact' },
   { id: 'reach', name: 'Statewide Presence (Map)', navLabel: 'Where We Work', href: '#reach', visible: true, showInNav: true, description: 'Interactive Tamil Nadu SVG map with live pins & district activities' },
@@ -909,6 +912,7 @@ export const initialData = {
   team: DEFAULT_TEAM,
   nalam: DEFAULT_NALAM,
   locations: DEFAULT_LOCATIONS,
+  partners: DEFAULT_PARTNERS,
   news: DEFAULT_NEWS,
   site_sections: DEFAULT_SECTIONS,
   site_content: DEFAULT_SITE_CONTENT,
@@ -925,7 +929,7 @@ export async function fetchCollection(key, fallback) {
       if (data && data.data !== undefined && data.data !== null) {
         let resolved = null;
         if (Array.isArray(fallback)) {
-          if (Array.isArray(data.data) && data.data.length > 0) resolved = data.data;
+          if (Array.isArray(data.data) && (data.data.length > 0 || fallback.length === 0)) resolved = data.data;
         } else if (typeof fallback === 'object') {
           resolved = { ...fallback, ...data.data };
         } else {

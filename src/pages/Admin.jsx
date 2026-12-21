@@ -7,6 +7,7 @@ import {
   DEFAULT_NALAM,
   DEFAULT_NEWS,
   DEFAULT_LOCATIONS,
+  DEFAULT_PARTNERS,
   DEFAULT_SECTIONS,
   DEFAULT_SITE_CONTENT,
   DEFAULT_USERS,
@@ -1022,6 +1023,7 @@ export default function Admin({ onBackToPublic }) {
   const [nalamList, setNalamList] = useState([]);
   const [news, setNews] = useState([]);
   const [locations, setLocations] = useState([]);
+  const [partners, setPartners] = useState([]);
   const [donations, setDonations] = useState([]);
   const [siteSections, setSiteSections] = useState(DEFAULT_SECTIONS);
   const [siteContent, setSiteContent] = useState(DEFAULT_SITE_CONTENT);
@@ -1148,12 +1150,13 @@ export default function Admin({ onBackToPublic }) {
   }, [isAuthenticated]);
 
   const loadAllAdminData = async () => {
-    const [p, t, n, nw, loc, sec, cont, u, logs] = await Promise.all([
+    const [p, t, n, nw, loc, pt, sec, cont, u, logs] = await Promise.all([
       fetchCollection('projects', DEFAULT_PROJECTS),
       fetchCollection('team', DEFAULT_TEAM),
       fetchCollection('nalam', DEFAULT_NALAM),
       fetchCollection('news', DEFAULT_NEWS),
       fetchCollection('locations', DEFAULT_LOCATIONS),
+      fetchCollection('partners', DEFAULT_PARTNERS),
       fetchCollection('site_sections', DEFAULT_SECTIONS),
       fetchCollection('site_content', DEFAULT_SITE_CONTENT),
       fetchCollection('users', DEFAULT_USERS),
@@ -1165,7 +1168,22 @@ export default function Admin({ onBackToPublic }) {
     setNalamList(n);
     setNews(nw);
     setLocations(loc);
-    if (sec && Array.isArray(sec) && sec.length > 0) setSiteSections(sec);
+    setPartners(Array.isArray(pt) ? pt : []);
+    if (sec && Array.isArray(sec) && sec.length > 0) {
+      const hasPartners = sec.some((s) => s && s.id === 'partners');
+      if (!hasPartners) {
+        const partnerSec = DEFAULT_SECTIONS.find((s) => s.id === 'partners');
+        const copy = [...sec];
+        const aboutIdx = copy.findIndex((s) => s && s.id === 'about');
+        if (partnerSec) {
+          if (aboutIdx >= 0) copy.splice(aboutIdx, 0, partnerSec);
+          else copy.push(partnerSec);
+        }
+        setSiteSections(copy);
+      } else {
+        setSiteSections(sec);
+      }
+    }
     if (cont && typeof cont === 'object') setSiteContent(cont);
     if (u && Array.isArray(u) && u.length > 0) setUsers(u);
     if (logs && Array.isArray(logs) && logs.length > 0) setAuditLogs(logs);
@@ -2229,6 +2247,62 @@ export default function Admin({ onBackToPublic }) {
     }
   };
 
+  const savePartner = async (e) => {
+    e.preventDefault();
+    const list = [...partners];
+    const record = {
+      id: formData.id || `partner-${Date.now()}`,
+      name: (formData.name || 'Partner').trim(),
+      logo: (formData.logo || '').trim(),
+      website: (formData.website || '').trim(),
+    };
+    if (editingIndex >= 0) {
+      const prevState = { ...list[editingIndex] };
+      list[editingIndex] = record;
+      triggerToast('Partner updated');
+      recordAuditLog({
+        actionType: 'update',
+        targetCollection: 'partners',
+        targetTitle: record.name,
+        summary: `Updated partner "${record.name}".`,
+        previousState: prevState,
+        newState: record
+      });
+    } else {
+      list.push(record);
+      triggerToast('Partner added');
+      recordAuditLog({
+        actionType: 'create',
+        targetCollection: 'partners',
+        targetTitle: record.name,
+        summary: `Added partner "${record.name}".`,
+        previousState: null,
+        newState: record
+      });
+    }
+    setPartners(list);
+    await saveCollectionData('partners', list);
+    setModalType(null);
+  };
+
+  const deletePartner = async (idx) => {
+    if (confirm('Remove this partner?')) {
+      const deletedItem = partners[idx];
+      const list = partners.filter((_, i) => i !== idx);
+      setPartners(list);
+      await saveCollectionData('partners', list);
+      triggerToast('Partner removed');
+      recordAuditLog({
+        actionType: 'delete',
+        targetCollection: 'partners',
+        targetTitle: deletedItem.name,
+        summary: `Removed partner "${deletedItem.name}".`,
+        previousState: deletedItem,
+        newState: null
+      });
+    }
+  };
+
   const saveNews = async (e) => {
     e.preventDefault();
     const list = [...news];
@@ -2507,6 +2581,7 @@ export default function Admin({ onBackToPublic }) {
                     { key: 'projects', label: 'Projects', icon: 'far fa-folder-open' },
                     { key: 'nalam', label: 'NALAM', icon: 'far fa-heart' },
                     { key: 'team', label: 'Team', icon: 'far fa-user' },
+                    { key: 'partners', label: 'Partners', icon: 'fas fa-handshake' },
                     { key: 'news', label: 'Upcoming Projects', icon: 'fas fa-bullhorn' },
                     { key: 'locations', label: 'Locations', icon: 'fas fa-location-dot' },
                     { key: 'enquiries', label: 'Donations & Enquiries', icon: 'far fa-envelope' },
@@ -4587,6 +4662,89 @@ export default function Admin({ onBackToPublic }) {
             </div>
           )}
 
+          {/* TAB: PARTNERS */}
+          {activeTab === 'partners' && (
+            <div className="space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h1 className="text-3xl font-bold text-brand-darkGreen tracking-tight">Our Partners</h1>
+                  <p className="text-sm font-medium text-gray-500 mt-0.5">
+                    Partner logos appear above About Us. They stay still if all logos fit, and smoothly scroll left-to-right when they overflow.
+                  </p>
+                </div>
+                <button
+                  onClick={() => {
+                    setEditingIndex(-1);
+                    setFormData({
+                      name: '',
+                      logo: '',
+                      website: ''
+                    });
+                    setModalType('partner');
+                  }}
+                  className="px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm tracking-wide shadow-sm flex items-center gap-2 cursor-pointer"
+                >
+                  <i className="fas fa-plus text-xs"></i> <span>Add Partner</span>
+                </button>
+              </div>
+
+              {partners.length === 0 ? (
+                <div className="bg-white rounded-3xl border border-dashed border-gray-300 p-10 text-center space-y-2">
+                  <i className="fas fa-handshake text-2xl text-gray-300"></i>
+                  <p className="text-sm font-bold text-gray-700">No partners added yet</p>
+                  <p className="text-xs text-gray-500">Click "Add Partner" to upload a partner logo. The Partners strip appears above About Us automatically.</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                  {partners.map((item, idx) => (
+                    <div key={item.id || idx} className="bg-white rounded-3xl border border-gray-200/90 p-5 shadow-sm flex flex-col justify-between gap-4">
+                      <div className="h-28 bg-gray-50 rounded-2xl border border-gray-100 p-4 flex items-center justify-center overflow-hidden">
+                        {item.logo ? (
+                          <img src={item.logo} alt={item.name} className="max-h-20 max-w-full object-contain" />
+                        ) : (
+                          <span className="text-xs font-bold text-gray-400">No logo uploaded</span>
+                        )}
+                      </div>
+                      <div className="space-y-1">
+                        <h3 className="text-sm font-bold text-gray-900 truncate">{item.name}</h3>
+                        {item.website && (
+                          <a
+                            href={item.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[11px] text-emerald-700 hover:underline truncate block"
+                          >
+                            {item.website}
+                          </a>
+                        )}
+                      </div>
+                      <div className="pt-3 border-t border-gray-100 flex items-center justify-end gap-3 text-xs">
+                        <button
+                          onClick={() => {
+                            setEditingIndex(idx);
+                            setFormData({
+                              id: item.id,
+                              name: item.name || '',
+                              logo: item.logo || '',
+                              website: item.website || ''
+                            });
+                            setModalType('partner');
+                          }}
+                          className="hover:text-emerald-800 text-gray-500 font-medium cursor-pointer"
+                        >
+                          <i className="far fa-pen-to-square"></i> Edit
+                        </button>
+                        <button onClick={() => deletePartner(idx)} className="hover:text-red-600 text-gray-400 cursor-pointer">
+                          <i className="far fa-trash-can text-red-500"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
           {/* TAB: UPCOMING PROJECTS */}
           {activeTab === 'news' && (
             <div className="space-y-6">
@@ -6162,6 +6320,72 @@ export default function Admin({ onBackToPublic }) {
                   className="px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold"
                 >
                   Save Location & Event
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* POPUP MODAL: PARTNERS */}
+      {modalType === 'partner' && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between">
+              <h3 className="text-xl font-bold font-serif text-gray-900">
+                {editingIndex >= 0 ? 'Edit Partner' : 'Add Partner'}
+              </h3>
+              <button onClick={() => setModalType(null)} className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 cursor-pointer">
+                <i className="fas fa-times text-xs"></i>
+              </button>
+            </div>
+
+            <form onSubmit={savePartner} className="space-y-4 text-xs font-medium">
+              <div className="space-y-1">
+                <label className="block uppercase text-gray-700 font-bold">Partner Name *</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Rotaract Club of Chennai"
+                  value={formData.name || ''}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  className="w-full p-3 rounded-xl border border-gray-300 text-sm"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <ImageDropzone
+                  label="Partner Logo"
+                  value={formData.logo || ''}
+                  onChange={(val) => setFormData((prev) => ({ ...prev, logo: val }))}
+                  triggerToast={triggerToast}
+                />
+                <input
+                  type="text"
+                  placeholder="Or paste a logo URL / path (e.g. https://... or images/...)"
+                  value={formData.logo || ''}
+                  onChange={(e) => setFormData({ ...formData, logo: e.target.value })}
+                  className="w-full p-2.5 rounded-xl border border-gray-300 text-xs"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="block uppercase text-gray-700 font-bold">Website URL (Optional)</label>
+                <input
+                  type="url"
+                  placeholder="https://example.org"
+                  value={formData.website || ''}
+                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                  className="w-full p-3 rounded-xl border border-gray-300 text-sm"
+                />
+              </div>
+
+              <div className="pt-3 flex justify-end gap-3 border-t border-gray-100">
+                <button type="button" onClick={() => setModalType(null)} className="px-5 py-2.5 rounded-xl border border-gray-300 text-gray-700 font-bold cursor-pointer">
+                  Cancel
+                </button>
+                <button type="submit" className="px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold cursor-pointer">
+                  Save Partner
                 </button>
               </div>
             </form>

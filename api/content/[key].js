@@ -6,6 +6,7 @@ const ALLOWED_KEYS = new Set([
   'nalam',
   'news',
   'locations',
+  'partners',
   'site_sections',
   'site_content',
   'users',

@@ -1033,17 +1033,21 @@ export default function Admin({ onBackToPublic }) {
   const [toastMsg, setToastMsg] = useState('');
   const [activePdfViewer, setActivePdfViewer] = useState(null); // { url, title, fileName }
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const [isAdminMobileMenuOpen, setIsAdminMobileMenuOpen] = useState(false);
   const userMenuRef = useRef(null);
 
   useEffect(() => {
-    if (!isUserMenuOpen) return;
+    if (!isUserMenuOpen && !isAdminMobileMenuOpen) return;
     const handleOutsideClick = (e) => {
-      if (userMenuRef.current && !userMenuRef.current.contains(e.target)) {
+      if (isUserMenuOpen && userMenuRef.current && !userMenuRef.current.contains(e.target)) {
         setIsUserMenuOpen(false);
       }
     };
     const handleEscape = (e) => {
-      if (e.key === 'Escape') setIsUserMenuOpen(false);
+      if (e.key === 'Escape') {
+        setIsUserMenuOpen(false);
+        setIsAdminMobileMenuOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleOutsideClick);
     document.addEventListener('keydown', handleEscape);
@@ -1051,7 +1055,7 @@ export default function Admin({ onBackToPublic }) {
       document.removeEventListener('mousedown', handleOutsideClick);
       document.removeEventListener('keydown', handleEscape);
     };
-  }, [isUserMenuOpen]);
+  }, [isUserMenuOpen, isAdminMobileMenuOpen]);
 
   // RBAC & User Management Datasets
   const [users, setUsers] = useState(DEFAULT_USERS);
@@ -2475,36 +2479,45 @@ export default function Admin({ onBackToPublic }) {
       {/* Top Navbar */}
       <header className="bg-white border-b border-gray-200/80 shrink-0 sticky top-0 z-40 shadow-xs h-16">
         <div className="max-w-[1700px] mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 p-1 flex items-center justify-center">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setIsAdminMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle Admin Menu"
+              aria-expanded={isAdminMobileMenuOpen}
+              className="lg:hidden w-9 h-9 rounded-xl bg-gray-100 hover:bg-emerald-50 text-emerald-900 border border-gray-200 flex items-center justify-center shrink-0 cursor-pointer transition"
+            >
+              <i className={`fas ${isAdminMobileMenuOpen ? 'fa-times' : 'fa-bars'} text-sm`}></i>
+            </button>
+            <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 p-1 flex items-center justify-center shrink-0">
               <img src="/images/logo.png" alt="Sezhiyam Logo" className="w-full h-full object-contain" />
             </div>
-            <div>
+            <div className="min-w-0">
               <span className="text-base font-bold font-serif text-emerald-950 block leading-tight">SEZHIYAM</span>
-              <span className="text-[9px] tracking-widest text-emerald-700 uppercase font-bold block">React Admin Management</span>
+              <span className="text-[9px] tracking-widest text-emerald-700 uppercase font-bold block truncate">React Admin Management</span>
             </div>
           </div>
 
-          <div className="relative flex items-center gap-3" ref={userMenuRef}>
+          <div className="relative flex items-center gap-3 shrink-0" ref={userMenuRef}>
             <button
               type="button"
               onClick={() => setIsUserMenuOpen((prev) => !prev)}
               aria-expanded={isUserMenuOpen}
               aria-haspopup="menu"
-              className={`flex items-center gap-2.5 bg-gray-50 hover:bg-gray-100 border px-3 py-1.5 rounded-full transition cursor-pointer ${
+              className={`flex items-center gap-2 sm:gap-2.5 bg-gray-50 hover:bg-gray-100 border px-2 sm:px-3 py-1.5 rounded-full transition cursor-pointer ${
                 isUserMenuOpen ? 'border-emerald-300 ring-2 ring-emerald-100 bg-white' : 'border-gray-200/80'
               }`}
             >
               <div className="w-7 h-7 rounded-full bg-emerald-800 text-white flex items-center justify-center font-bold text-xs shrink-0">
                 {currentUser?.name ? currentUser.name.charAt(0) : 'A'}
               </div>
-              <div className="text-left">
+              <div className="hidden sm:block text-left">
                 <span className="text-xs font-bold text-gray-900 block leading-tight">{currentUser?.name || 'Administrator'}</span>
                 <span className={`text-[10px] font-semibold block ${currentUser?.isMainAdmin ? 'text-amber-700' : 'text-blue-700'}`}>
                   {currentUser?.isMainAdmin ? '👑 Main Admin (Full Access)' : `👤 ${currentUser?.roleTitle || 'Staff Member'}`}
                 </span>
               </div>
-              <i className={`fas fa-chevron-down text-[10px] text-gray-400 ml-1 transition-transform ${isUserMenuOpen ? 'rotate-180' : ''}`}></i>
+              <i className={`fas fa-chevron-down text-[10px] text-gray-400 mr-0.5 sm:ml-1 transition-transform ${isUserMenuOpen ? 'rotate-180' : ''}`}></i>
             </button>
 
             {isUserMenuOpen && (
@@ -2541,10 +2554,92 @@ export default function Admin({ onBackToPublic }) {
         </div>
       </header>
 
+      {/* Mobile Slide-Over Menu Drawer (< lg) */}
+      {isAdminMobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-50 lg:hidden flex"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Admin Navigation Menu"
+        >
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            onClick={() => setIsAdminMobileMenuOpen(false)}
+          />
+          <aside className="relative z-10 w-80 max-w-[85vw] h-full bg-white shadow-2xl p-5 flex flex-col overflow-y-auto">
+            <div className="flex items-center justify-between pb-4 mb-4 border-b border-gray-100">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-2xl bg-emerald-800 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
+                  {currentUser?.name ? currentUser.name.slice(0, 2).toUpperCase() : 'SF'}
+                </div>
+                <div className="min-w-0">
+                  <h2 className="text-sm font-bold text-gray-900 truncate leading-tight">{currentUser?.name || 'Admin Panel'}</h2>
+                  <p className="text-[11px] text-gray-400 truncate">{currentUser?.email || 'sezhiyamfoundation@gmail.com'}</p>
+                  <span className={`inline-block text-[9px] font-bold px-1.5 py-0.5 rounded-md mt-0.5 ${
+                    currentUser?.isMainAdmin ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'
+                  }`}>
+                    {currentUser?.isMainAdmin ? 'Super Admin' : (currentUser?.roleTitle || 'Operations Staff')}
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsAdminMobileMenuOpen(false)}
+                aria-label="Close Admin Menu"
+                className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center shrink-0 cursor-pointer"
+              >
+                <i className="fas fa-times text-xs"></i>
+              </button>
+            </div>
+
+            <nav className="space-y-1.5 flex-1">
+              {(currentUser?.isMainAdmin
+                ? [
+                    { key: 'overview', label: 'Overview', icon: 'fas fa-border-all' },
+                    { key: 'sections', label: 'Sections & Layout', icon: 'fas fa-layer-group' },
+                    { key: 'content', label: 'Page Content & Media', icon: 'fas fa-palette' },
+                    { key: 'projects', label: 'Projects', icon: 'far fa-folder-open' },
+                    { key: 'nalam', label: 'NALAM', icon: 'far fa-heart' },
+                    { key: 'team', label: 'Team', icon: 'far fa-user' },
+                    { key: 'partners', label: 'Partners', icon: 'fas fa-handshake' },
+                    { key: 'news', label: 'Upcoming Projects', icon: 'fas fa-bullhorn' },
+                    { key: 'locations', label: 'Locations', icon: 'fas fa-location-dot' },
+                    { key: 'enquiries', label: 'Donations & Enquiries', icon: 'far fa-envelope' },
+                    { key: 'users', label: 'Users & Permissions', icon: 'fas fa-users-gear' },
+                    { key: 'audit', label: 'Audit Activity Log', icon: 'fas fa-clock-rotate-left' }
+                  ]
+                : [
+                    { key: 'projects', label: 'Projects', icon: 'far fa-folder-open' },
+                    { key: 'nalam', label: 'NALAM', icon: 'far fa-heart' },
+                    { key: 'news', label: 'Upcoming Projects', icon: 'fas fa-bullhorn' },
+                    { key: 'locations', label: 'Locations', icon: 'fas fa-location-dot' }
+                  ]
+              ).map((tab) => (
+                <button
+                  key={tab.key}
+                  onClick={() => {
+                    setActiveTab(tab.key);
+                    setIsAdminMobileMenuOpen(false);
+                  }}
+                  className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-bold transition cursor-pointer ${
+                    activeTab === tab.key
+                      ? 'text-emerald-950 bg-emerald-50/90 border border-emerald-200/60'
+                      : 'text-gray-600 hover:bg-gray-50'
+                  }`}
+                >
+                  <i className={`${tab.icon} text-base w-5 text-center ${activeTab === tab.key ? 'text-emerald-700' : 'text-gray-400'}`}></i>
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </nav>
+          </aside>
+        </div>
+      )}
+
       {/* Main Layout */}
       <div className="flex-1 lg:min-h-0 max-w-[1700px] w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col lg:flex-row items-start gap-6 lg:overflow-hidden">
-        {/* Sidebar (Permanent / Fixed while scrolling content) */}
-        <aside className="w-full lg:w-72 lg:h-full lg:overflow-y-auto bg-white rounded-3xl border border-gray-200/90 shadow-sm p-6 flex flex-col shrink-0">
+        {/* Desktop Sidebar (Permanent / Fixed while scrolling content) */}
+        <aside className="hidden lg:flex w-72 lg:h-full lg:overflow-y-auto bg-white rounded-3xl border border-gray-200/90 shadow-sm p-6 flex-col shrink-0">
           <div className="space-y-6">
             <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
               <div className="w-10 h-10 rounded-2xl bg-emerald-800 text-white flex items-center justify-center font-bold text-sm shadow-xs">

@@ -232,6 +232,198 @@ function updateImpactPhotoList() {
     });
 }
 
+// Dynamic projects & NALAM cache for Project Details overlay on projects.html
+let dynamicProjectRecords = [];
+
+function normalizeProjectKey(str) {
+    return String(str || '')
+        .toLowerCase()
+        .replace(/^\d+\s+/, '')
+        .replace(/[—–\-&.,:;()/]+/g, ' ')
+        .replace(/\b(mr|ms|mrs|dr)\b/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function getFileBaseName(src) {
+    if (!src || typeof src !== 'string') return '';
+    return src.split('?')[0].split('#')[0].trim().toLowerCase().split('/').pop() || '';
+}
+
+function formatRupeeText(val) {
+    if (!val && val !== 0) return '—';
+    const str = String(val).trim();
+    if (!str) return '—';
+    if (str.startsWith('₹')) return str;
+    const num = parseFloat(str.replace(/[^0-9.]/g, ''));
+    if (isNaN(num)) return str;
+    return '₹' + num.toLocaleString('en-IN');
+}
+
+async function loadDynamicProjectRecords() {
+    let projects = [];
+    let nalam = [];
+    try {
+        const storedP = localStorage.getItem('sezhiyam_admin_projects');
+        if (storedP) projects = JSON.parse(storedP);
+    } catch (e) {}
+    try {
+        const storedN = localStorage.getItem('sezhiyam_admin_nalam');
+        if (storedN) nalam = JSON.parse(storedN);
+    } catch (e) {}
+
+    try {
+        const [pRes, nRes] = await Promise.all([
+            fetch('/api/content/projects', { cache: 'no-store' }),
+            fetch('/api/content/nalam', { cache: 'no-store' })
+        ]);
+        if (pRes.ok) {
+            const pJson = await pRes.json();
+            if (pJson && Array.isArray(pJson.data) && pJson.data.length > 0) projects = pJson.data;
+        }
+        if (nRes.ok) {
+            const nJson = await nRes.json();
+            if (nJson && Array.isArray(nJson.data) && nJson.data.length > 0) nalam = nJson.data;
+        }
+    } catch (e) {}
+
+    dynamicProjectRecords = [
+        ...(Array.isArray(projects) ? projects : []),
+        ...(Array.isArray(nalam) ? nalam : [])
+    ];
+}
+
+function findMatchingProjectRecord(title, date, imgSrc) {
+    if (!Array.isArray(dynamicProjectRecords) || dynamicProjectRecords.length === 0) return null;
+    const normTitle = normalizeProjectKey(title);
+    const normDate = String(date || '').trim();
+    const imgBase = getFileBaseName(imgSrc);
+    const titleWords = new Set(normTitle.split(' ').filter(w => w.length >= 3));
+
+    return dynamicProjectRecords.find(rec => {
+        const recTitle = normalizeProjectKey(rec.fullTitle || rec.title || '');
+        if (recTitle && normTitle && (recTitle === normTitle || recTitle.includes(normTitle) || normTitle.includes(recTitle))) {
+            return true;
+        }
+        const recImg = getFileBaseName(rec.cover || rec.img || (Array.isArray(rec.photos) && rec.photos[0]) || '');
+        if (imgBase && recImg && imgBase === recImg) {
+            return true;
+        }
+        if (normDate && /^\d{2}\/\d{2}\/\d{4}$/.test(normDate) && String(rec.date || '').trim() === normDate) {
+            const recWords = recTitle.split(' ').filter(w => w.length >= 3);
+            if (recWords.filter(w => titleWords.has(w)).length >= 1) return true;
+        }
+        return false;
+    }) || null;
+}
+
+function openProjectDetailModal(data) {
+    const modal = document.getElementById('projectDetailModal');
+    if (!modal) return;
+
+    const setEl = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+    };
+
+    const title = data.fullTitle || data.title || 'Project Details';
+    const category = data.category || 'COMMUNITY DEVELOPMENT';
+    const status = data.status || 'COMPLETED';
+    const date = data.date || '—';
+    const duration = data.duration || '1 day';
+    const location = data.city || data.location || data.district || 'Tamil Nadu';
+    const beneficiaries = data.beneficiaries || data.screenings || '—';
+    const desc = (data.about || data.desc || `${title} delivered direct community support across Tamil Nadu.`).trim();
+
+    const received = data.fundsReceived ? formatRupeeText(data.fundsReceived) : (data.fundsUsed ? formatRupeeText(data.fundsUsed) : '—');
+    const used = data.fundsUsed ? formatRupeeText(data.fundsUsed) : (data.fundsReceived ? formatRupeeText(data.fundsReceived) : '—');
+
+    setEl('pdCategory', String(category).toUpperCase());
+    setEl('pdStatus', String(status).toUpperCase());
+    setEl('pdTitle', title);
+    setEl('pdDate', date);
+    setEl('pdDuration', duration);
+    setEl('pdLocation', location);
+    setEl('pdBeneficiaries', String(beneficiaries));
+    setEl('pdFundsReceived', received);
+    setEl('pdFundsUsed', used);
+
+    const descEl = document.getElementById('pdDescription');
+    if (descEl) {
+        descEl.innerHTML = '';
+        desc.split(/\n\s*\n/).filter(p => p.trim()).forEach(paragraph => {
+            const p = document.createElement('p');
+            p.textContent = paragraph.trim();
+            descEl.appendChild(p);
+        });
+    }
+
+    const finBox = document.getElementById('pdFinancialsBox');
+    if (finBox) {
+        finBox.classList.toggle('hidden', received === '—' && used === '—');
+    }
+
+    // Photos
+    const photos = Array.isArray(data.photos) && data.photos.length > 0
+        ? data.photos
+        : (data.cover || data.img ? [data.cover || data.img] : []);
+    const gallerySec = document.getElementById('pdGallerySection');
+    const galleryGrid = document.getElementById('pdGalleryGrid');
+    if (gallerySec && galleryGrid) {
+        galleryGrid.innerHTML = '';
+        if (photos.length > 0) {
+            photos.forEach(src => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'rounded-2xl overflow-hidden border border-cream-300 bg-cream-100 h-32 sm:h-36 cursor-pointer hover:opacity-95 transition';
+                btn.onclick = () => openLightbox(src, title, location, date);
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = title;
+                img.className = 'w-full h-full object-cover';
+                btn.appendChild(img);
+                galleryGrid.appendChild(btn);
+            });
+            gallerySec.classList.remove('hidden');
+        } else {
+            gallerySec.classList.add('hidden');
+        }
+    }
+
+    // Report PDF
+    const reportSec = document.getElementById('pdReportSection');
+    const reportLink = document.getElementById('pdReportLink');
+    const reportLabel = document.getElementById('pdReportLabel');
+    if (reportSec && reportLink) {
+        if (data.reportPdf) {
+            reportLink.href = data.reportPdf;
+            if (reportLabel) reportLabel.textContent = data.reportPdfName ? `Download ${data.reportPdfName}` : 'Download Project Report (PDF)';
+            reportSec.classList.remove('hidden');
+        } else {
+            reportSec.classList.add('hidden');
+        }
+    }
+
+    modal.classList.remove('hidden');
+    document.body.classList.add('overflow-hidden');
+}
+
+function closeProjectDetailModal() {
+    const modal = document.getElementById('projectDetailModal');
+    if (modal) modal.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+}
+
+window.openProjectDetailModal = openProjectDetailModal;
+window.closeProjectDetailModal = closeProjectDetailModal;
+
+if (document.getElementById('projectDetailModal')) {
+    loadDynamicProjectRecords();
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeProjectDetailModal();
+    });
+}
+
 function handleEventCardClick(event, title, loc, date, desc, index) {
     if (isEditMode) {
         event.preventDefault();
@@ -244,7 +436,37 @@ function handleEventCardClick(event, title, loc, date, desc, index) {
         }
         return;
     }
-    
+
+    // Open full Project Details modal on projects.html
+    if (document.getElementById('projectDetailModal')) {
+        const cardImg = event?.currentTarget?.querySelector('img');
+        const imgSrc = cardImg ? (cardImg.getAttribute('src') || '') : '';
+        const cat = event?.currentTarget?.getAttribute('data-category') || 'Community Development';
+        const match = findMatchingProjectRecord(title, date, imgSrc);
+
+        const cleanTitle = String(title || '').replace(/^\d+\s+/, '').trim();
+        openProjectDetailModal(match ? {
+            ...match,
+            fullTitle: match.fullTitle || match.title || cleanTitle,
+            location: match.city || match.location || loc,
+            date: match.date || date,
+            desc: match.desc || match.about || desc,
+            photos: Array.isArray(match.photos) && match.photos.length > 0 ? match.photos : (imgSrc ? [imgSrc] : [])
+        } : {
+            title: cleanTitle,
+            fullTitle: cleanTitle,
+            category: cat,
+            status: 'Completed',
+            date,
+            duration: '1 day',
+            location: loc,
+            desc,
+            img: imgSrc,
+            photos: imgSrc ? [imgSrc] : []
+        });
+        return;
+    }
+
     updateImpactPhotoList();
     const foundIdx = currentImpactList.findIndex(item => item.title.includes(title) || item.location.includes(loc));
     currentImpactIndex = foundIdx >= 0 ? foundIdx : (typeof index === 'number' ? index : 0);

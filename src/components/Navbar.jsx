@@ -48,12 +48,17 @@ export default function Navbar({ onOpenDonation, sections: propSections }) {
     (s) => s.visible !== false && s.showInNav === true
   );
 
-  const navLinks = visibleNavSections.map((s) => ({
-    href: s.href === 'gallery.html' ? 'projects.html' : (s.href || `#${s.id}`),
-    label: s.navLabel || s.name,
-    id: s.id,
-    isExternal: s.isExternal || (s.href && !s.href.startsWith('#'))
-  }));
+  const navLinks = visibleNavSections.map((s) => {
+    const rawHref = s.href === 'gallery.html' ? 'projects.html' : (s.href || `#${s.id}`);
+    const rawLabel = s.navLabel || s.name || '';
+    const isLegacyGallery = s.id === 'gallery' && /^(gallery|impact gallery)$/i.test(rawLabel.trim());
+    return {
+      href: rawHref,
+      label: isLegacyGallery ? 'Our Projects' : rawLabel,
+      id: s.id,
+      isExternal: s.isExternal || (rawHref && !rawHref.startsWith('#'))
+    };
+  });
 
   // High-performance scroll tracking: GPU-accelerated requestAnimationFrame with direct DOM transform
   useEffect(() => {

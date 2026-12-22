@@ -172,13 +172,21 @@
                 return raw;
             }
 
+            function resolveLabel(s) {
+                var rawLabel = String((s && (s.navLabel || s.name)) || '');
+                if (s && s.id === 'gallery' && /^(gallery|impact gallery)$/i.test(rawLabel.trim())) {
+                    return 'Our Projects';
+                }
+                return rawLabel;
+            }
+
             function renderFooterNav(links) {
                 var footerEl = document.getElementById('galleryFooterNavLinks');
                 if (!footerEl || !Array.isArray(links)) return;
                 footerEl.innerHTML = '';
                 links.forEach(function (s) {
                     var href = resolveHref(s);
-                    var label = String(s.navLabel || s.name || '');
+                    var label = resolveLabel(s);
                     var isGallery = s.id === 'gallery' || href.indexOf('projects.html') !== -1 || href.indexOf('gallery.html') !== -1;
 
                     var li = document.createElement('li');
@@ -204,7 +212,7 @@
                 });
 
                 var signature = links.map(function (s) {
-                    return [s.id || '', resolveHref(s), String(s.navLabel || s.name || '')].join('|');
+                    return [s.id || '', resolveHref(s), resolveLabel(s)].join('|');
                 }).join('||');
                 if (signature === lastSignature) return;
                 lastSignature = signature;
@@ -215,7 +223,7 @@
 
                 links.forEach(function (s) {
                     var href = resolveHref(s);
-                    var label = String(s.navLabel || s.name || '');
+                    var label = resolveLabel(s);
                     var isGallery = s.id === 'gallery' || href.indexOf('projects.html') !== -1 || href.indexOf('gallery.html') !== -1;
 
                     var da = document.createElement('a');
@@ -1288,6 +1296,93 @@
         </div>
     </div>
 
+    <!-- ================= PROJECT DETAILS & FINANCIAL TRANSPARENCY MODAL ================= -->
+    <div id="projectDetailModal" onclick="if (event.target === this) closeProjectDetailModal();"
+        class="fixed inset-0 bg-[#0A1B14]/80 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-5 hidden overflow-y-auto">
+        <div class="bg-[#FAF8F5] rounded-3xl max-w-4xl w-full relative border border-cream-300 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+            <!-- Header -->
+            <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-5 sm:px-8 py-4 sm:py-5 border-b border-cream-200 flex items-start justify-between gap-4">
+                <div class="space-y-1.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="pdCategory" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-forest-50 text-forest-800 border border-forest-200">COMMUNITY DEVELOPMENT</span>
+                        <span id="pdStatus" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">COMPLETED</span>
+                    </div>
+                    <h3 id="pdTitle" class="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-forest-950 tracking-tight leading-tight">Project Title</h3>
+                </div>
+                <button type="button" onclick="closeProjectDetailModal()" aria-label="Close Project Details"
+                    class="w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 text-forest-700 hover:text-forest-950 flex items-center justify-center text-lg font-bold shrink-0 cursor-pointer transition">&times;</button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-5 sm:p-8 space-y-6 overflow-y-auto">
+                <!-- 4 Info Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs space-y-1">
+                        <i class="far fa-calendar text-amber-500 text-sm"></i>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-gray-400">DATE</p>
+                        <p id="pdDate" class="text-sm sm:text-base font-bold text-forest-950">—</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs space-y-1">
+                        <i class="far fa-clock text-amber-500 text-sm"></i>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-gray-400">DURATION</p>
+                        <p id="pdDuration" class="text-sm sm:text-base font-bold text-forest-950">1 day</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs space-y-1">
+                        <i class="fas fa-location-dot text-amber-500 text-sm"></i>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-gray-400">LOCATION</p>
+                        <p id="pdLocation" class="text-sm sm:text-base font-bold text-forest-950 truncate">—</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-xs space-y-1">
+                        <i class="fas fa-users text-amber-500 text-sm"></i>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-gray-400">BENEFICIARIES</p>
+                        <p id="pdBeneficiaries" class="text-sm sm:text-base font-bold text-forest-950">—</p>
+                    </div>
+                </div>
+
+                <!-- About This Project -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-cream-200 shadow-xs space-y-2.5">
+                    <h4 class="font-serif text-lg sm:text-xl font-bold text-forest-950">About this project</h4>
+                    <div id="pdDescription" class="text-sm text-forest-800/90 leading-relaxed space-y-2"></div>
+                </div>
+
+                <!-- Financial Transparency -->
+                <div id="pdFinancialsBox" class="bg-[#103b26] rounded-3xl p-5 sm:p-8 text-white shadow-md border border-emerald-900/50 space-y-4 sm:space-y-5">
+                    <div>
+                        <h4 class="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight">Financial Transparency</h4>
+                        <p class="text-emerald-100/80 text-xs sm:text-sm font-medium mt-1">Every rupee is accounted for and reported to our donors.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 sm:gap-5 pt-1">
+                        <div class="bg-[#184831] rounded-xl sm:rounded-2xl p-3 sm:p-5 border border-emerald-600/25 space-y-1 sm:space-y-2">
+                            <div class="text-amber-500 text-xs sm:text-sm font-bold font-serif">₹</div>
+                            <p class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-200/90 leading-tight">FUNDS RECEIVED</p>
+                            <p id="pdFundsReceived" class="font-serif text-lg sm:text-2xl md:text-3xl font-bold text-amber-500 truncate">—</p>
+                        </div>
+                        <div class="bg-[#184831] rounded-xl sm:rounded-2xl p-3 sm:p-5 border border-emerald-600/25 space-y-1 sm:space-y-2">
+                            <div class="text-amber-500 text-xs sm:text-sm font-bold font-serif">₹</div>
+                            <p class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-200/90 leading-tight">FUNDS USED</p>
+                            <p id="pdFundsUsed" class="font-serif text-lg sm:text-2xl md:text-3xl font-bold text-amber-500 truncate">—</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photo Gallery -->
+                <div id="pdGallerySection" class="space-y-3 hidden">
+                    <h4 class="font-serif text-xl font-bold text-forest-950">Photo Gallery</h4>
+                    <div id="pdGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                </div>
+
+                <!-- Project Report PDF -->
+                <div id="pdReportSection" class="hidden">
+                    <a id="pdReportLink" href="#" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-forest-800 hover:bg-forest-700 text-gold-300 text-xs font-bold uppercase tracking-wider shadow transition">
+                        <i class="fas fa-file-pdf text-rose-400 text-sm"></i>
+                        <span id="pdReportLabel">Download Project Report (PDF)</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ================= PREMIUM DONATION MODAL & RAZORPAY INTEGRATION ================= -->
     <div id="donationModal"
         class="fixed inset-0 bg-forest-950/85 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-5 hidden overflow-y-auto">
@@ -1568,7 +1663,7 @@
         <span id="toastMsg" class="text-xs font-bold">Notification message</span>
     </div>
 
-    <script src="app.js?v=5.0"></script>
+    <script src="app.js?v=6.0"></script>
 </body>
 
 </html>

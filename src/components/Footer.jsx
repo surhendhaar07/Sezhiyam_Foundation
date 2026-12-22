@@ -38,11 +38,16 @@ export default function Footer({ onNavigateAdmin, onOpenDonation, sections: prop
   const effectiveSections = (propSections && propSections.length > 0) ? propSections : localSections;
   const quickNavLinks = effectiveSections
     .filter((s) => s.visible !== false && s.showInNav === true)
-    .map((s) => ({
-      id: s.id,
-      href: s.href === 'gallery.html' ? 'projects.html' : (s.href || `#${s.id}`),
-      label: s.navLabel || s.name,
-    }));
+    .map((s) => {
+      const rawHref = s.href === 'gallery.html' ? 'projects.html' : (s.href || `#${s.id}`);
+      const rawLabel = s.navLabel || s.name || '';
+      const isLegacyGallery = s.id === 'gallery' && /^(gallery|impact gallery)$/i.test(rawLabel.trim());
+      return {
+        id: s.id,
+        href: rawHref,
+        label: isLegacyGallery ? 'Our Projects' : rawLabel,
+      };
+    });
 
   return (
     <footer className="bg-[#133024] text-cream-200 border-t border-forest-800 pt-16 pb-12">

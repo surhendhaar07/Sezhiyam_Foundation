@@ -1994,7 +1994,9 @@ export default function Admin({ onBackToPublic }) {
       role: formData.role || 'Coordinator',
       badge: formData.badge || formData.role || 'Core Leadership',
       bio: formData.bio || '',
-      img: formData.img || ''
+      img: formData.img || '',
+      linkedin: (formData.linkedin || '').trim(),
+      instagram: (formData.instagram || '').trim()
     };
 
     if (editingIndex >= 0) {
@@ -6026,6 +6028,33 @@ export default function Admin({ onBackToPublic }) {
               </div>
 
               <LocationPickerFields formData={formData} setFormData={setFormData} />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="block uppercase text-gray-700 font-bold flex items-center gap-1.5">
+                    <i className="fab fa-linkedin-in text-[#0A66C2]"></i> LinkedIn URL <span className="font-normal text-gray-400 lowercase">(optional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="https://linkedin.com/in/..."
+                    value={formData.linkedin || ''}
+                    onChange={(e) => setFormData({ ...formData, linkedin: e.target.value })}
+                    className="w-full p-3 rounded-xl border border-gray-300 text-xs"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="block uppercase text-gray-700 font-bold flex items-center gap-1.5">
+                    <i className="fab fa-instagram text-[#E4405F]"></i> Instagram URL <span className="font-normal text-gray-400 lowercase">(optional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="https://instagram.com/..."
+                    value={formData.instagram || ''}
+                    onChange={(e) => setFormData({ ...formData, instagram: e.target.value })}
+                    className="w-full p-3 rounded-xl border border-gray-300 text-xs"
+                  />
+                </div>
+              </div>
 
               <ImageDropzone
                 label="Profile Photo"

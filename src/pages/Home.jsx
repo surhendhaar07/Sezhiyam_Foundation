@@ -1584,6 +1584,45 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                       {activeMember.bio || "Dedicated to grassroots social development, community mobilization, and transparent welfare initiatives across Tamil Nadu."}
                     </p>
                   </div>
+
+                  {(() => {
+                    const normalizeSocialUrl = (val) => {
+                      const raw = String(val || '').trim();
+                      if (!raw) return '';
+                      return /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+                    };
+                    const linkedinUrl = normalizeSocialUrl(activeMember.linkedin);
+                    const instagramUrl = normalizeSocialUrl(activeMember.instagram);
+                    if (!linkedinUrl && !instagramUrl) return null;
+                    return (
+                      <div className="flex items-center gap-2.5 pt-1">
+                        {linkedinUrl && (
+                          <a
+                            href={linkedinUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${activeMember.name} LinkedIn`}
+                            title={`${activeMember.name} on LinkedIn`}
+                            className="w-9 h-9 rounded-full bg-forest-50 border border-forest-200 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] flex items-center justify-center transition shadow-2xs"
+                          >
+                            <i className="fab fa-linkedin-in text-sm"></i>
+                          </a>
+                        )}
+                        {instagramUrl && (
+                          <a
+                            href={instagramUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${activeMember.name} Instagram`}
+                            title={`${activeMember.name} on Instagram`}
+                            className="w-9 h-9 rounded-full bg-forest-50 border border-forest-200 text-[#E4405F] hover:bg-[#E4405F] hover:text-white hover:border-[#E4405F] flex items-center justify-center transition shadow-2xs"
+                          >
+                            <i className="fab fa-instagram text-sm"></i>
+                          </a>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* Controls & Pagination Indicators */}

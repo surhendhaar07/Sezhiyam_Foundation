@@ -966,35 +966,68 @@ export default function Home({ onNavigateAdmin }) {
 
     return (
       <section key="pillars" id="pillars" className="py-8 md:py-10 bg-[#FAF8F5] border-b border-cream-300 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="mb-8 sm:mb-10 space-y-2 text-center sm:text-left">
-            <span className="ngo-badge-forest">
-              <i className="fas fa-heart text-xs"></i> {pillarsContent.badge || 'Guiding Principles'}
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-forest-950 tracking-tight">
-              {pillarsContent.title || 'Ethical Pillars'}
-            </h2>
-            <p className="text-forest-800/80 text-base max-w-xl">
-              {pillarsContent.subtitle || 'Core humanitarian values anchoring every field drive we undertake.'}
-            </p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
+          {/* Vision & Mission */}
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="editorial-card p-6 sm:p-8 rounded-2xl bg-white border border-cream-300 space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-xl bg-gold-100 border border-gold-300 text-gold-600 flex items-center justify-center text-lg shadow-xs shrink-0">
+                  <i className="fas fa-eye"></i>
+                </div>
+                <h3 className="text-2xl font-bold font-serif text-forest-950">
+                  {pillarsContent.visionTitle || DEFAULT_SITE_CONTENT.pillars.visionTitle}
+                </h3>
+              </div>
+              <p className="text-forest-800/85 text-sm sm:text-base leading-relaxed">
+                {pillarsContent.visionText || DEFAULT_SITE_CONTENT.pillars.visionText}
+              </p>
+            </div>
+
+            <div className="editorial-card p-6 sm:p-8 rounded-2xl bg-white border border-cream-300 space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-xl bg-forest-100 border border-forest-300 text-forest-700 flex items-center justify-center text-lg shadow-xs shrink-0">
+                  <i className="fas fa-bullseye"></i>
+                </div>
+                <h3 className="text-2xl font-bold font-serif text-forest-950">
+                  {pillarsContent.missionTitle || DEFAULT_SITE_CONTENT.pillars.missionTitle}
+                </h3>
+              </div>
+              <p className="text-forest-800/85 text-sm sm:text-base leading-relaxed">
+                {pillarsContent.missionText || DEFAULT_SITE_CONTENT.pillars.missionText}
+              </p>
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {pillarItems.map((pillar, idx) => {
-              const style = getPillarTheme(pillar.theme);
-              return (
-                <div key={idx} className="editorial-card p-8 rounded-2xl bg-white border border-cream-300 space-y-4">
-                  <div className={`w-12 h-12 rounded-xl border flex items-center justify-center text-xl shadow-sm ${style.iconBox}`}>
-                    <i className={pillar.icon || 'fas fa-heart'}></i>
+          <div>
+            <div className="mb-6 sm:mb-8 space-y-2 text-center sm:text-left">
+              <span className="ngo-badge-forest">
+                <i className="fas fa-heart text-xs"></i> {pillarsContent.badge || 'Guiding Principles'}
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-forest-950 tracking-tight">
+                {pillarsContent.title || 'Ethical Pillars'}
+              </h2>
+              <p className="text-forest-800/80 text-base max-w-xl">
+                {pillarsContent.subtitle || 'Core humanitarian values anchoring every field drive we undertake.'}
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
+              {pillarItems.map((pillar, idx) => {
+                const style = getPillarTheme(pillar.theme);
+                return (
+                  <div key={idx} className="editorial-card p-8 rounded-2xl bg-white border border-cream-300 space-y-4">
+                    <div className={`w-12 h-12 rounded-xl border flex items-center justify-center text-xl shadow-sm ${style.iconBox}`}>
+                      <i className={pillar.icon || 'fas fa-heart'}></i>
+                    </div>
+                    <span className={`text-xs font-bold uppercase tracking-wider block ${style.codeText}`}>
+                      {pillar.code || `Pillar ${String(idx + 1).padStart(2, '0')}`}
+                    </span>
+                    <h3 className="text-2xl font-bold font-serif text-forest-950">{pillar.title}</h3>
+                    <p className="text-forest-800/80 text-sm leading-relaxed">{pillar.desc}</p>
                   </div>
-                  <span className={`text-xs font-bold uppercase tracking-wider block ${style.codeText}`}>
-                    {pillar.code || `Pillar ${String(idx + 1).padStart(2, '0')}`}
-                  </span>
-                  <h3 className="text-2xl font-bold font-serif text-forest-950">{pillar.title}</h3>
-                  <p className="text-forest-800/80 text-sm leading-relaxed">{pillar.desc}</p>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

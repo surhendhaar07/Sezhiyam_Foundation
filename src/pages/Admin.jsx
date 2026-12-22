@@ -2978,7 +2978,7 @@ export default function Admin({ onBackToPublic }) {
                   { key: 'hero', label: 'Landing / Hero Screen', icon: 'fas fa-house' },
                   { key: 'about', label: 'About Us Section', icon: 'fas fa-circle-info' },
                   { key: 'stats', label: 'Impact Numbers Strip', icon: 'fas fa-chart-simple' },
-                  { key: 'pillars', label: 'Ethical Pillars', icon: 'fas fa-shield-halved' },
+                  { key: 'pillars', label: 'Vision, Mission & Pillars', icon: 'fas fa-shield-halved' },
                   { key: 'wings', label: 'Organizational Wings', icon: 'fas fa-hands-holding-circle' },
                   { key: 'volunteer', label: 'Join Our Mission (Volunteer)', icon: 'fas fa-hand-holding-heart' },
                   { key: 'contact', label: 'Contact & Banking Details', icon: 'fas fa-building-columns' }
@@ -3855,6 +3855,59 @@ export default function Admin({ onBackToPublic }) {
 
                 return (
                   <div className="space-y-6">
+                    <div className="bg-white rounded-3xl border border-gray-200/90 p-6 sm:p-8 shadow-sm space-y-5">
+                      <div className="border-b border-gray-100 pb-4">
+                        <h3 className="text-lg font-bold font-serif text-emerald-950">Vision &amp; Mission</h3>
+                        <p className="text-xs text-gray-500">Displayed directly above the Ethical Pillars cards on the homepage.</p>
+                      </div>
+
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
+                        <div className="space-y-3 p-4 rounded-2xl bg-amber-50/50 border border-amber-200/70">
+                          <div className="space-y-1">
+                            <label className="block font-bold text-gray-700 uppercase">Vision Heading</label>
+                            <input
+                              type="text"
+                              value={pillarsContent.visionTitle ?? DEFAULT_SITE_CONTENT.pillars.visionTitle}
+                              onChange={(e) => updatePillarsField('visionTitle', e.target.value)}
+                              className="w-full p-2.5 rounded-xl border border-gray-300 bg-white text-sm"
+                              placeholder="Our Vision"
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <label className="block font-bold text-gray-700 uppercase">Vision Statement</label>
+                            <textarea
+                              rows="3"
+                              value={pillarsContent.visionText ?? DEFAULT_SITE_CONTENT.pillars.visionText}
+                              onChange={(e) => updatePillarsField('visionText', e.target.value)}
+                              className="w-full p-2.5 rounded-xl border border-gray-300 bg-white text-sm"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="space-y-3 p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200/70">
+                          <div className="space-y-1">
+                            <label className="block font-bold text-gray-700 uppercase">Mission Heading</label>
+                            <input
+                              type="text"
+                              value={pillarsContent.missionTitle ?? DEFAULT_SITE_CONTENT.pillars.missionTitle}
+                              onChange={(e) => updatePillarsField('missionTitle', e.target.value)}
+                              className="w-full p-2.5 rounded-xl border border-gray-300 bg-white text-sm"
+                              placeholder="Our Mission"
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <label className="block font-bold text-gray-700 uppercase">Mission Statement</label>
+                            <textarea
+                              rows="3"
+                              value={pillarsContent.missionText ?? DEFAULT_SITE_CONTENT.pillars.missionText}
+                              onChange={(e) => updatePillarsField('missionText', e.target.value)}
+                              className="w-full p-2.5 rounded-xl border border-gray-300 bg-white text-sm"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
                     <div className="bg-white rounded-3xl border border-gray-200/90 p-6 sm:p-8 shadow-sm space-y-5">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 pb-4">
                         <div>

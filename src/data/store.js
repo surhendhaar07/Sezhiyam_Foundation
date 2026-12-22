@@ -723,6 +723,10 @@ export const DEFAULT_SITE_CONTENT = {
     ctaLink: '#reach'
   },
   pillars: {
+    visionTitle: 'Our Vision',
+    visionText: 'A just and equitable society where every individual has access to education, healthcare, and the opportunity to lead a life of dignity.',
+    missionTitle: 'Our Mission',
+    missionText: 'To empower underprivileged communities through sustainable programs in education, health, livelihood, and compassionate community welfare.',
     badge: 'Guiding Principles',
     title: 'Ethical Pillars',
     subtitle: 'Core humanitarian values anchoring every field drive we undertake.',

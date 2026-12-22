@@ -186,8 +186,8 @@ export default function ProjectDetailModal({ isOpen, project, onClose, onOpenPho
           </div>
 
           {/* Financial Transparency Container */}
-          <div className="bg-[#103b26] rounded-3xl p-4 sm:p-8 text-white shadow-md border border-emerald-900/50 space-y-4 sm:space-y-5">
-            <div>
+          <div className="bg-[#103b26] rounded-2xl sm:rounded-3xl px-4 py-4 sm:px-6 sm:py-5 text-white shadow-md border border-emerald-900/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-5">
+            <div className="min-w-0">
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight">
                 Financial Transparency
               </h3>
@@ -196,25 +196,23 @@ export default function ProjectDetailModal({ isOpen, project, onClose, onOpenPho
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 pt-1">
+            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-stretch sm:gap-3 shrink-0">
               {/* FUNDS RECEIVED */}
-              <div className="bg-[#184831] rounded-xl sm:rounded-2xl p-3 sm:p-5 border border-emerald-600/25 space-y-1 sm:space-y-2">
-                <div className="text-amber-500 text-xs sm:text-sm font-bold font-serif">₹</div>
-                <p className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-200/90 truncate leading-tight">
+              <div className="bg-[#184831] rounded-xl sm:rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3 border border-emerald-600/25 flex flex-col justify-center">
+                <p className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-200/90 whitespace-nowrap leading-tight">
                   FUNDS RECEIVED
                 </p>
-                <p className="font-serif text-lg sm:text-2xl md:text-3xl font-bold text-amber-500 truncate" title={receivedDisplay}>
+                <p className="font-serif text-lg sm:text-2xl md:text-3xl font-bold text-amber-500 whitespace-nowrap mt-0.5" title={receivedDisplay}>
                   {receivedDisplay}
                 </p>
               </div>
 
               {/* FUNDS USED */}
-              <div className="bg-[#184831] rounded-xl sm:rounded-2xl p-3 sm:p-5 border border-emerald-600/25 space-y-1 sm:space-y-2">
-                <div className="text-amber-500 text-xs sm:text-sm font-bold font-serif">₹</div>
-                <p className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-200/90 truncate leading-tight">
+              <div className="bg-[#184831] rounded-xl sm:rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3 border border-emerald-600/25 flex flex-col justify-center">
+                <p className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-200/90 whitespace-nowrap leading-tight">
                   FUNDS USED
                 </p>
-                <p className="font-serif text-lg sm:text-2xl md:text-3xl font-bold text-amber-500 truncate" title={usedDisplay}>
+                <p className="font-serif text-lg sm:text-2xl md:text-3xl font-bold text-amber-500 whitespace-nowrap mt-0.5" title={usedDisplay}>
                   {usedDisplay}
                 </p>
               </div>

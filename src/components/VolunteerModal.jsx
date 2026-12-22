@@ -51,14 +51,15 @@ export default function VolunteerModal({ isOpen, onClose }) {
       console.warn('Could not store volunteer enquiry', err);
     }
 
-    // Send email notification to sezhiyamfoundation@gmail.com + save to Supabase (with browser fallback)
-    await sendFormNotification({
-      type: 'volunteer',
-      ...newEnquiry,
-    });
-
     setSubmitted(true);
-    setTimeout(() => {
+
+    // Send email notification to sezhiyamfoundation@gmail.com + save to Supabase (with browser fallback)
+    try {
+      await sendFormNotification({
+        type: 'volunteer',
+        ...newEnquiry,
+      });
+    } finally {
       setSubmitted(false);
       setName('');
       setEmail('');
@@ -66,7 +67,7 @@ export default function VolunteerModal({ isOpen, onClose }) {
       setErrorMsg('');
       onClose();
       alert('Thank you for applying to the Sezhiyam Volunteer Squad! We will reach out to you shortly.');
-    }, 600);
+    }
   };
 
   return (
@@ -158,9 +159,16 @@ export default function VolunteerModal({ isOpen, onClose }) {
           <button
             type="submit"
             disabled={submitted}
-            className="w-full py-3 rounded-full bg-forest-800 hover:bg-forest-700 text-white font-bold text-xs uppercase tracking-wider shadow hover:shadow-md transition active:scale-95 cursor-pointer mt-2"
+            className="w-full py-3 rounded-full bg-forest-800 hover:bg-forest-700 disabled:opacity-70 disabled:cursor-wait text-white font-bold text-xs uppercase tracking-wider shadow hover:shadow-md transition active:scale-95 cursor-pointer mt-2 flex items-center justify-center gap-2"
           >
-            {submitted ? 'Submitting...' : 'Submit Volunteer Application'}
+            {submitted ? (
+              <>
+                <i className="fas fa-spinner fa-spin"></i>
+                <span>Submitting Application...</span>
+              </>
+            ) : (
+              'Submit Volunteer Application'
+            )}
           </button>
         </form>
       </div>

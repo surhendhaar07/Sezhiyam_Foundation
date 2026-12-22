@@ -425,18 +425,19 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
       console.warn('Error saving enquiry', err);
     }
 
-    // Send email notification to sezhiyamfoundation@gmail.com + save to Supabase (with browser fallback)
-    await sendFormNotification({
-      type: 'contact',
-      ...newEnquiry,
-    });
-
     setContactSubmitted(true);
-    setTimeout(() => {
+
+    // Send email notification to sezhiyamfoundation@gmail.com + save to Supabase (with browser fallback)
+    try {
+      await sendFormNotification({
+        type: 'contact',
+        ...newEnquiry,
+      });
+    } finally {
       setContactSubmitted(false);
       setContactForm({ name: '', email: '', phone: '', subject: '', message: '' });
       alert('Thank you! Your message has been received by Sezhiyam Foundation. We will respond promptly.');
-    }, 500);
+    }
   };
 
   const activeRegionData =
@@ -2212,9 +2213,16 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
               <button
                 type="submit"
                 disabled={contactSubmitted}
-                className="w-full py-4 rounded-full bg-forest-800 hover:bg-forest-700 text-white font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition transform active:scale-95 cursor-pointer"
+                className="w-full py-4 rounded-full bg-forest-800 hover:bg-forest-700 disabled:opacity-70 disabled:cursor-wait text-white font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition transform active:scale-95 cursor-pointer flex items-center justify-center gap-2"
               >
-                {contactSubmitted ? 'Sending Message...' : 'Send Message to Foundation'}
+                {contactSubmitted ? (
+                  <>
+                    <i className="fas fa-spinner fa-spin"></i>
+                    <span>Sending Message...</span>
+                  </>
+                ) : (
+                  'Send Message to Foundation'
+                )}
               </button>
             </form>
           </div>

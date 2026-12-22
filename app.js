@@ -1355,34 +1355,26 @@ function handleRazorpayDonation(e) {
         }
     };
 
-    // Validation
+    // Validation (inline inside modal only — no toast behind backdrop)
     setDonationError('');
     if (!name) {
-        const msg = 'Please enter your full name.';
-        setDonationError(msg);
-        showToast(msg, 'warning');
+        setDonationError('Please enter your full name.');
         nameEl?.focus();
         return;
     }
     if (!email || !email.includes('@')) {
-        const msg = 'Please enter a valid email address for your 80G receipt.';
-        setDonationError(msg);
-        showToast(msg, 'warning');
+        setDonationError('Please enter a valid email address for your 80G receipt.');
         emailEl?.focus();
         return;
     }
     const cleanPhone = phone.replace(/\D/g, '');
     if (!phone || cleanPhone.length < 10) {
-        const msg = 'Please enter a valid 10-digit mobile number.';
-        setDonationError(msg);
-        showToast(msg, 'warning');
+        setDonationError('Please enter a valid 10-digit mobile number.');
         phoneEl?.focus();
         return;
     }
     if (!amount || amount < 10) {
-        const msg = 'Please enter a valid donation amount (minimum ₹10).';
-        setDonationError(msg);
-        showToast(msg, 'warning');
+        setDonationError('Please enter a valid donation amount (minimum ₹10).');
         amountEl?.focus();
         return;
     }

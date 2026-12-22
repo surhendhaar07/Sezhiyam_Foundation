@@ -73,13 +73,13 @@
   },
   {
     "id": "gallery",
-    "name": "Gallery Page",
-    "navLabel": "Gallery",
+    "name": "Our Projects Page",
+    "navLabel": "Our Projects",
     "href": "gallery.html",
     "visible": true,
     "showInNav": true,
     "isExternal": true,
-    "description": "Link to official standalone 16-project gallery"
+    "description": "Link to official standalone projects page"
   },
   {
     "id": "team",

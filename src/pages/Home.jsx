@@ -1269,7 +1269,7 @@ export default function Home({ onNavigateAdmin }) {
                 href="gallery.html"
                 className="w-full py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition"
               >
-                <span>Explore {activeRegionData.name} in Gallery</span>
+                <span>Explore {activeRegionData.name} in Our Projects</span>
                 <i className="fas fa-arrow-right text-gold-400"></i>
               </a>
             </div>
@@ -1306,7 +1306,7 @@ export default function Home({ onNavigateAdmin }) {
               href="gallery.html"
               className="inline-flex items-center gap-2 text-xs font-bold text-forest-800 hover:text-forest-950 uppercase tracking-wider bg-white px-5 py-2.5 rounded-full border border-cream-300 shadow-sm hover:shadow transition group"
             >
-              <span>Explore Full Gallery Archive</span>
+              <span>Explore All Projects</span>
               <i className="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
             </a>
           </div>
@@ -1407,7 +1407,7 @@ export default function Home({ onNavigateAdmin }) {
             href="gallery.html"
             className="inline-flex items-center gap-3 px-8 sm:px-10 py-4 rounded-full bg-forest-800 hover:bg-forest-700 text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition transform active:scale-95 border border-forest-600 group"
           >
-            <span>EXPLORE ALL IMPACT IN GALLERY &rarr;</span>
+            <span>EXPLORE ALL PROJECTS &rarr;</span>
           </a>
           <p className="text-xs text-forest-700 font-medium">
             Explore our complete visual archive of documented ground initiatives across Tamil Nadu.

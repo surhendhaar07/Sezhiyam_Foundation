@@ -1751,7 +1751,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
       id="nalam"
       className="py-5 md:py-6 bg-[#1B4332] text-white relative overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 text-center sm:text-left">
           <div className="space-y-1.5">
             <span className="ngo-badge-gold">
@@ -1810,64 +1810,61 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
             return (
               <div
                 key={idx}
-                className="forest-cinema-card p-4 sm:p-5 rounded-3xl space-y-3 flex flex-col justify-between group cursor-pointer transition hover:border-gold-400/80 hover:shadow-2xl"
+                className="forest-cinema-card p-4 sm:p-5 rounded-3xl flex flex-col sm:flex-row gap-4 items-stretch group cursor-pointer transition hover:border-gold-400/80 hover:shadow-2xl"
                 onClick={() => setSelectedProjectDetail(nalamProject)}
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="ngo-badge-white">{badge}</span>
-                  </div>
-
-                  <h3 className="text-xl sm:text-2xl font-bold font-serif text-white group-hover:text-gold-200 transition-colors leading-snug">
-                    {edition.title}
-                  </h3>
-
-                  {/* Single line: Location (left most), Date (centre), Reach (right) with titles in matching gold color without top border */}
-                  <div className="grid grid-cols-3 items-center gap-2 text-[11px] sm:text-xs pt-0.5">
-                    {/* Left: Location */}
-                    <div className="text-left flex items-center gap-1.5 min-w-0">
-                      <i className="fas fa-location-dot text-[#D4AF37] shrink-0 text-[10px]"></i>
-                      <span className="font-bold text-[#D4AF37] shrink-0">Location:</span>
-                      <span className="text-cream-100 font-medium truncate" title={locationText}>
-                        {locationText || 'Tamil Nadu'}
-                      </span>
-                    </div>
-
-                    {/* Centre: Date */}
-                    <div className="text-center flex items-center justify-center gap-1.5 min-w-0">
-                      <i className="fas fa-calendar text-[#D4AF37] shrink-0 text-[10px]"></i>
-                      <span className="font-bold text-[#D4AF37] shrink-0">Date:</span>
-                      <span className="text-cream-100 font-medium whitespace-nowrap">
-                        {edition.date || '—'}
-                      </span>
-                    </div>
-
-                    {/* Right: Reach */}
-                    <div className="text-right flex items-center justify-end gap-1.5 min-w-0">
-                      <i className="fas fa-users text-[#D4AF37] shrink-0 text-[10px]"></i>
-                      <span className="font-bold text-[#D4AF37] shrink-0">Reach:</span>
-                      <span className="text-cream-100 font-medium whitespace-nowrap">
-                        {reachFormatted}
-                      </span>
-                    </div>
-                  </div>
+                {/* Photo Left */}
+                <div className="sm:w-[48%] shrink-0 flex flex-col justify-center">
+                  <NalamPhotoSlideshow photos={photosList} title={edition.title} />
                 </div>
 
-                {/* Slideshow for photos attached in NALAM event */}
-                <NalamPhotoSlideshow photos={photosList} title={edition.title} />
+                {/* Details Right */}
+                <div className="flex-1 min-w-0 flex flex-col justify-between gap-3">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="ngo-badge-white">{badge}</span>
+                    </div>
 
-                {/* Prominent Action Button for Project Details & Financial Transparency */}
-                <div className="pt-1">
+                    <h3 className="text-lg sm:text-xl font-bold font-serif text-white group-hover:text-gold-200 transition-colors leading-snug">
+                      {edition.title}
+                    </h3>
+
+                    <div className="flex flex-col gap-1 text-[11px] sm:text-xs pt-0.5">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <i className="fas fa-location-dot text-[#D4AF37] shrink-0 text-[10px]"></i>
+                        <span className="font-bold text-[#D4AF37] shrink-0">Location:</span>
+                        <span className="text-cream-100 font-medium truncate" title={locationText}>
+                          {locationText || 'Tamil Nadu'}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <i className="fas fa-calendar text-[#D4AF37] shrink-0 text-[10px]"></i>
+                        <span className="font-bold text-[#D4AF37] shrink-0">Date:</span>
+                        <span className="text-cream-100 font-medium whitespace-nowrap">
+                          {edition.date || '—'}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <i className="fas fa-users text-[#D4AF37] shrink-0 text-[10px]"></i>
+                        <span className="font-bold text-[#D4AF37] shrink-0">Reach:</span>
+                        <span className="text-cream-100 font-medium whitespace-nowrap">
+                          {reachFormatted}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Prominent Action Button for Project Details & Financial Transparency */}
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       setSelectedProjectDetail(nalamProject);
                     }}
-                    className="w-full py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition active:scale-98 cursor-pointer"
+                    className="w-full py-2.5 px-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition active:scale-98 cursor-pointer"
                   >
-                    <i className="fas fa-file-invoice text-sm"></i>
-                    <span>View Project Details & Financial Transparency &rarr;</span>
+                    <i className="fas fa-file-invoice text-xs"></i>
+                    <span>View Details & Financials &rarr;</span>
                   </button>
                 </div>
               </div>

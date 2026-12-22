@@ -1882,22 +1882,26 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
       id="get-involved"
       className="py-8 md:py-10 bg-[#133024] text-white relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 relative z-10">
-        <div className="mb-8 space-y-2 text-center sm:text-left">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 md:space-y-8 relative z-10">
+        <div className="mb-4 md:mb-8 space-y-2 text-center sm:text-left">
           <span className="ngo-badge-gold">
             <i className="fas fa-hand-holding-heart text-xs"></i> {siteContent.volunteer?.badge || "Join Our Mission"}
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-white tracking-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold font-serif text-white tracking-tight">
             {siteContent.volunteer?.title || '"YOUR TIME. YOUR SUPPORT. YOUR IMPACT."'}
           </h2>
-          <p className="text-cream-200 text-base">
+          <p className="text-cream-200 text-sm sm:text-base">
             {siteContent.volunteer?.tagline || "Collaborate with Sezhiyam Foundation to expand ground welfare drives across Tamil Nadu."}
+          </p>
+          <p className="md:hidden text-[11px] font-bold uppercase tracking-wider text-gold-300/90 flex items-center justify-center sm:justify-start gap-1.5 pt-1">
+            <span>Swipe to explore</span>
+            <i className="fas fa-arrow-right text-[10px] text-gold-400"></i>
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 no-scrollbar md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6">
           {/* Card 1: Volunteer */}
-          <div className="forest-cinema-card p-6 rounded-2xl space-y-4 text-center flex flex-col justify-between">
+          <div className="forest-cinema-card p-5 sm:p-6 rounded-2xl space-y-4 text-center flex flex-col justify-between w-[78vw] max-w-[290px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink">
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-xl bg-forest-800 border border-forest-600 text-gold-400 flex items-center justify-center text-xl mx-auto shadow">
                 <i className="fas fa-hands-helping"></i>
@@ -1910,14 +1914,14 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
             <button
               type="button"
               onClick={() => setIsVolunteerOpen(true)}
-              className="w-full mt-4 py-3 rounded-full bg-forest-600 hover:bg-forest-500 text-white font-bold text-xs uppercase tracking-wider shadow transition cursor-pointer"
+              className="w-full mt-4 py-2.5 sm:py-3 rounded-full bg-forest-600 hover:bg-forest-500 text-white font-bold text-xs uppercase tracking-wider shadow transition cursor-pointer"
             >
               Join as Volunteer
             </button>
           </div>
 
           {/* Card 2: Support Education */}
-          <div className="forest-cinema-card p-6 rounded-2xl space-y-4 text-center flex flex-col justify-between">
+          <div className="forest-cinema-card p-5 sm:p-6 rounded-2xl space-y-4 text-center flex flex-col justify-between w-[78vw] max-w-[290px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink">
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-xl bg-forest-800 border border-forest-600 text-gold-400 flex items-center justify-center text-xl mx-auto shadow">
                 <i className="fas fa-book-open"></i>
@@ -1929,14 +1933,14 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
             </div>
             <a
               href="#contact"
-              className="block w-full mt-4 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs uppercase tracking-wider transition text-center"
+              className="block w-full mt-4 py-2.5 sm:py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs uppercase tracking-wider transition text-center"
             >
               Inquire Aid
             </a>
           </div>
 
           {/* Card 3: Community Welfare */}
-          <div className="forest-cinema-card p-6 rounded-2xl space-y-4 text-center flex flex-col justify-between">
+          <div className="forest-cinema-card p-5 sm:p-6 rounded-2xl space-y-4 text-center flex flex-col justify-between w-[78vw] max-w-[290px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink">
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-xl bg-forest-800 border border-forest-600 text-gold-400 flex items-center justify-center text-xl mx-auto shadow">
                 <i className="fas fa-bowl-rice"></i>
@@ -1948,14 +1952,14 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
             </div>
             <a
               href="#contact"
-              className="block w-full mt-4 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs uppercase tracking-wider transition text-center"
+              className="block w-full mt-4 py-2.5 sm:py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs uppercase tracking-wider transition text-center"
             >
               Support Drive
             </a>
           </div>
 
           {/* Card 4: Partner With Us */}
-          <div className="forest-cinema-card p-6 rounded-2xl space-y-4 text-center flex flex-col justify-between">
+          <div className="forest-cinema-card p-5 sm:p-6 rounded-2xl space-y-4 text-center flex flex-col justify-between w-[78vw] max-w-[290px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink">
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-xl bg-forest-800 border border-forest-600 text-gold-400 flex items-center justify-center text-xl mx-auto shadow">
                 <i className="fas fa-handshake"></i>
@@ -1967,7 +1971,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
             </div>
             <a
               href="#contact"
-              className="block w-full mt-4 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs uppercase tracking-wider transition text-center"
+              className="block w-full mt-4 py-2.5 sm:py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs uppercase tracking-wider transition text-center"
             >
               Partner Today
             </a>

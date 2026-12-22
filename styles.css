@@ -1639,3 +1639,13 @@ textarea:focus {
         animation: none;
     }
 }
+
+/* Hide scrollbars cleanly on mobile horizontal swipe carousels */
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}

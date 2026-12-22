@@ -968,8 +968,8 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
       <section key="pillars" id="pillars" className="py-8 md:py-10 bg-[#FAF8F5] border-b border-cream-300 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
           {/* Vision & Mission */}
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="editorial-card p-6 sm:p-8 rounded-2xl bg-white border border-cream-300 space-y-3">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 no-scrollbar md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 md:gap-6">
+            <div className="editorial-card p-5 sm:p-8 rounded-2xl bg-white border border-cream-300 space-y-3 w-[84vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink">
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-xl bg-gold-100 border border-gold-300 text-gold-600 flex items-center justify-center text-lg shadow-xs shrink-0">
                   <i className="fas fa-eye"></i>
@@ -983,7 +983,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
               </p>
             </div>
 
-            <div className="editorial-card p-6 sm:p-8 rounded-2xl bg-white border border-cream-300 space-y-3">
+            <div className="editorial-card p-5 sm:p-8 rounded-2xl bg-white border border-cream-300 space-y-3 w-[84vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink">
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-xl bg-forest-100 border border-forest-300 text-forest-700 flex items-center justify-center text-lg shadow-xs shrink-0">
                   <i className="fas fa-bullseye"></i>
@@ -999,7 +999,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
           </div>
 
           <div>
-            <div className="mb-6 sm:mb-8 space-y-2 text-center sm:text-left">
+            <div className="mb-5 sm:mb-8 space-y-2 text-center sm:text-left">
               <span className="ngo-badge-forest">
                 <i className="fas fa-heart text-xs"></i> {pillarsContent.badge || 'Guiding Principles'}
               </span>
@@ -1009,20 +1009,24 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
               <p className="text-forest-800/80 text-base max-w-xl">
                 {pillarsContent.subtitle || 'Core humanitarian values anchoring every field drive we undertake.'}
               </p>
+              <p className="md:hidden text-[11px] font-bold uppercase tracking-wider text-forest-600/80 flex items-center justify-center sm:justify-start gap-1.5 pt-1">
+                <span>Swipe to explore</span>
+                <i className="fas fa-arrow-right text-[10px] text-gold-600"></i>
+              </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
+            <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 no-scrollbar md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 md:gap-8">
               {pillarItems.map((pillar, idx) => {
                 const style = getPillarTheme(pillar.theme);
                 return (
-                  <div key={idx} className="editorial-card p-8 rounded-2xl bg-white border border-cream-300 space-y-4">
-                    <div className={`w-12 h-12 rounded-xl border flex items-center justify-center text-xl shadow-sm ${style.iconBox}`}>
+                  <div key={idx} className="editorial-card p-5 sm:p-8 rounded-2xl bg-white border border-cream-300 space-y-3 sm:space-y-4 w-[80vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink">
+                    <div className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl border flex items-center justify-center text-xl shadow-sm ${style.iconBox}`}>
                       <i className={pillar.icon || 'fas fa-heart'}></i>
                     </div>
                     <span className={`text-xs font-bold uppercase tracking-wider block ${style.codeText}`}>
                       {pillar.code || `Pillar ${String(idx + 1).padStart(2, '0')}`}
                     </span>
-                    <h3 className="text-2xl font-bold font-serif text-forest-950">{pillar.title}</h3>
+                    <h3 className="text-xl sm:text-2xl font-bold font-serif text-forest-950">{pillar.title}</h3>
                     <p className="text-forest-800/80 text-sm leading-relaxed">{pillar.desc}</p>
                   </div>
                 );
@@ -1438,7 +1442,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
         className="py-8 md:py-10 bg-[#FAF8F5] border-b border-cream-300 relative overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="mb-8 space-y-2 text-center sm:text-left">
+          <div className="mb-5 sm:mb-8 space-y-2 text-center sm:text-left">
             <span className="ngo-badge-forest">
               <i className="fas fa-hands-holding-circle text-xs"></i> {wingsContent.badge || 'Organizational Wings'}
             </span>
@@ -1448,16 +1452,20 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
             <p className="text-forest-800/80 text-base">
               {wingsContent.subtitle || 'Focused organizational wings driving specialized humanitarian initiatives.'}
             </p>
+            <p className="md:hidden text-[11px] font-bold uppercase tracking-wider text-forest-600/80 flex items-center justify-center sm:justify-start gap-1.5 pt-1">
+              <span>Swipe to explore</span>
+              <i className="fas fa-arrow-right text-[10px] text-gold-600"></i>
+            </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 no-scrollbar md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-8">
             {wingsItems.map((wing, wIdx) => {
               const badgeTheme = iconThemeClasses[wing.iconTheme] || iconThemeClasses.forest;
               const fallbackCode = `WING ${String(wIdx + 1).padStart(2, '0')}`;
               return (
                 <div
                   key={`${wing.code || fallbackCode}-${wIdx}`}
-                  className="wing-card editorial-card p-6 rounded-2xl bg-white border border-cream-300 flex flex-col justify-between"
+                  className="wing-card editorial-card p-5 sm:p-6 rounded-2xl bg-white border border-cream-300 flex flex-col justify-between w-[80vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink"
                 >
                   <div className="space-y-4">
                     <div

@@ -1342,25 +1342,47 @@ function handleRazorpayDonation(e) {
     const city = cityEl?.value.trim() || '';
     const isAnonymous = anonEl?.checked || false;
     
+    const setDonationError = (msg) => {
+        const errBox = document.getElementById('donationFormError');
+        const errMsg = document.getElementById('donationFormErrorMsg');
+        if (!errBox || !errMsg) return;
+        if (msg) {
+            errMsg.textContent = msg;
+            errBox.classList.remove('hidden');
+        } else {
+            errMsg.textContent = '';
+            errBox.classList.add('hidden');
+        }
+    };
+
     // Validation
+    setDonationError('');
     if (!name) {
-        showToast('Please enter your full name.', 'warning');
+        const msg = 'Please enter your full name.';
+        setDonationError(msg);
+        showToast(msg, 'warning');
         nameEl?.focus();
         return;
     }
     if (!email || !email.includes('@')) {
-        showToast('Please enter a valid email address for your 80G receipt.', 'warning');
+        const msg = 'Please enter a valid email address for your 80G receipt.';
+        setDonationError(msg);
+        showToast(msg, 'warning');
         emailEl?.focus();
         return;
     }
     const cleanPhone = phone.replace(/\D/g, '');
     if (!phone || cleanPhone.length < 10) {
-        showToast('Please enter a valid 10-digit mobile number.', 'warning');
+        const msg = 'Please enter a valid 10-digit mobile number.';
+        setDonationError(msg);
+        showToast(msg, 'warning');
         phoneEl?.focus();
         return;
     }
     if (!amount || amount < 10) {
-        showToast('Please enter a valid donation amount (minimum ₹10).', 'warning');
+        const msg = 'Please enter a valid donation amount (minimum ₹10).';
+        setDonationError(msg);
+        showToast(msg, 'warning');
         amountEl?.focus();
         return;
     }

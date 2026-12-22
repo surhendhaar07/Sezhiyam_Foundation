@@ -1444,6 +1444,13 @@
                     <span class="flex items-center gap-1.5"><i class="fas fa-file-invoice text-forest-700"></i> Instant 80G Tax Receipt</span>
                 </div>
 
+                <!-- Inline Validation Error -->
+                <div id="donationFormError" role="alert"
+                    class="hidden px-3.5 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
+                    <i class="fas fa-circle-exclamation text-red-500 shrink-0"></i>
+                    <span id="donationFormErrorMsg"></span>
+                </div>
+
                 <!-- Primary CTA: Proceed to Pay via Razorpay -->
                 <div class="pt-1">
                     <button type="button" id="payRazorpayBtn" onclick="handleRazorpayDonation(event)"
@@ -1554,8 +1561,8 @@
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast"
-        class="fixed bottom-6 left-6 bg-forest-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-forest-700 transition-all duration-300 transform translate-y-20 opacity-0 z-50">
+    <div id="toast" style="z-index: 100;"
+        class="fixed bottom-6 left-6 bg-forest-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-forest-700 transition-all duration-300 transform translate-y-20 opacity-0 z-[100]">
         <i class="fas fa-check-circle text-gold-400" id="toastIcon"></i>
         <span id="toastMsg" class="text-xs font-bold">Notification message</span>
     </div>

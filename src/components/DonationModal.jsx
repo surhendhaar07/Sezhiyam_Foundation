@@ -12,6 +12,7 @@ export default function DonationModal({ isOpen, onClose }) {
   const [isAnonymous, setIsAnonymous] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copiedMsg, setCopiedMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
   const [receipt, setReceipt] = useState(null);
 
   if (!isOpen) return null;
@@ -34,17 +35,28 @@ export default function DonationModal({ isOpen, onClose }) {
     setActiveView('online');
     setIsSubmitting(false);
     setCopiedMsg('');
+    setErrorMsg('');
     onClose();
   };
 
   const handleDonate = async (e) => {
     e.preventDefault();
+    setErrorMsg('');
     if (!numericAmount || numericAmount < 10) {
-      alert('Please enter a valid donation amount (minimum ₹10).');
+      setErrorMsg('Please enter a valid donation amount (minimum ₹10).');
       return;
     }
-    if (!name.trim() || !email.trim() || !phone.trim()) {
-      alert('Please fill in Full Name, Email Address, and Mobile Number.');
+    if (!name.trim()) {
+      setErrorMsg('Please enter your full name.');
+      return;
+    }
+    if (!email.trim() || !email.includes('@')) {
+      setErrorMsg('Please enter a valid email address for your 80G receipt.');
+      return;
+    }
+    const cleanPhone = phone.replace(/\D/g, '');
+    if (!phone.trim() || cleanPhone.length < 10) {
+      setErrorMsg('Please enter a valid 10-digit mobile number.');
       return;
     }
 
@@ -357,6 +369,17 @@ export default function DonationModal({ isOpen, onClose }) {
               <span className="flex items-center gap-1.5"><i className="fas fa-lock text-gold-600"></i> Razorpay Auto-Locked Amount</span>
               <span className="flex items-center gap-1.5"><i className="fas fa-file-invoice text-forest-700"></i> Instant 80G Tax Receipt</span>
             </div>
+
+            {/* Inline Validation Error */}
+            {errorMsg && (
+              <div
+                role="alert"
+                className="px-3.5 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2"
+              >
+                <i className="fas fa-circle-exclamation text-red-500 shrink-0"></i>
+                <span>{errorMsg}</span>
+              </div>
+            )}
 
             {/* CTA */}
             <div className="pt-1">

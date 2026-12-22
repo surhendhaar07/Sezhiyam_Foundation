@@ -1781,7 +1781,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
           </button>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6 items-stretch">
+        <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-6 items-stretch">
           {latestTwoNalam.map((edition, idx) => {
             const badge = edition.badge || `NALAM ${idx + 1}.0`;
             const locationText = edition.location || `${edition.city || ''}${edition.district ? (edition.city ? ', ' : '') + edition.district : ''}`;

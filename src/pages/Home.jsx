@@ -1780,9 +1780,6 @@ export default function Home({ onNavigateAdmin }) {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2">
                     <span className="ngo-badge-white">{badge}</span>
-                    <span className="text-[11px] font-bold text-gold-300 bg-forest-900/80 px-3 py-1 rounded-full border border-forest-600/40">
-                      <i className="fas fa-eye text-[10px] mr-1.5"></i> Click for Details
-                    </span>
                   </div>
 
                   <h3 className="text-2xl sm:text-3xl font-bold font-serif text-white group-hover:text-gold-200 transition-colors">

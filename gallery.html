@@ -1385,7 +1385,8 @@
                             </label>
                             <div class="relative flex items-center">
                                 <span class="absolute left-3 text-xs text-gray-500 font-bold pointer-events-none">+91</span>
-                                <input type="tel" id="donorPhone" required placeholder="9876543210" maxlength="10"
+                                <input type="tel" id="donorPhone" inputmode="numeric" required placeholder="9876543210" maxlength="10" pattern="[0-9]{10}"
+                                    oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10);"
                                     class="w-full pl-11 pr-3 p-2.5 rounded-xl border border-cream-300 text-xs font-medium focus:border-forest-700 focus:outline-none bg-white">
                             </div>
                         </div>
@@ -1567,7 +1568,7 @@
         <span id="toastMsg" class="text-xs font-bold">Notification message</span>
     </div>
 
-    <script src="app.js?v=4.0"></script>
+    <script src="app.js?v=5.0"></script>
 </body>
 
 </html>

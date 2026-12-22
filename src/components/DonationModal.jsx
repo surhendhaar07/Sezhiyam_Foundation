@@ -55,7 +55,7 @@ export default function DonationModal({ isOpen, onClose }) {
       return;
     }
     const cleanPhone = phone.replace(/\D/g, '');
-    if (!phone.trim() || cleanPhone.length < 10) {
+    if (!phone.trim() || cleanPhone.length !== 10) {
       setErrorMsg('Please enter a valid 10-digit mobile number.');
       return;
     }
@@ -289,10 +289,12 @@ export default function DonationModal({ isOpen, onClose }) {
                     <span className="absolute left-3 text-xs text-gray-500 font-bold pointer-events-none">+91</span>
                     <input
                       type="tel"
+                      inputMode="numeric"
                       required
                       maxLength={10}
+                      pattern="[0-9]{10}"
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                       placeholder="9876543210"
                       className="w-full pl-11 pr-3 p-2.5 rounded-xl border border-cream-300 text-xs font-medium focus:border-forest-700 focus:outline-none bg-white"
                     />

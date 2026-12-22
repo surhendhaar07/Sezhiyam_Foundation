@@ -1368,7 +1368,7 @@ function handleRazorpayDonation(e) {
         return;
     }
     const cleanPhone = phone.replace(/\D/g, '');
-    if (!phone || cleanPhone.length < 10) {
+    if (!phone || cleanPhone.length !== 10) {
         setDonationError('Please enter a valid 10-digit mobile number.');
         phoneEl?.focus();
         return;

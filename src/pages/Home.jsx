@@ -2072,14 +2072,25 @@ export default function Home({ onNavigateAdmin }) {
                   <label htmlFor="cPhone" className="block text-xs font-bold text-forest-800 uppercase mb-1">
                     Phone Number
                   </label>
-                  <input
-                    type="tel"
-                    id="cPhone"
-                    value={contactForm.phone}
-                    onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 text-forest-950 text-sm font-medium focus:outline-none focus:border-forest-600 transition"
-                    placeholder="+91 98765 43210"
-                  />
+                  <div className="relative flex items-center">
+                    <span className="absolute left-3.5 text-sm text-gray-500 font-bold pointer-events-none">+91</span>
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      id="cPhone"
+                      maxLength={10}
+                      pattern="[0-9]{10}"
+                      value={contactForm.phone}
+                      onChange={(e) =>
+                        setContactForm({
+                          ...contactForm,
+                          phone: e.target.value.replace(/\D/g, '').slice(0, 10)
+                        })
+                      }
+                      className="w-full pl-12 pr-4 py-3 rounded-xl bg-cream-50 border border-cream-300 text-forest-950 text-sm font-medium focus:outline-none focus:border-forest-600 transition"
+                      placeholder="9876543210"
+                    />
+                  </div>
                 </div>
               </div>
 

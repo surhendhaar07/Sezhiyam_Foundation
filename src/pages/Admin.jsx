@@ -58,6 +58,44 @@ export async function verifyPassword(inputPassword, storedPassword) {
   return storedPassword === inputPassword;
 }
 
+// Configurable Admin section permissions for Staff accounts
+const STAFF_PERMISSION_TABS = [
+  { key: 'overview', label: 'Overview', icon: 'fas fa-border-all' },
+  { key: 'sections', label: 'Sections & Layout', icon: 'fas fa-layer-group' },
+  { key: 'content', label: 'Page Content & Media', icon: 'fas fa-palette' },
+  { key: 'projects', label: 'Projects', icon: 'far fa-folder-open' },
+  { key: 'nalam', label: 'NALAM', icon: 'far fa-heart' },
+  { key: 'team', label: 'Team', icon: 'far fa-user' },
+  { key: 'partners', label: 'Partners', icon: 'fas fa-handshake' },
+  { key: 'news', label: 'Upcoming Projects', icon: 'fas fa-bullhorn' },
+  { key: 'locations', label: 'Locations', icon: 'fas fa-location-dot' },
+  { key: 'enquiries', label: 'Donations & Enquiries', icon: 'far fa-envelope' },
+  { key: 'audit', label: 'Audit Activity Log', icon: 'fas fa-clock-rotate-left' }
+];
+
+const DEFAULT_STAFF_PERMISSIONS = ['projects', 'nalam', 'news', 'locations'];
+
+function getUserAllowedTabKeys(user) {
+  if (!user) return [];
+  if (user.isMainAdmin) {
+    return [...STAFF_PERMISSION_TABS.map((t) => t.key), 'users'];
+  }
+  if (Array.isArray(user.permissions) && user.permissions.length > 0) {
+    return user.permissions;
+  }
+  return DEFAULT_STAFF_PERMISSIONS;
+}
+
+function getVisibleSidebarTabs(user) {
+  const allTabs = [
+    ...STAFF_PERMISSION_TABS.slice(0, 10),
+    { key: 'users', label: 'Users & Permissions', icon: 'fas fa-users-gear' },
+    STAFF_PERMISSION_TABS[10]
+  ];
+  const allowed = new Set(getUserAllowedTabKeys(user));
+  return allTabs.filter((t) => allowed.has(t.key));
+}
+
 // Compress large images client-side before uploading to stay fast and under Vercel payload limits
 function compressImageFileToDataUrl(file, maxDim = 1600, quality = 0.82) {
   return new Promise((resolve, reject) => {
@@ -1101,7 +1139,8 @@ export default function Admin({ onBackToPublic }) {
     email: '',
     password: '',
     roleTitle: '',
-    status: 'Active'
+    status: 'Active',
+    permissions: [...DEFAULT_STAFF_PERMISSIONS]
   });
   const [passwordFormData, setPasswordFormData] = useState({
     targetUser: null,
@@ -1154,7 +1193,8 @@ export default function Admin({ onBackToPublic }) {
         setCurrentUser(matched);
         setIsAuthenticated(true);
         if (!matched.isMainAdmin) {
-          setActiveTab('projects');
+          const allowed = getUserAllowedTabKeys(matched);
+          setActiveTab(allowed[0] || 'projects');
         }
       } else {
         sessionStorage.removeItem('sezhiyam_admin_token');
@@ -1167,12 +1207,12 @@ export default function Admin({ onBackToPublic }) {
     initAuthAndUsers();
   }, []);
 
-  // Strict RBAC enforcement: non-main-admin users can ONLY access projects, nalam, news, locations
+  // Strict RBAC enforcement using per-user ticked permissions
   useEffect(() => {
     if (currentUser && !currentUser.isMainAdmin) {
-      const allowedTabs = ['projects', 'nalam', 'news', 'locations'];
-      if (!allowedTabs.includes(activeTab)) {
-        setActiveTab('projects');
+      const allowedTabs = getUserAllowedTabKeys(currentUser);
+      if (allowedTabs.length > 0 && !allowedTabs.includes(activeTab)) {
+        setActiveTab(allowedTabs[0]);
       }
     }
   }, [currentUser, activeTab]);
@@ -1393,7 +1433,8 @@ export default function Admin({ onBackToPublic }) {
     if (matched.isMainAdmin) {
       setActiveTab('overview');
     } else {
-      setActiveTab('projects');
+      const allowed = getUserAllowedTabKeys(matched);
+      setActiveTab(allowed[0] || 'projects');
     }
 
     recordAuditLog({
@@ -1646,11 +1687,18 @@ export default function Admin({ onBackToPublic }) {
     const name = (userFormData.name || '').trim();
     const roleTitle = (userFormData.roleTitle || 'Field Operations Coordinator').trim();
     const status = userFormData.status || 'Active';
+    const permissions = Array.isArray(userFormData.permissions)
+      ? userFormData.permissions
+      : [...DEFAULT_STAFF_PERMISSIONS];
 
     if (editingIndex >= 0) {
       const targetUser = users[editingIndex];
       if (targetUser.isMainAdmin && status === 'Inactive') {
         alert('Main Admin account cannot be deactivated.');
+        return;
+      }
+      if (!targetUser.isMainAdmin && permissions.length === 0) {
+        alert('Please tick at least one section this user can access.');
         return;
       }
 
@@ -1659,7 +1707,8 @@ export default function Admin({ onBackToPublic }) {
         ...targetUser,
         name,
         roleTitle,
-        status: targetUser.isMainAdmin ? 'Active' : status
+        status: targetUser.isMainAdmin ? 'Active' : status,
+        permissions: targetUser.isMainAdmin ? STAFF_PERMISSION_TABS.map((t) => t.key) : permissions
       };
 
       const updatedUsers = [...users];
@@ -1690,6 +1739,10 @@ export default function Admin({ onBackToPublic }) {
         alert('Password must be at least 6 characters.');
         return;
       }
+      if (permissions.length === 0) {
+        alert('Please tick at least one section this user can access.');
+        return;
+      }
 
       const hashedPassword = await hashPassword(userFormData.password.trim());
       const newUser = {
@@ -1701,6 +1754,7 @@ export default function Admin({ onBackToPublic }) {
         roleTitle,
         isMainAdmin: false,
         status,
+        permissions,
         createdAt: getTodayFormatted()
       };
 
@@ -2629,28 +2683,7 @@ export default function Admin({ onBackToPublic }) {
             </div>
 
             <nav className="space-y-1.5 flex-1">
-              {(currentUser?.isMainAdmin
-                ? [
-                    { key: 'overview', label: 'Overview', icon: 'fas fa-border-all' },
-                    { key: 'sections', label: 'Sections & Layout', icon: 'fas fa-layer-group' },
-                    { key: 'content', label: 'Page Content & Media', icon: 'fas fa-palette' },
-                    { key: 'projects', label: 'Projects', icon: 'far fa-folder-open' },
-                    { key: 'nalam', label: 'NALAM', icon: 'far fa-heart' },
-                    { key: 'team', label: 'Team', icon: 'far fa-user' },
-                    { key: 'partners', label: 'Partners', icon: 'fas fa-handshake' },
-                    { key: 'news', label: 'Upcoming Projects', icon: 'fas fa-bullhorn' },
-                    { key: 'locations', label: 'Locations', icon: 'fas fa-location-dot' },
-                    { key: 'enquiries', label: 'Donations & Enquiries', icon: 'far fa-envelope' },
-                    { key: 'users', label: 'Users & Permissions', icon: 'fas fa-users-gear' },
-                    { key: 'audit', label: 'Audit Activity Log', icon: 'fas fa-clock-rotate-left' }
-                  ]
-                : [
-                    { key: 'projects', label: 'Projects', icon: 'far fa-folder-open' },
-                    { key: 'nalam', label: 'NALAM', icon: 'far fa-heart' },
-                    { key: 'news', label: 'Upcoming Projects', icon: 'fas fa-bullhorn' },
-                    { key: 'locations', label: 'Locations', icon: 'fas fa-location-dot' }
-                  ]
-              ).map((tab) => (
+              {getVisibleSidebarTabs(currentUser).map((tab) => (
                 <button
                   key={tab.key}
                   onClick={() => {
@@ -2693,28 +2726,7 @@ export default function Admin({ onBackToPublic }) {
             </div>
 
             <nav className="space-y-1.5">
-              {(currentUser?.isMainAdmin
-                ? [
-                    { key: 'overview', label: 'Overview', icon: 'fas fa-border-all' },
-                    { key: 'sections', label: 'Sections & Layout', icon: 'fas fa-layer-group' },
-                    { key: 'content', label: 'Page Content & Media', icon: 'fas fa-palette' },
-                    { key: 'projects', label: 'Projects', icon: 'far fa-folder-open' },
-                    { key: 'nalam', label: 'NALAM', icon: 'far fa-heart' },
-                    { key: 'team', label: 'Team', icon: 'far fa-user' },
-                    { key: 'partners', label: 'Partners', icon: 'fas fa-handshake' },
-                    { key: 'news', label: 'Upcoming Projects', icon: 'fas fa-bullhorn' },
-                    { key: 'locations', label: 'Locations', icon: 'fas fa-location-dot' },
-                    { key: 'enquiries', label: 'Donations & Enquiries', icon: 'far fa-envelope' },
-                    { key: 'users', label: 'Users & Permissions', icon: 'fas fa-users-gear' },
-                    { key: 'audit', label: 'Audit Activity Log', icon: 'fas fa-clock-rotate-left' }
-                  ]
-                : [
-                    { key: 'projects', label: 'Projects', icon: 'far fa-folder-open' },
-                    { key: 'nalam', label: 'NALAM', icon: 'far fa-heart' },
-                    { key: 'news', label: 'Upcoming Projects', icon: 'fas fa-bullhorn' },
-                    { key: 'locations', label: 'Locations', icon: 'fas fa-location-dot' }
-                  ]
-              ).map((tab) => (
+              {getVisibleSidebarTabs(currentUser).map((tab) => (
                 <button
                   key={tab.key}
                   onClick={() => setActiveTab(tab.key)}
@@ -5301,7 +5313,8 @@ export default function Admin({ onBackToPublic }) {
                       email: '',
                       password: '',
                       roleTitle: 'Field Operations Coordinator',
-                      status: 'Active'
+                      status: 'Active',
+                      permissions: [...DEFAULT_STAFF_PERMISSIONS]
                     });
                     setModalType('user');
                   }}
@@ -5449,7 +5462,10 @@ export default function Admin({ onBackToPublic }) {
                                     email: u.email,
                                     roleTitle: u.roleTitle || '',
                                     status: u.status || 'Active',
-                                    password: ''
+                                    password: '',
+                                    permissions: Array.isArray(u.permissions) && u.permissions.length > 0
+                                      ? [...u.permissions]
+                                      : [...DEFAULT_STAFF_PERMISSIONS]
                                   });
                                   setModalType('user');
                                 }}
@@ -5483,7 +5499,7 @@ export default function Admin({ onBackToPublic }) {
           )}
 
           {/* TAB: AUDIT ACTIVITY LOG & REVISION ROLLBACK (MAIN ADMIN ONLY) */}
-          {activeTab === 'audit' && currentUser?.isMainAdmin && (
+          {activeTab === 'audit' && getUserAllowedTabKeys(currentUser).includes('audit') && (
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
@@ -6940,9 +6956,62 @@ export default function Admin({ onBackToPublic }) {
                 </select>
               </div>
 
-              <div className="p-3 rounded-xl bg-blue-50/80 border border-blue-200 text-blue-900 text-[11px] leading-relaxed">
-                <i className="fas fa-shield-halved mr-1 text-blue-700"></i>
-                <strong>Restricted Role:</strong> This user will only have access to <strong>Projects, NALAM, News, and Locations</strong>. All other administrative sections will remain strictly hidden from them.
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <label className="block uppercase text-gray-700 font-bold">
+                    Section Access &amp; Permissions
+                  </label>
+                  <div className="flex items-center gap-2 text-[10px] font-bold">
+                    <button
+                      type="button"
+                      onClick={() => setUserFormData({ ...userFormData, permissions: STAFF_PERMISSION_TABS.map((t) => t.key) })}
+                      className="text-emerald-700 hover:underline cursor-pointer"
+                    >
+                      Select All
+                    </button>
+                    <span className="text-gray-300">|</span>
+                    <button
+                      type="button"
+                      onClick={() => setUserFormData({ ...userFormData, permissions: [...DEFAULT_STAFF_PERMISSIONS] })}
+                      className="text-gray-500 hover:text-gray-800 hover:underline cursor-pointer"
+                    >
+                      Reset Default
+                    </button>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3 rounded-xl bg-gray-50 border border-gray-200 max-h-56 overflow-y-auto">
+                  {STAFF_PERMISSION_TABS.map((tab) => {
+                    const selected = Array.isArray(userFormData.permissions) ? userFormData.permissions : DEFAULT_STAFF_PERMISSIONS;
+                    const checked = selected.includes(tab.key);
+                    return (
+                      <label
+                        key={tab.key}
+                        className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg border text-[11px] font-semibold cursor-pointer transition select-none ${
+                          checked
+                            ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                            : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-100'
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={(e) => {
+                            const next = e.target.checked
+                              ? Array.from(new Set([...selected, tab.key]))
+                              : selected.filter((k) => k !== tab.key);
+                            setUserFormData({ ...userFormData, permissions: next });
+                          }}
+                          className="w-4 h-4 accent-emerald-700 rounded cursor-pointer shrink-0"
+                        />
+                        <i className={`${tab.icon} text-[11px] w-3.5 text-center ${checked ? 'text-emerald-700' : 'text-gray-400'}`}></i>
+                        <span className="truncate">{tab.label}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+                <p className="text-[10px] text-gray-500 leading-relaxed">
+                  Ticked sections will be visible and editable by this user. <strong>Users &amp; Permissions</strong> remains restricted to Main Admin only.
+                </p>
               </div>
 
               <div className="pt-3 flex justify-end gap-3 border-t border-gray-100">

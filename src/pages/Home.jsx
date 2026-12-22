@@ -1665,7 +1665,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
 
     return (
       <div
-        className="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-forest-950/70 border border-forest-500/30 shadow-inner group/slideshow select-none"
+        className="relative h-48 sm:h-52 rounded-2xl overflow-hidden bg-forest-950/70 border border-forest-500/30 shadow-inner group/slideshow select-none"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -1749,18 +1749,18 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
     <section
       key="nalam"
       id="nalam"
-      className="py-8 md:py-10 bg-[#1B4332] text-white relative overflow-hidden"
+      className="py-6 md:py-8 bg-[#1B4332] text-white relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 text-center sm:text-left">
-          <div className="space-y-2">
+        <div className="mb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 text-center sm:text-left">
+          <div className="space-y-1.5">
             <span className="ngo-badge-gold">
               <i className="fas fa-hand-holding-heart text-xs"></i> Flagship Community Welfare Initiative
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif text-white tracking-tight">
               NALAM — Community Welfare Initiatives
             </h2>
-            <p className="text-cream-200 text-base font-serif italic">
+            <p className="text-cream-200 text-sm sm:text-base font-serif italic">
               Dedicated festive and community welfare drives bringing relief, nourishment, and togetherness.
             </p>
           </div>
@@ -1774,14 +1774,14 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                 window.location.hash = 'nalam-projects';
               }
             }}
-            className="inline-flex items-center justify-center gap-2 self-center sm:self-end shrink-0 px-5 py-2.5 rounded-full bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider shadow-sm transition cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 self-center sm:self-end shrink-0 px-4 py-2 rounded-full bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider shadow-sm transition cursor-pointer"
           >
             <span>View All NALAM Projects</span>
             <i className="fas fa-arrow-right text-[11px]"></i>
           </button>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-10 items-stretch">
+        <div className="grid lg:grid-cols-2 gap-6 items-stretch">
           {latestTwoNalam.map((edition, idx) => {
             const badge = edition.badge || `NALAM ${idx + 1}.0`;
             const locationText = edition.location || `${edition.city || ''}${edition.district ? (edition.city ? ', ' : '') + edition.district : ''}`;
@@ -1810,15 +1810,15 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
             return (
               <div
                 key={idx}
-                className="forest-cinema-card p-6 sm:p-8 rounded-3xl space-y-5 flex flex-col justify-between group cursor-pointer transition hover:border-gold-400/80 hover:shadow-2xl"
+                className="forest-cinema-card p-4 sm:p-5 rounded-3xl space-y-3 flex flex-col justify-between group cursor-pointer transition hover:border-gold-400/80 hover:shadow-2xl"
                 onClick={() => setSelectedProjectDetail(nalamProject)}
               >
-                <div className="space-y-4">
+                <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="ngo-badge-white">{badge}</span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-bold font-serif text-white group-hover:text-gold-200 transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-bold font-serif text-white group-hover:text-gold-200 transition-colors leading-snug">
                     {edition.title}
                   </h3>
 
@@ -1864,7 +1864,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                       e.stopPropagation();
                       setSelectedProjectDetail(nalamProject);
                     }}
-                    className="w-full py-3 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition active:scale-98 cursor-pointer"
+                    className="w-full py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition active:scale-98 cursor-pointer"
                   >
                     <i className="fas fa-file-invoice text-sm"></i>
                     <span>View Project Details & Financial Transparency &rarr;</span>

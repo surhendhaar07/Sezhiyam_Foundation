@@ -1665,7 +1665,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
 
     return (
       <div
-        className="relative h-48 sm:h-52 rounded-2xl overflow-hidden bg-forest-950/70 border border-forest-500/30 shadow-inner group/slideshow select-none"
+        className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-forest-950/70 border border-forest-500/30 shadow-inner group/slideshow select-none"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -1673,7 +1673,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
           key={currentSrc}
           src={currentSrc}
           alt={`${title} photo ${photoIndex + 1}`}
-          className="w-full h-full object-cover transition-opacity duration-700 ease-out"
+          className="w-full h-full object-cover object-center transition-opacity duration-700 ease-out"
           loading="lazy"
         />
 

@@ -34,11 +34,11 @@ function NalamCardSlideshow({ photos = [], title = 'NALAM Event' }) {
   };
 
   return (
-    <div className="relative h-56 sm:h-64 rounded-2xl overflow-hidden bg-forest-950/60 border border-forest-600/30 shadow-inner group/slide">
+    <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-forest-950/60 border border-forest-600/30 shadow-inner group/slide">
       <img
         src={currentImg}
         alt={`${title} photo ${photoIndex + 1}`}
-        className="w-full h-full object-cover transition-transform duration-500 group-hover/slide:scale-105"
+        className="w-full h-full object-cover object-center transition-transform duration-500 group-hover/slide:scale-105"
         loading="lazy"
       />
       {validPhotos.length > 1 && (

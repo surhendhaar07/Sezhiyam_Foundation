@@ -722,6 +722,34 @@ export const DEFAULT_SITE_CONTENT = {
     ctaText: 'Learn More About Us',
     ctaLink: '#reach'
   },
+  pillars: {
+    badge: 'Guiding Principles',
+    title: 'Ethical Pillars',
+    subtitle: 'Core humanitarian values anchoring every field drive we undertake.',
+    items: [
+      {
+        code: 'Pillar 01',
+        title: 'Compassion',
+        desc: 'Empathy in action for a stronger, more supportive society where every individual is treated with warmth and dignity.',
+        icon: 'fas fa-heart',
+        theme: 'gold'
+      },
+      {
+        code: 'Pillar 02',
+        title: 'Integrity',
+        desc: 'Transparent and responsible ground-level initiatives with measurable impact, clear accounts, and verified outcomes.',
+        icon: 'fas fa-shield-halved',
+        theme: 'forest'
+      },
+      {
+        code: 'Pillar 03',
+        title: 'Inclusivity',
+        desc: 'Equal opportunities and compassionate aid for all marginalized communities, leaving no vulnerable group behind.',
+        icon: 'fas fa-users',
+        theme: 'forest'
+      }
+    ]
+  },
   wings: {
     badge: 'Organizational Wings',
     title: 'Four Wings, One Mission',

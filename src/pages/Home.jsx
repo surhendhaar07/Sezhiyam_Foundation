@@ -937,64 +937,69 @@ export default function Home({ onNavigateAdmin }) {
     </section>
   );
 
-  const renderPillarsSection = () => (
-    <section key="pillars" id="pillars" className="py-8 md:py-10 bg-[#FAF8F5] border-b border-cream-300 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="mb-8 sm:mb-10 space-y-2 text-center sm:text-left">
-          <span className="ngo-badge-forest">
-            <i className="fas fa-heart text-xs"></i> Guiding Principles
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-forest-950 tracking-tight">
-            Ethical Pillars
-          </h2>
-          <p className="text-forest-800/80 text-base max-w-xl">
-            Core humanitarian values anchoring every field drive we undertake.
-          </p>
+  const renderPillarsSection = () => {
+    const pillarsContent = siteContent.pillars || DEFAULT_SITE_CONTENT.pillars;
+    const pillarItems =
+      Array.isArray(pillarsContent.items) && pillarsContent.items.length > 0
+        ? pillarsContent.items
+        : DEFAULT_SITE_CONTENT.pillars.items;
+
+    const getPillarTheme = (theme) => {
+      switch (theme) {
+        case 'gold':
+          return {
+            iconBox: 'bg-gold-100 border-gold-300 text-gold-600',
+            codeText: 'text-gold-700',
+          };
+        case 'emerald':
+          return {
+            iconBox: 'bg-emerald-100 border-emerald-300 text-emerald-700',
+            codeText: 'text-emerald-700',
+          };
+        default:
+          return {
+            iconBox: 'bg-forest-100 border-forest-300 text-forest-700',
+            codeText: 'text-forest-700',
+          };
+      }
+    };
+
+    return (
+      <section key="pillars" id="pillars" className="py-8 md:py-10 bg-[#FAF8F5] border-b border-cream-300 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="mb-8 sm:mb-10 space-y-2 text-center sm:text-left">
+            <span className="ngo-badge-forest">
+              <i className="fas fa-heart text-xs"></i> {pillarsContent.badge || 'Guiding Principles'}
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-forest-950 tracking-tight">
+              {pillarsContent.title || 'Ethical Pillars'}
+            </h2>
+            <p className="text-forest-800/80 text-base max-w-xl">
+              {pillarsContent.subtitle || 'Core humanitarian values anchoring every field drive we undertake.'}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {pillarItems.map((pillar, idx) => {
+              const style = getPillarTheme(pillar.theme);
+              return (
+                <div key={idx} className="editorial-card p-8 rounded-2xl bg-white border border-cream-300 space-y-4">
+                  <div className={`w-12 h-12 rounded-xl border flex items-center justify-center text-xl shadow-sm ${style.iconBox}`}>
+                    <i className={pillar.icon || 'fas fa-heart'}></i>
+                  </div>
+                  <span className={`text-xs font-bold uppercase tracking-wider block ${style.codeText}`}>
+                    {pillar.code || `Pillar ${String(idx + 1).padStart(2, '0')}`}
+                  </span>
+                  <h3 className="text-2xl font-bold font-serif text-forest-950">{pillar.title}</h3>
+                  <p className="text-forest-800/80 text-sm leading-relaxed">{pillar.desc}</p>
+                </div>
+              );
+            })}
+          </div>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* Pillar 01: Compassion */}
-          <div className="editorial-card p-8 rounded-2xl bg-white border border-cream-300 space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-gold-100 border border-gold-300 text-gold-600 flex items-center justify-center text-xl shadow-sm">
-              <i className="fas fa-heart"></i>
-            </div>
-            <span className="text-xs font-bold text-gold-700 uppercase tracking-wider block">Pillar 01</span>
-            <h3 className="text-2xl font-bold font-serif text-forest-950">Compassion</h3>
-            <p className="text-forest-800/80 text-sm leading-relaxed">
-              Empathy in action for a stronger, more supportive society where every individual is treated with
-              warmth and dignity.
-            </p>
-          </div>
-
-          {/* Pillar 02: Integrity */}
-          <div className="editorial-card p-8 rounded-2xl bg-white border border-cream-300 space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-forest-100 border border-forest-300 text-forest-700 flex items-center justify-center text-xl shadow-sm">
-              <i className="fas fa-shield-halved"></i>
-            </div>
-            <span className="text-xs font-bold text-forest-700 uppercase tracking-wider block">Pillar 02</span>
-            <h3 className="text-2xl font-bold font-serif text-forest-950">Integrity</h3>
-            <p className="text-forest-800/80 text-sm leading-relaxed">
-              Transparent and responsible ground-level initiatives with measurable impact, clear accounts, and
-              verified outcomes.
-            </p>
-          </div>
-
-          {/* Pillar 03: Inclusivity */}
-          <div className="editorial-card p-8 rounded-2xl bg-white border border-cream-300 space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-forest-100 border border-forest-300 text-forest-700 flex items-center justify-center text-xl shadow-sm">
-              <i className="fas fa-users"></i>
-            </div>
-            <span className="text-xs font-bold text-forest-700 uppercase tracking-wider block">Pillar 03</span>
-            <h3 className="text-2xl font-bold font-serif text-forest-950">Inclusivity</h3>
-            <p className="text-forest-800/80 text-sm leading-relaxed">
-              Equal opportunities and compassionate aid for all marginalized communities, leaving no vulnerable
-              group behind.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+      </section>
+    );
+  };
 
   const renderReachSection = () => (
     <section

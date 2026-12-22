@@ -2820,7 +2820,7 @@ export default function Admin({ onBackToPublic }) {
                     const isVisible = sec.visible !== false;
                     const isFirst = idx === 0;
                     const isLast = idx === siteSections.length - 1;
-                    const hasEditableContent = ['hero', 'stats', 'about', 'wings', 'volunteer', 'contact'].includes(sec.id);
+                    const hasEditableContent = ['hero', 'stats', 'about', 'pillars', 'wings', 'volunteer', 'contact'].includes(sec.id);
 
                     return (
                       <div
@@ -2978,6 +2978,7 @@ export default function Admin({ onBackToPublic }) {
                   { key: 'hero', label: 'Landing / Hero Screen', icon: 'fas fa-house' },
                   { key: 'about', label: 'About Us Section', icon: 'fas fa-circle-info' },
                   { key: 'stats', label: 'Impact Numbers Strip', icon: 'fas fa-chart-simple' },
+                  { key: 'pillars', label: 'Ethical Pillars', icon: 'fas fa-shield-halved' },
                   { key: 'wings', label: 'Organizational Wings', icon: 'fas fa-hands-holding-circle' },
                   { key: 'volunteer', label: 'Join Our Mission (Volunteer)', icon: 'fas fa-hand-holding-heart' },
                   { key: 'contact', label: 'Contact & Banking Details', icon: 'fas fa-building-columns' }
@@ -3766,6 +3767,223 @@ export default function Admin({ onBackToPublic }) {
                   </div>
                 </div>
               )}
+
+              {/* SECTION: ETHICAL PILLARS */}
+              {activeContentSection === 'pillars' && (() => {
+                const pillarsContent = siteContent.pillars || DEFAULT_SITE_CONTENT.pillars;
+                const pillarItems =
+                  Array.isArray(pillarsContent.items) && pillarsContent.items.length > 0
+                    ? pillarsContent.items
+                    : DEFAULT_SITE_CONTENT.pillars.items;
+
+                const updatePillarsField = (field, value) => {
+                  setSiteContent((prev) => ({
+                    ...prev,
+                    pillars: {
+                      ...(prev.pillars || DEFAULT_SITE_CONTENT.pillars),
+                      [field]: value
+                    }
+                  }));
+                };
+
+                const updatePillarItem = (idx, field, value) => {
+                  setSiteContent((prev) => {
+                    const basePillars = prev.pillars || DEFAULT_SITE_CONTENT.pillars;
+                    const baseItems =
+                      Array.isArray(basePillars.items) && basePillars.items.length > 0
+                        ? [...basePillars.items]
+                        : [...DEFAULT_SITE_CONTENT.pillars.items];
+                    baseItems[idx] = { ...baseItems[idx], [field]: value };
+                    return {
+                      ...prev,
+                      pillars: {
+                        ...basePillars,
+                        items: baseItems
+                      }
+                    };
+                  });
+                };
+
+                const addPillarItem = () => {
+                  setSiteContent((prev) => {
+                    const basePillars = prev.pillars || DEFAULT_SITE_CONTENT.pillars;
+                    const baseItems =
+                      Array.isArray(basePillars.items) && basePillars.items.length > 0
+                        ? [...basePillars.items]
+                        : [...DEFAULT_SITE_CONTENT.pillars.items];
+                    const nextNum = String(baseItems.length + 1).padStart(2, '0');
+                    baseItems.push({
+                      code: `Pillar ${nextNum}`,
+                      title: 'New Ethical Pillar',
+                      desc: 'Describe how this core value guides your field initiatives.',
+                      icon: 'fas fa-hand-holding-heart',
+                      theme: 'forest'
+                    });
+                    return {
+                      ...prev,
+                      pillars: {
+                        ...basePillars,
+                        items: baseItems
+                      }
+                    };
+                  });
+                  triggerToast('Added new ethical pillar');
+                };
+
+                const removePillarItem = (idx) => {
+                  if (pillarItems.length <= 1) {
+                    triggerToast('Keep at least one ethical pillar');
+                    return;
+                  }
+                  if (!confirm('Remove this ethical pillar?')) return;
+                  setSiteContent((prev) => {
+                    const basePillars = prev.pillars || DEFAULT_SITE_CONTENT.pillars;
+                    const baseItems =
+                      Array.isArray(basePillars.items) && basePillars.items.length > 0
+                        ? basePillars.items.filter((_, i) => i !== idx)
+                        : DEFAULT_SITE_CONTENT.pillars.items.filter((_, i) => i !== idx);
+                    return {
+                      ...prev,
+                      pillars: {
+                        ...basePillars,
+                        items: baseItems
+                      }
+                    };
+                  });
+                  triggerToast('Removed ethical pillar');
+                };
+
+                return (
+                  <div className="space-y-6">
+                    <div className="bg-white rounded-3xl border border-gray-200/90 p-6 sm:p-8 shadow-sm space-y-5">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 pb-4">
+                        <div>
+                          <h3 className="text-lg font-bold font-serif text-emerald-950">Ethical Pillars Header</h3>
+                          <p className="text-xs text-gray-500">Edit the eyebrow badge, section heading, and subtitle shown above the pillars grid.</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={addPillarItem}
+                          className="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-2 cursor-pointer self-start sm:self-auto"
+                        >
+                          <i className="fas fa-plus text-[10px]"></i>
+                          <span>Add Pillar</span>
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div className="space-y-1">
+                          <label className="block font-bold text-gray-700 uppercase">Eyebrow Badge</label>
+                          <input
+                            type="text"
+                            value={pillarsContent.badge || ''}
+                            onChange={(e) => updatePillarsField('badge', e.target.value)}
+                            className="w-full p-2.5 rounded-xl border border-gray-300 text-sm"
+                            placeholder="Guiding Principles"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label className="block font-bold text-gray-700 uppercase">Section Heading</label>
+                          <input
+                            type="text"
+                            value={pillarsContent.title || ''}
+                            onChange={(e) => updatePillarsField('title', e.target.value)}
+                            className="w-full p-2.5 rounded-xl border border-gray-300 text-sm"
+                            placeholder="Ethical Pillars"
+                          />
+                        </div>
+                        <div className="md:col-span-2 space-y-1">
+                          <label className="block font-bold text-gray-700 uppercase">Section Subtitle</label>
+                          <input
+                            type="text"
+                            value={pillarsContent.subtitle || ''}
+                            onChange={(e) => updatePillarsField('subtitle', e.target.value)}
+                            className="w-full p-2.5 rounded-xl border border-gray-300 text-sm"
+                            placeholder="Core humanitarian values anchoring every field drive we undertake."
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                      {pillarItems.map((pillar, idx) => (
+                        <div key={idx} className="bg-white rounded-3xl border border-gray-200/90 p-6 shadow-sm space-y-4 text-xs">
+                          <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+                            <span className="font-bold text-emerald-950 text-sm font-serif">
+                              {pillar.code || `Pillar ${String(idx + 1).padStart(2, '0')}`} — {pillar.title || 'Untitled'}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => removePillarItem(idx)}
+                              className="text-red-500 hover:text-red-700 font-bold text-xs cursor-pointer"
+                            >
+                              <i className="far fa-trash-can mr-1"></i>Remove
+                            </button>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-3">
+                            <div className="space-y-1">
+                              <label className="block font-bold text-gray-700 uppercase">Pillar Label</label>
+                              <input
+                                type="text"
+                                value={pillar.code || ''}
+                                onChange={(e) => updatePillarItem(idx, 'code', e.target.value)}
+                                className="w-full p-2.5 rounded-xl border border-gray-300 text-sm"
+                                placeholder="Pillar 01"
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <label className="block font-bold text-gray-700 uppercase">Color Theme</label>
+                              <select
+                                value={pillar.theme || 'forest'}
+                                onChange={(e) => updatePillarItem(idx, 'theme', e.target.value)}
+                                className="w-full p-2.5 rounded-xl border border-gray-300 text-sm"
+                              >
+                                <option value="gold">Gold</option>
+                                <option value="forest">Forest Green</option>
+                                <option value="emerald">Emerald</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div className="space-y-1">
+                              <label className="block font-bold text-gray-700 uppercase">Title</label>
+                              <input
+                                type="text"
+                                value={pillar.title || ''}
+                                onChange={(e) => updatePillarItem(idx, 'title', e.target.value)}
+                                className="w-full p-2.5 rounded-xl border border-gray-300 text-sm"
+                                placeholder="Compassion"
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <label className="block font-bold text-gray-700 uppercase">Icon Class</label>
+                              <input
+                                type="text"
+                                value={pillar.icon || ''}
+                                onChange={(e) => updatePillarItem(idx, 'icon', e.target.value)}
+                                className="w-full p-2.5 rounded-xl border border-gray-300 text-sm font-mono"
+                                placeholder="fas fa-heart"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="space-y-1">
+                            <label className="block font-bold text-gray-700 uppercase">Description</label>
+                            <textarea
+                              rows="3"
+                              value={pillar.desc || ''}
+                              onChange={(e) => updatePillarItem(idx, 'desc', e.target.value)}
+                              className="w-full p-2.5 rounded-xl border border-gray-300 text-sm"
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* SECTION 6: ORGANIZATIONAL WINGS */}
               {activeContentSection === 'wings' && (() => {

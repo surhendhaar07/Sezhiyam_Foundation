@@ -852,23 +852,23 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
     <section
       key="about"
       id="about"
-      className="bg-white py-8 md:py-10 border-b border-cream-300 relative overflow-hidden"
+      className="bg-white py-6 md:py-8 border-b border-cream-300 relative overflow-hidden"
     >
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left Column: Photos with overlapping badge & moment */}
           <div className="relative">
             {/* Main Volunteer Team Photo */}
-            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-cream-100 border border-cream-200">
+            <div className="relative aspect-[4/3] max-h-[440px] w-full rounded-3xl overflow-hidden shadow-xl bg-cream-100 border border-cream-200">
               <img
                 src={siteContent.about?.mainImage || "/images/uploads/about-volunteers.png"}
                 alt="Sezhiyam Foundation Volunteers Team"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
             </div>
 
             {/* Overlapping Bottom-Right Accent Image */}
-            <div className="absolute -bottom-8 -right-4 md:-right-8 w-40 md:w-52 aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-cream-100">
+            <div className="absolute -bottom-4 -right-2 md:-right-4 w-28 md:w-36 aspect-square rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-cream-100">
               <img
                 src={siteContent.about?.accentImage || "/images/uploads/about-moment.jpg"}
                 alt="Sezhiyam Community Moment"
@@ -877,18 +877,18 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
             </div>
 
             {/* 2+ Years Badge Top-Left */}
-            <div className="absolute -top-4 -left-4 bg-gold-500 text-forest-950 rounded-2xl px-5 py-3 shadow-xl max-w-[140px] border border-gold-400">
-              <p className="font-serif text-lg md:text-xl font-bold leading-tight text-center">{siteContent.about?.badge || "2+ Years"}</p>
+            <div className="absolute -top-3 -left-3 bg-gold-500 text-forest-950 rounded-2xl px-4 py-2 shadow-lg max-w-[130px] border border-gold-400">
+              <p className="font-serif text-base md:text-lg font-bold leading-tight text-center">{siteContent.about?.badge || "2+ Years"}</p>
             </div>
           </div>
 
           {/* Right Column: Editorial Text & Checklist */}
           <div>
-            <span className="inline-block px-4 py-1.5 bg-forest-50 text-forest-800 text-xs font-semibold tracking-widest uppercase rounded-full border border-forest-200">
+            <span className="inline-block px-3.5 py-1 bg-forest-50 text-forest-800 text-xs font-semibold tracking-widest uppercase rounded-full border border-forest-200">
               {siteContent.about?.tag || "About Us"}
             </span>
 
-            <h2 className="mt-5 font-serif font-bold text-forest-950 text-3xl md:text-4xl lg:text-5xl leading-tight">
+            <h2 className="mt-3 font-serif font-bold text-forest-950 text-2xl md:text-3xl lg:text-4xl leading-tight">
               {siteContent.about?.titlePart1 || 'Building a Better Future Through'}{' '}
               <em className="text-gold-600 not-italic font-serif italic">
                 {siteContent.about?.titleHighlight || 'Compassion'}
@@ -900,13 +900,13 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
               'Through community welfare initiatives, educational support, health-related activities, livelihood development, and youth participation, we strive to address real community needs with care and responsibility. We believe that even a small act of kindness can create a lasting difference when people come together for a common purpose.',
               'Our mission is not just to provide immediate support, but to encourage self-reliance, strengthen communities, and create sustainable positive change.'
             ]).map((pText, pIdx) => (
-              <p key={pIdx} className="mt-4 text-forest-800/85 leading-relaxed text-sm sm:text-base font-normal">
+              <p key={pIdx} className="mt-2.5 text-forest-800/85 leading-relaxed text-sm font-normal">
                 {pText}
               </p>
             ))}
 
             {/* Values Checklist */}
-            <ul className="mt-7 space-y-3">
+            <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
               {(siteContent.about?.pillars || [
                 'Community Empowerment',
                 'Education for All',
@@ -914,11 +914,11 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                 'Sustainable Livelihoods',
                 'Youth Volunteering',
               ]).map((item, idx) => (
-                <li key={idx} className="flex items-start gap-3">
-                  <span className="grid place-items-center h-6 w-6 rounded-full bg-forest-100 text-forest-700 shrink-0 mt-0.5 border border-forest-200">
-                    <i className="fas fa-check text-xs"></i>
+                <li key={idx} className="flex items-center gap-2.5">
+                  <span className="grid place-items-center h-5 w-5 rounded-full bg-forest-100 text-forest-700 shrink-0 border border-forest-200">
+                    <i className="fas fa-check text-[10px]"></i>
                   </span>
-                  <span className="text-forest-900 font-medium text-sm sm:text-base">{item}</span>
+                  <span className="text-forest-900 font-medium text-sm">{item}</span>
                 </li>
               ))}
             </ul>
@@ -926,7 +926,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
             {/* Learn More Button */}
             <a
               href={siteContent.about?.ctaLink || "#reach"}
-              className="mt-9 inline-flex items-center gap-2 px-7 py-3.5 bg-forest-800 hover:bg-forest-700 text-white text-sm font-semibold rounded-full transition-colors shadow-md"
+              className="mt-5 inline-flex items-center gap-2 px-6 py-2.5 bg-forest-800 hover:bg-forest-700 text-white text-sm font-semibold rounded-full transition-colors shadow-md"
             >
               <span>{siteContent.about?.ctaText || "Learn More About Us"}</span>
               <i className="fas fa-arrow-right text-xs"></i>

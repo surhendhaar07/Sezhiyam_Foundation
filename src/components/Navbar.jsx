@@ -183,11 +183,11 @@ export default function Navbar({ onOpenDonation, sections: propSections }) {
         </button>
       </div>
 
-      {/* Mobile Floating Drawer Card (Left-aligned, compact width) */}
+      {/* Mobile Floating Drawer Card */}
       {isMobileMenuOpen && (
         <div
           id="mobileDrawer"
-          className="pointer-events-auto lg:hidden w-60 max-w-[72vw] mr-auto mt-2 rounded-3xl border border-cream-300 px-4 pt-3 pb-4 space-y-1 shadow-2xl max-h-[calc(100vh-5.5rem)] overflow-y-auto"
+          className="pointer-events-auto lg:hidden w-60 max-w-[75vw] ml-auto mr-0 mt-2 rounded-3xl border border-cream-300 px-3.5 pt-3 pb-3.5 space-y-1 shadow-2xl max-h-[calc(100vh-5.5rem)] overflow-y-auto"
         >
           {navLinks.map((link) => {
             const targetId = link.href && link.href.startsWith('#') ? link.href.substring(1) : link.id;

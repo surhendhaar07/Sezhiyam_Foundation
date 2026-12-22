@@ -40,7 +40,7 @@ export default function Footer({ onNavigateAdmin, onOpenDonation, sections: prop
     .filter((s) => s.visible !== false && s.showInNav === true)
     .map((s) => ({
       id: s.id,
-      href: s.href || `#${s.id}`,
+      href: s.href === 'gallery.html' ? 'projects.html' : (s.href || `#${s.id}`),
       label: s.navLabel || s.name,
     }));
 

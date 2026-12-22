@@ -7,7 +7,7 @@ function copyStaticAssetsPlugin() {
   const staticEntries = [
     'images',
     'projects',
-    'gallery.html',
+    'projects.html',
     'styles.css',
     'app.js',
     'robots.txt',

@@ -672,7 +672,7 @@ export const DEFAULT_SECTIONS = [
   { id: 'reach', name: 'Statewide Presence (Map)', navLabel: 'Where We Work', href: '#reach', visible: true, showInNav: true, description: 'Interactive Tamil Nadu SVG map with live pins & district activities' },
   { id: 'timeline', name: 'Chronological Timeline (Page)', navLabel: 'Timeline', href: '#timeline', visible: true, showInNav: true, description: 'Dedicated standalone page showcasing verified milestones from 2024 to 2026' },
   { id: 'impact', name: 'Journey & Impact Showcase', navLabel: 'Journey & Impact', href: '#impact', visible: true, showInNav: true, description: 'Dominant featured story + supporting cards with photo lightboxes' },
-  { id: 'gallery', name: 'Our Projects Page', navLabel: 'Our Projects', href: 'gallery.html', visible: true, showInNav: true, isExternal: true, description: 'Link to official standalone projects page' },
+  { id: 'gallery', name: 'Our Projects Page', navLabel: 'Our Projects', href: 'projects.html', visible: true, showInNav: true, isExternal: true, description: 'Link to official standalone projects page' },
   { id: 'wings', name: 'Strategic Wings', navLabel: 'Wings', href: '#wings', visible: true, showInNav: true, description: 'Health Wing, Education Wing, Welfare Wing, Environment Wing' },
   { id: 'team', name: 'Team & Leadership', navLabel: 'Team', href: '#team', visible: true, showInNav: true, description: 'Core leadership trustees & state management team' },
   { id: 'nalam', name: 'Project NALAM Fest', navLabel: 'NALAM', href: '#nalam', visible: true, showInNav: true, description: 'Festive community welfare drives (NALAM 1.0 & 2.0)' },

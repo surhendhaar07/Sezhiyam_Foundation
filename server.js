@@ -425,7 +425,7 @@ server.listen(PORT, () => {
     console.log(`===============================================`);
     console.log(`  Sezhiyam Foundation Server Running:`);
     console.log(`  Local URL:   http://localhost:${PORT}`);
-    console.log(`  Gallery:     http://localhost:${PORT}/gallery.html`);
+    console.log(`  Our Projects: http://localhost:${PORT}/projects.html`);
     console.log(`  Admin:       http://localhost:${PORT}/#admin`);
     console.log(`===============================================`);
 });

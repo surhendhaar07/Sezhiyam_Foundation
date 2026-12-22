@@ -75,7 +75,7 @@
     "id": "gallery",
     "name": "Our Projects Page",
     "navLabel": "Our Projects",
-    "href": "gallery.html",
+    "href": "projects.html",
     "visible": true,
     "showInNav": true,
     "isExternal": true,

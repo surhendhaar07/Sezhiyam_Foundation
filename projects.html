@@ -7,11 +7,11 @@
     <title>Our Projects | Sezhiyam Foundation</title>
     <meta name="description"
         content="Explore documented projects and initiatives from Sezhiyam Foundation's journey serving communities across Tamil Nadu.">
-    <link rel="canonical" href="https://sezhiyam-foundation.web.app/gallery.html">
+    <link rel="canonical" href="https://sezhiyam-foundation.web.app/projects.html">
 
     <!-- Open Graph Metadata -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://sezhiyam-foundation.web.app/gallery.html">
+    <meta property="og:url" content="https://sezhiyam-foundation.web.app/projects.html">
     <meta property="og:title" content="Our Projects | Sezhiyam Foundation">
     <meta property="og:description"
         content="Explore documented projects and initiatives from Sezhiyam Foundation's journey serving communities across Tamil Nadu.">
@@ -156,7 +156,7 @@
                 { id: 'reach', navLabel: 'Where We Work', href: '#reach', visible: true, showInNav: true },
                 { id: 'timeline', navLabel: 'Timeline', href: '#timeline', visible: true, showInNav: true },
                 { id: 'impact', navLabel: 'Journey & Impact', href: '#impact', visible: true, showInNav: true },
-                { id: 'gallery', navLabel: 'Our Projects', href: 'gallery.html', visible: true, showInNav: true },
+                { id: 'gallery', navLabel: 'Our Projects', href: 'projects.html', visible: true, showInNav: true },
                 { id: 'wings', navLabel: 'Wings', href: '#wings', visible: true, showInNav: true },
                 { id: 'team', navLabel: 'Team', href: '#team', visible: true, showInNav: true },
                 { id: 'nalam', navLabel: 'NALAM', href: '#nalam', visible: true, showInNav: true },
@@ -167,6 +167,7 @@
             function resolveHref(sec) {
                 var raw = (sec && sec.href) ? String(sec.href).trim() : ('#' + (sec && sec.id ? sec.id : 'hero'));
                 if (!raw) return 'index.html#hero';
+                if (raw === 'gallery.html') return 'projects.html';
                 if (raw.charAt(0) === '#') return 'index.html' + raw;
                 return raw;
             }
@@ -178,7 +179,7 @@
                 links.forEach(function (s) {
                     var href = resolveHref(s);
                     var label = String(s.navLabel || s.name || '');
-                    var isGallery = s.id === 'gallery' || href.indexOf('gallery.html') !== -1;
+                    var isGallery = s.id === 'gallery' || href.indexOf('projects.html') !== -1 || href.indexOf('gallery.html') !== -1;
 
                     var li = document.createElement('li');
                     var fa = document.createElement('a');
@@ -215,7 +216,7 @@
                 links.forEach(function (s) {
                     var href = resolveHref(s);
                     var label = String(s.navLabel || s.name || '');
-                    var isGallery = s.id === 'gallery' || href.indexOf('gallery.html') !== -1;
+                    var isGallery = s.id === 'gallery' || href.indexOf('projects.html') !== -1 || href.indexOf('gallery.html') !== -1;
 
                     var da = document.createElement('a');
                     da.href = href;

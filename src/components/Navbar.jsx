@@ -49,7 +49,7 @@ export default function Navbar({ onOpenDonation, sections: propSections }) {
   );
 
   const navLinks = visibleNavSections.map((s) => ({
-    href: s.href || `#${s.id}`,
+    href: s.href === 'gallery.html' ? 'projects.html' : (s.href || `#${s.id}`),
     label: s.navLabel || s.name,
     id: s.id,
     isExternal: s.isExternal || (s.href && !s.href.startsWith('#'))

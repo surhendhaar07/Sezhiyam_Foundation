@@ -69,7 +69,7 @@ The Admin Panel features a modern floating sidebar layout with 9 operational mod
    - Multi-step Donation modal (UPI, QR, Bank details)
    - Volunteer registration modal
    - Full-screen photo lightbox with keyboard & gesture navigation
-2. **[gallery.html](file:///c:/Users/surhe/Downloads/Sezhiyam%20New/gallery.html)**: Photographic impact gallery with category filters and slideshow.
+2. **[projects.html](file:///c:/Users/surhe/Downloads/Sezhiyam%20New/projects.html)**: Our Projects archive with category filters and slideshow.
 
 ---
 
@@ -77,7 +77,7 @@ The Admin Panel features a modern floating sidebar layout with 9 operational mod
 
 The server is already running on port **3000**:
 - **Public Site**: [http://localhost:3000](http://localhost:3000)
-- **Gallery**: [http://localhost:3000/gallery.html](http://localhost:3000/gallery.html)
+- **Our Projects**: [http://localhost:3000/projects.html](http://localhost:3000/projects.html)
 - **Admin Panel**: [http://localhost:3000/#admin](http://localhost:3000/#admin)
 
 To restart the server in any terminal:

@@ -8,7 +8,7 @@ import LightboxModal from '../components/LightboxModal';
 import VolunteerModal from '../components/VolunteerModal';
 import ProjectDetailModal from '../components/ProjectDetailModal';
 import PartnersSection from '../components/PartnersSection';
-import { initialData, DEFAULT_LOCATIONS, DEFAULT_PROJECTS, DEFAULT_NALAM, DEFAULT_TEAM, DEFAULT_PARTNERS, DEFAULT_NEWS, DEFAULT_SECTIONS, DEFAULT_SITE_CONTENT, fetchCollection, sortProjectsDescending } from '../data/store';
+import { initialData, DEFAULT_LOCATIONS, DEFAULT_PROJECTS, DEFAULT_NALAM, DEFAULT_TEAM, DEFAULT_PARTNERS, DEFAULT_NEWS, DEFAULT_SECTIONS, DEFAULT_SITE_CONTENT, fetchCollection, parseProjectDate, sortProjectsDescending } from '../data/store';
 import { computeNonOverlappingMapLayout } from '../utils/mapLayout';
 
 // Smooth Animated Stat Counter with Indian locale & live target updates
@@ -61,7 +61,7 @@ function StatCounter({ target, suffix = '', prefix = '', isYear = false }) {
 
 
 
-export default function Home({ onNavigateAdmin }) {
+export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
   // Modals state
   const [isDonationOpen, setIsDonationOpen] = useState(false);
   const [isVolunteerOpen, setIsVolunteerOpen] = useState(false);
@@ -1726,27 +1726,55 @@ export default function Home({ onNavigateAdmin }) {
     );
   };
 
-  const renderNalamSection = () => (
+  const renderNalamSection = () => {
+    // Latest 2 NALAM projects sorted descending (latest appears on the left)
+    const latestTwoNalam = [...currentNalam]
+      .map((item, idx) => ({ item, idx, time: parseProjectDate(item.date) }))
+      .sort((a, b) => {
+        if (a.time && b.time && a.time !== b.time) return b.time - a.time;
+        return b.idx - a.idx;
+      })
+      .slice(0, 2)
+      .map(({ item }) => item);
+
+    return (
     <section
       key="nalam"
       id="nalam"
       className="py-8 md:py-10 bg-[#1B4332] text-white relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="mb-8 space-y-2 text-center sm:text-left">
-          <span className="ngo-badge-gold">
-            <i className="fas fa-hand-holding-heart text-xs"></i> Flagship Community Welfare Initiative
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-white tracking-tight">
-            NALAM — Community Welfare Initiatives
-          </h2>
-          <p className="text-cream-200 text-base font-serif italic">
-            Dedicated festive and community welfare drives bringing relief, nourishment, and togetherness.
-          </p>
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 text-center sm:text-left">
+          <div className="space-y-2">
+            <span className="ngo-badge-gold">
+              <i className="fas fa-hand-holding-heart text-xs"></i> Flagship Community Welfare Initiative
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-white tracking-tight">
+              NALAM — Community Welfare Initiatives
+            </h2>
+            <p className="text-cream-200 text-base font-serif italic">
+              Dedicated festive and community welfare drives bringing relief, nourishment, and togetherness.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (typeof onNavigateNalamProjects === 'function') {
+                onNavigateNalamProjects();
+              } else {
+                window.location.hash = 'nalam-projects';
+              }
+            }}
+            className="inline-flex items-center justify-center gap-2 self-center sm:self-end shrink-0 px-5 py-2.5 rounded-full bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider shadow-sm transition cursor-pointer"
+          >
+            <span>View All NALAM Projects</span>
+            <i className="fas fa-arrow-right text-[11px]"></i>
+          </button>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-10 items-stretch">
-          {currentNalam.map((edition, idx) => {
+          {latestTwoNalam.map((edition, idx) => {
             const badge = edition.badge || `NALAM ${idx + 1}.0`;
             const locationText = edition.location || `${edition.city || ''}${edition.district ? (edition.city ? ', ' : '') + edition.district : ''}`;
             const photosList = Array.isArray(edition.photos) && edition.photos.length > 0
@@ -1840,7 +1868,8 @@ export default function Home({ onNavigateAdmin }) {
         </div>
       </div>
     </section>
-  );
+    );
+  };
 
   const renderVolunteerSection = () => (
     <section

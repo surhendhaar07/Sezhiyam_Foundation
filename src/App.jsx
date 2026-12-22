@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Home from './pages/Home';
 import Admin from './pages/Admin';
 import Timeline from './pages/Timeline';
+import NalamProjects from './pages/NalamProjects';
 
 export default function App() {
   const [currentView, setCurrentView] = useState(() => {
@@ -14,6 +15,9 @@ export default function App() {
     if (pathname.includes('timeline') || search.includes('timeline') || hash === '#timeline') {
       return 'timeline';
     }
+    if (pathname.includes('nalam-projects') || search.includes('nalam-projects') || hash === '#nalam-projects') {
+      return 'nalam-projects';
+    }
     return 'home';
   });
 
@@ -25,6 +29,9 @@ export default function App() {
         setCurrentView('admin');
       } else if (hash === '#timeline' || pathname.includes('timeline')) {
         setCurrentView('timeline');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else if (hash === '#nalam-projects' || pathname.includes('nalam-projects')) {
+        setCurrentView('nalam-projects');
         window.scrollTo({ top: 0, behavior: 'instant' });
       } else {
         setCurrentView('home');
@@ -57,6 +64,12 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const navigateToNalamProjects = () => {
+    window.location.hash = 'nalam-projects';
+    setCurrentView('nalam-projects');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
   const navigateToHome = () => {
     window.location.hash = '';
     setCurrentView('home');
@@ -76,10 +89,20 @@ export default function App() {
     );
   }
 
+  if (currentView === 'nalam-projects') {
+    return (
+      <NalamProjects
+        onNavigateHome={navigateToHome}
+        onNavigateAdmin={navigateToAdmin}
+      />
+    );
+  }
+
   return (
     <Home
       onNavigateAdmin={navigateToAdmin}
       onNavigateTimeline={navigateToTimeline}
+      onNavigateNalamProjects={navigateToNalamProjects}
     />
   );
 }

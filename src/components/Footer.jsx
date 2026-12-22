@@ -67,28 +67,6 @@ export default function Footer({ onNavigateAdmin, onOpenDonation, sections: prop
             <p className="text-xs text-cream-300 leading-relaxed max-w-sm">
               Sezhiyam Foundation is an official social-impact organization dedicated to serving, empowering and creating brighter futures through transparent community action.
             </p>
-            <div className="flex items-center gap-2.5 pt-1">
-              <a
-                href="https://www.instagram.com/sezhiyam_foundation/"
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-full bg-forest-800 text-gold-400 flex items-center justify-center hover:bg-forest-700 hover:text-white transition"
-                aria-label="Instagram"
-                title="Instagram"
-              >
-                <i className="fab fa-instagram text-xs"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/sezhiyam-foundation-1bb672337/"
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-full bg-forest-800 text-gold-400 flex items-center justify-center hover:bg-forest-700 hover:text-white transition"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-              >
-                <i className="fab fa-linkedin-in text-xs"></i>
-              </a>
-            </div>
           </div>
 
           {/* Col 2: Quick Navigation (synced with Navbar & Admin Sections & Layout) */}
@@ -122,6 +100,28 @@ export default function Footer({ onNavigateAdmin, onOpenDonation, sections: prop
                 <span>Chennai, Tamil Nadu, India</span>
               </li>
             </ul>
+            <div className="flex items-center gap-2.5 pt-4">
+              <a
+                href="https://www.instagram.com/sezhiyam_foundation/"
+                target="_blank"
+                rel="noreferrer"
+                className="w-8 h-8 rounded-full bg-forest-800 text-gold-400 flex items-center justify-center hover:bg-forest-700 hover:text-white transition"
+                aria-label="Instagram"
+                title="Instagram"
+              >
+                <i className="fab fa-instagram text-xs"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/sezhiyam-foundation-1bb672337/"
+                target="_blank"
+                rel="noreferrer"
+                className="w-8 h-8 rounded-full bg-forest-800 text-gold-400 flex items-center justify-center hover:bg-forest-700 hover:text-white transition"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+              >
+                <i className="fab fa-linkedin-in text-xs"></i>
+              </a>
+            </div>
           </div>
         </div>
 

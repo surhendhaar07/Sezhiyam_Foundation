@@ -10,7 +10,7 @@ export default function VolunteerModal({ isOpen, onClose }) {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg('');
 
@@ -28,25 +28,40 @@ export default function VolunteerModal({ isOpen, onClose }) {
       return;
     }
 
+    const newEnquiry = {
+      id: `enq_${Date.now()}`,
+      name: name.trim(),
+      email: email.trim(),
+      phone: `+91 ${cleanPhone}`,
+      subject: 'Volunteer Application',
+      message: 'Application to join Sezhiyam Foundation Volunteer Squad.',
+      date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+      status: 'Pending',
+    };
+
     // Save to local enquiries if available
     try {
       const stored = localStorage.getItem('sezhiyam_store');
       const storeData = stored ? JSON.parse(stored) : initialData;
       const enquiries = storeData.enquiries || [];
-      const newEnquiry = {
-        id: `enq_${Date.now()}`,
-        name: name.trim(),
-        email: email.trim(),
-        phone: `+91 ${cleanPhone}`,
-        subject: 'Volunteer Application',
-        message: 'Application to join Sezhiyam Foundation Volunteer Squad.',
-        date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
-        status: 'Pending',
-      };
       storeData.enquiries = [newEnquiry, ...enquiries];
       localStorage.setItem('sezhiyam_store', JSON.stringify(storeData));
     } catch (err) {
       console.warn('Could not store volunteer enquiry', err);
+    }
+
+    // Send email notification to sezhiyamfoundation@gmail.com + save to Supabase
+    try {
+      await fetch('/api/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'volunteer',
+          ...newEnquiry,
+        }),
+      });
+    } catch (err) {
+      console.warn('Could not send volunteer email notification', err);
     }
 
     setSubmitted(true);

@@ -1,4 +1,5 @@
 const { getCollection, setCollection, readJsonBody } = require('./_supabase');
+const { sendNotificationEmail } = require('./send-email');
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
@@ -21,6 +22,26 @@ module.exports = async function handler(req, res) {
       const list = Array.isArray(current.data) ? current.data : [];
       list.unshift(donation);
       const saved = await setCollection('donations', list);
+
+      // Notify sezhiyamfoundation@gmail.com about the donation
+      try {
+        await sendNotificationEmail({
+          type: 'donation',
+          name: donation.name,
+          email: donation.email,
+          phone: donation.phone,
+          amount: donation.amount,
+          cause: donation.cause,
+          paymentId: donation.paymentId,
+          receiptNo: donation.receiptNo,
+          pan: donation.pan,
+          city: donation.city,
+          formattedDate: donation.formattedDate,
+        });
+      } catch (mailErr) {
+        console.warn('[api/donations] Email notification warning:', mailErr.message);
+      }
+
       if (!saved.ok) {
         return res.status(saved.status || 500).json({ success: false, error: saved.error });
       }

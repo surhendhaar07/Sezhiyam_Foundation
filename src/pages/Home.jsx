@@ -394,32 +394,48 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
   };
 
   // Contact form submission
-  const handleContactSubmit = (e) => {
+  const handleContactSubmit = async (e) => {
     e.preventDefault();
     if (!contactForm.name.trim() || !contactForm.email.trim() || !contactForm.message.trim()) {
       alert('Please fill in your name, email, and message.');
       return;
     }
 
+    const cleanPhone = contactForm.phone.replace(/\D/g, '');
+    const newEnquiry = {
+      id: `enq_${Date.now()}`,
+      name: contactForm.name.trim(),
+      email: contactForm.email.trim(),
+      phone: cleanPhone ? `+91 ${cleanPhone}` : '',
+      subject: contactForm.subject.trim() || 'General Inquiry',
+      message: contactForm.message.trim(),
+      date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+      status: 'Pending',
+    };
+
     try {
       const stored = localStorage.getItem('sezhiyam_store');
       const storeData = stored ? JSON.parse(stored) : data;
       const enquiries = storeData.enquiries || [];
-      const newEnquiry = {
-        id: `enq_${Date.now()}`,
-        name: contactForm.name.trim(),
-        email: contactForm.email.trim(),
-        phone: contactForm.phone.trim(),
-        subject: contactForm.subject.trim() || 'General Inquiry',
-        message: contactForm.message.trim(),
-        date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
-        status: 'Pending',
-      };
       storeData.enquiries = [newEnquiry, ...enquiries];
       localStorage.setItem('sezhiyam_store', JSON.stringify(storeData));
       setData(storeData);
     } catch (err) {
       console.warn('Error saving enquiry', err);
+    }
+
+    // Send email notification to sezhiyamfoundation@gmail.com + save to Supabase
+    try {
+      await fetch('/api/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'contact',
+          ...newEnquiry,
+        }),
+      });
+    } catch (err) {
+      console.warn('Could not send contact email notification', err);
     }
 
     setContactSubmitted(true);

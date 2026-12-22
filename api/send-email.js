@@ -99,26 +99,43 @@ async function sendNotificationEmail(payload, reqMeta = {}) {
   }
 
   // Option 2: FormSubmit fallback (forward Origin/Referer headers so FormSubmit accepts it)
-  const originHeader = reqMeta.origin || 'https://sezhiyam-foundation.vercel.app';
+  const originHeader = reqMeta.origin || 'https://sezhiyam-foundation-eta.vercel.app';
   const refererHeader = reqMeta.referer || `${originHeader}/`;
 
   const formBody = {
     _subject: emailSubject,
     _template: 'table',
     _captcha: 'false',
-    Type: badge,
-    Name: payload.name || '',
-    Email: payload.email || '',
-    Phone: payload.phone || '',
-    Subject_or_Cause: payload.subject || payload.cause || '',
-    Amount: payload.amount ? `INR ${payload.amount}` : '',
-    Payment_ID: payload.paymentId || '',
-    Receipt_No: payload.receiptNo || '',
-    PAN: payload.pan || '',
-    City: payload.city || '',
-    Date: payload.formattedDate || new Date().toLocaleString('en-IN'),
-    Message: payload.message || '',
   };
+
+  if (type === 'volunteer') {
+    formBody.Type = 'Volunteer Application';
+    formBody.Name = payload.name || '';
+    formBody.Email = payload.email || '';
+    formBody.Phone = payload.phone || '';
+    formBody.Date = payload.formattedDate || new Date().toLocaleString('en-IN');
+    formBody.Message = payload.message || 'Application to join Sezhiyam Foundation Volunteer Squad.';
+  } else if (type === 'donation') {
+    formBody.Type = 'Donation Received';
+    formBody['Donor Name'] = payload.name || '';
+    formBody.Email = payload.email || '';
+    formBody.Phone = payload.phone || '';
+    if (payload.cause) formBody.Cause = payload.cause;
+    if (payload.amount) formBody.Amount = `INR ${Number(payload.amount).toLocaleString('en-IN')}`;
+    if (payload.paymentId) formBody['Payment ID'] = payload.paymentId;
+    if (payload.receiptNo) formBody['Receipt No'] = payload.receiptNo;
+    if (payload.pan && payload.pan !== 'Not Provided') formBody.PAN = payload.pan;
+    if (payload.city) formBody.City = payload.city;
+    formBody.Date = payload.formattedDate || new Date().toLocaleString('en-IN');
+  } else {
+    formBody.Type = 'Contact Message';
+    formBody.Name = payload.name || '';
+    formBody.Email = payload.email || '';
+    if (payload.phone) formBody.Phone = payload.phone;
+    formBody.Subject = payload.subject || 'General Inquiry';
+    formBody.Date = payload.formattedDate || new Date().toLocaleString('en-IN');
+    formBody.Message = payload.message || '';
+  }
 
   const fsRes = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(toEmail)}`, {
     method: 'POST',

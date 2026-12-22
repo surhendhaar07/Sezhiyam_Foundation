@@ -1,5 +1,58 @@
 const FOUNDATION_EMAIL = 'sezhiyamfoundation@gmail.com';
 
+function buildFormSubmitBody(payload) {
+  const type = String(payload.type || 'contact').toLowerCase();
+  const dateStr = payload.formattedDate || new Date().toLocaleString('en-IN');
+
+  if (type === 'volunteer') {
+    return {
+      _subject: `[Volunteer Application] ${payload.name || 'New Applicant'}`,
+      _template: 'table',
+      _captcha: 'false',
+      Type: 'Volunteer Application',
+      Name: payload.name || '',
+      Email: payload.email || '',
+      Phone: payload.phone || '',
+      Date: dateStr,
+      Message: payload.message || 'Application to join Sezhiyam Foundation Volunteer Squad.',
+    };
+  }
+
+  if (type === 'donation') {
+    const body = {
+      _subject: `[Donation Received] ${payload.amount ? `INR ${Number(payload.amount).toLocaleString('en-IN')}` : ''} from ${payload.name || 'Donor'}`,
+      _template: 'table',
+      _captcha: 'false',
+      Type: 'Donation Received',
+      'Donor Name': payload.name || '',
+      Email: payload.email || '',
+      Phone: payload.phone || '',
+      Date: dateStr,
+    };
+    if (payload.cause) body.Cause = payload.cause;
+    if (payload.amount) body.Amount = `INR ${Number(payload.amount).toLocaleString('en-IN')}`;
+    if (payload.paymentId) body['Payment ID'] = payload.paymentId;
+    if (payload.receiptNo) body['Receipt No'] = payload.receiptNo;
+    if (payload.pan && payload.pan !== 'Not Provided') body.PAN = payload.pan;
+    if (payload.city) body.City = payload.city;
+    return body;
+  }
+
+  const body = {
+    _subject: `[Contact Us] ${payload.subject || 'General Inquiry'} — ${payload.name || 'Visitor'}`,
+    _template: 'table',
+    _captcha: 'false',
+    Type: 'Contact Message',
+    Name: payload.name || '',
+    Email: payload.email || '',
+    Subject: payload.subject || 'General Inquiry',
+    Date: dateStr,
+    Message: payload.message || '',
+  };
+  if (payload.phone) body.Phone = payload.phone;
+  return body;
+}
+
 export function sendFormNotification(payload) {
   // Dispatch in background with keepalive so the UI responds instantaneously
   // while email delivery and Supabase persistence complete reliably.
@@ -25,37 +78,13 @@ export function sendFormNotification(payload) {
 
     if (!serverSent) {
       try {
-        const type = String(payload.type || 'contact').toLowerCase();
-        const emailSubject =
-          type === 'volunteer'
-            ? `[Volunteer Application] ${payload.name || 'New Applicant'}`
-            : type === 'donation'
-            ? `[Donation Received] ${payload.amount ? `INR ${payload.amount}` : ''} from ${payload.name || 'Donor'}`
-            : `[Contact Us] ${payload.subject || 'General Inquiry'} — ${payload.name || 'Visitor'}`;
-
         await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FOUNDATION_EMAIL)}`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json',
           },
-          body: JSON.stringify({
-            _subject: emailSubject,
-            _template: 'table',
-            _captcha: 'false',
-            Type: type.toUpperCase(),
-            Name: payload.name || '',
-            Email: payload.email || '',
-            Phone: payload.phone || '',
-            Subject_or_Cause: payload.subject || payload.cause || '',
-            Amount: payload.amount ? `INR ${payload.amount}` : '',
-            Payment_ID: payload.paymentId || '',
-            Receipt_No: payload.receiptNo || '',
-            PAN: payload.pan || '',
-            City: payload.city || '',
-            Date: payload.formattedDate || new Date().toLocaleString('en-IN'),
-            Message: payload.message || '',
-          }),
+          body: JSON.stringify(buildFormSubmitBody(payload)),
           keepalive: true,
         });
       } catch (err) {

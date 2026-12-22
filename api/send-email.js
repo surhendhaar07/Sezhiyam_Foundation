@@ -155,31 +155,37 @@ async function handler(req, res) {
     const payload = await readJsonBody(req);
     const type = String(payload.type || 'contact').toLowerCase();
 
-    // Persist contact & volunteer enquiries in Supabase so Admin sees them across all devices
-    if (type === 'contact' || type === 'volunteer') {
-      try {
-        const current = await getCollection('enquiries');
-        const list = Array.isArray(current.data) ? current.data : [];
-        list.unshift({
-          id: `enq_${Date.now()}`,
-          name: String(payload.name || '').trim(),
-          email: String(payload.email || '').trim(),
-          phone: String(payload.phone || '').trim(),
-          subject: String(payload.subject || (type === 'volunteer' ? 'Volunteer Application' : 'General Inquiry')).trim(),
-          message: String(payload.message || (type === 'volunteer' ? 'Application to join Sezhiyam Foundation Volunteer Squad.' : '')).trim(),
-          date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
-          status: 'Pending',
-        });
-        await setCollection('enquiries', list);
-      } catch (e) {
-        console.warn('[api/send-email] Enquiry DB save warning:', e.message);
-      }
-    }
+    // Run Supabase save and email delivery in parallel to minimize latency
+    const saveEnquiryPromise =
+      type === 'contact' || type === 'volunteer'
+        ? (async () => {
+            const current = await getCollection('enquiries');
+            const list = Array.isArray(current.data) ? current.data : [];
+            list.unshift({
+              id: `enq_${Date.now()}`,
+              name: String(payload.name || '').trim(),
+              email: String(payload.email || '').trim(),
+              phone: String(payload.phone || '').trim(),
+              subject: String(
+                payload.subject || (type === 'volunteer' ? 'Volunteer Application' : 'General Inquiry')
+              ).trim(),
+              message: String(
+                payload.message ||
+                  (type === 'volunteer' ? 'Application to join Sezhiyam Foundation Volunteer Squad.' : '')
+              ).trim(),
+              date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+              status: 'Pending',
+            });
+            await setCollection('enquiries', list);
+          })().catch((e) => console.warn('[api/send-email] Enquiry DB save warning:', e.message))
+        : Promise.resolve();
 
-    const result = await sendNotificationEmail(payload, {
+    const emailPromise = sendNotificationEmail(payload, {
       origin: req.headers.origin,
       referer: req.headers.referer,
     });
+
+    const [, result] = await Promise.all([saveEnquiryPromise, emailPromise]);
     if (!result.ok) {
       console.warn('[api/send-email] Email delivery warning:', result.error);
       return res.status(200).json({ success: false, saved: true, warning: result.error, provider: result.provider });

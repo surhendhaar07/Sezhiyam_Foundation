@@ -427,17 +427,17 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
 
     setContactSubmitted(true);
 
-    // Send email notification to sezhiyamfoundation@gmail.com + save to Supabase (with browser fallback)
-    try {
-      await sendFormNotification({
-        type: 'contact',
-        ...newEnquiry,
-      });
-    } finally {
+    // Fire email + Supabase save in the background (with keepalive) for instant UI response
+    sendFormNotification({
+      type: 'contact',
+      ...newEnquiry,
+    });
+
+    setTimeout(() => {
       setContactSubmitted(false);
       setContactForm({ name: '', email: '', phone: '', subject: '', message: '' });
       alert('Thank you! Your message has been received by Sezhiyam Foundation. We will respond promptly.');
-    }
+    }, 350);
   };
 
   const activeRegionData =

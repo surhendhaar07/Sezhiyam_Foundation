@@ -53,13 +53,13 @@ export default function VolunteerModal({ isOpen, onClose }) {
 
     setSubmitted(true);
 
-    // Send email notification to sezhiyamfoundation@gmail.com + save to Supabase (with browser fallback)
-    try {
-      await sendFormNotification({
-        type: 'volunteer',
-        ...newEnquiry,
-      });
-    } finally {
+    // Fire email + Supabase save in the background (with keepalive) for instant UI response
+    sendFormNotification({
+      type: 'volunteer',
+      ...newEnquiry,
+    });
+
+    setTimeout(() => {
       setSubmitted(false);
       setName('');
       setEmail('');
@@ -67,7 +67,7 @@ export default function VolunteerModal({ isOpen, onClose }) {
       setErrorMsg('');
       onClose();
       alert('Thank you for applying to the Sezhiyam Volunteer Squad! We will reach out to you shortly.');
-    }
+    }, 350);
   };
 
   return (

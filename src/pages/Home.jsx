@@ -1749,10 +1749,10 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
     <section
       key="nalam"
       id="nalam"
-      className="py-6 md:py-8 bg-[#1B4332] text-white relative overflow-hidden"
+      className="py-5 md:py-6 bg-[#1B4332] text-white relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="mb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 text-center sm:text-left">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 text-center sm:text-left">
           <div className="space-y-1.5">
             <span className="ngo-badge-gold">
               <i className="fas fa-hand-holding-heart text-xs"></i> Flagship Community Welfare Initiative
@@ -1781,7 +1781,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
           </button>
         </div>
 
-        <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-6 items-stretch">
+        <div className="grid lg:grid-cols-2 gap-6 items-stretch">
           {latestTwoNalam.map((edition, idx) => {
             const badge = edition.badge || `NALAM ${idx + 1}.0`;
             const locationText = edition.location || `${edition.city || ''}${edition.district ? (edition.city ? ', ' : '') + edition.district : ''}`;

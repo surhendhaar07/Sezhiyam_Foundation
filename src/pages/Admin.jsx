@@ -58,6 +58,49 @@ export async function verifyPassword(inputPassword, storedPassword) {
   return storedPassword === inputPassword;
 }
 
+// Compress large images client-side before uploading to stay fast and under Vercel payload limits
+function compressImageFileToDataUrl(file, maxDim = 1600, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read file'));
+    reader.onload = (event) => {
+      const rawDataUrl = event.target.result;
+      // Keep small PNGs/SVGs/GIFs as-is (preserves transparency for logos)
+      if (file.type === 'image/svg+xml' || file.type === 'image/gif' || (file.type === 'image/png' && file.size < 450 * 1024)) {
+        resolve(rawDataUrl);
+        return;
+      }
+      const img = new Image();
+      img.onerror = () => resolve(rawDataUrl);
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width >= height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const outputMime = file.type === 'image/png' && file.size < 1.2 * 1024 * 1024 ? 'image/png' : 'image/jpeg';
+          resolve(canvas.toDataURL(outputMime, outputMime === 'image/jpeg' ? quality : undefined));
+        } catch (e) {
+          resolve(rawDataUrl);
+        }
+      };
+      img.src = rawDataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 function ImageDropzone({ label, value, onChange, triggerToast, isRound = false, projectSlug = '' }) {
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef(null);
@@ -69,41 +112,37 @@ function ImageDropzone({ label, value, onChange, triggerToast, isRound = false, 
       return;
     }
 
-    const reader = new FileReader();
-    reader.onload = async (event) => {
-      const dataUrl = event.target.result;
-      const photoId = `admin-upload-${Date.now()}`;
-      triggerToast('Uploading image...');
+    const photoId = `admin-upload-${Date.now()}`;
+    triggerToast('Uploading image...');
 
-      // Optimistic preview
+    try {
+      const dataUrl = await compressImageFileToDataUrl(file);
+      // Optimistic preview while uploading
       onChange(dataUrl);
 
-      try {
-        const payload = { photoId, dataUrl };
-        if (projectSlug) {
-          payload.projectSlug = projectSlug;
-          payload.assetType = 'images';
-          payload.fileName = file.name;
-        }
-        const res = await fetch('/api/upload', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (res.ok) {
-          const json = await res.json();
-          if (json && json.url) {
-            onChange(json.url);
-            triggerToast(projectSlug ? `Saved to projects/${projectSlug}/images/` : 'Image uploaded successfully!');
-            return;
-          }
-        }
-        triggerToast('Image attached!');
-      } catch (err) {
-        triggerToast('Image attached locally');
+      const payload = { photoId, dataUrl, fileName: file.name };
+      if (projectSlug) {
+        payload.projectSlug = projectSlug;
+        payload.assetType = 'images';
       }
-    };
-    reader.readAsDataURL(file);
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        const json = await res.json();
+        if (json && json.url) {
+          onChange(json.url);
+          triggerToast(projectSlug ? `Uploaded to projects/${projectSlug}/images/ (synced for all devices)` : 'Image uploaded & synced for all devices!');
+          return;
+        }
+      }
+      const errData = await res.json().catch(() => ({}));
+      triggerToast(`Cloud upload failed (${errData.error || res.status}). Please try again.`);
+    } catch (err) {
+      triggerToast('Cloud upload failed. Please check your connection and try again.');
+    }
   };
 
   const handleDrop = (e) => {
@@ -488,50 +527,41 @@ function MultiPhotoGalleryManager({ photos = [], cover = '', projectSlug = '', o
     triggerToast(`Processing ${validFiles.length} photo${validFiles.length > 1 ? 's' : ''}...`);
 
     for (const file of validFiles) {
-      await new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = async (event) => {
-          const dataUrl = event.target.result;
-          const photoId = `admin-upload-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`;
+      try {
+        const dataUrl = await compressImageFileToDataUrl(file);
+        const photoId = `admin-upload-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`;
 
-          let uploadedUrl = dataUrl;
-          try {
-            const payload = { photoId, dataUrl };
-            if (projectSlug) {
-              payload.projectSlug = projectSlug;
-              payload.assetType = 'images';
-              payload.fileName = file.name;
-            }
-            const res = await fetch('/api/upload', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-            if (res.ok) {
-              const json = await res.json();
-              if (json && json.url) {
-                uploadedUrl = json.url;
-              }
-            }
-          } catch (err) {}
-
-          onPhotosChange((prevPhotos) => {
-            const current = Array.isArray(prevPhotos) ? [...prevPhotos] : [];
-            if (!current.includes(uploadedUrl)) {
-              current.push(uploadedUrl);
-            }
-            return current;
-          });
-
-          // If no cover set yet, default this one as cover
-          if (!cover) {
-            onCoverChange(uploadedUrl);
+        let uploadedUrl = dataUrl;
+        const payload = { photoId, dataUrl, fileName: file.name };
+        if (projectSlug) {
+          payload.projectSlug = projectSlug;
+          payload.assetType = 'images';
+        }
+        const res = await fetch('/api/upload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.url) {
+            uploadedUrl = json.url;
           }
+        }
 
-          resolve();
-        };
-        reader.readAsDataURL(file);
-      });
+        onPhotosChange((prevPhotos) => {
+          const current = Array.isArray(prevPhotos) ? [...prevPhotos] : [];
+          if (!current.includes(uploadedUrl)) {
+            current.push(uploadedUrl);
+          }
+          return current;
+        });
+
+        // If no cover set yet, default this one as cover
+        if (!cover) {
+          onCoverChange(uploadedUrl);
+        }
+      } catch (err) {}
     }
 
     triggerToast(`${validFiles.length} photo${validFiles.length > 1 ? 's' : ''} added to event gallery!`);
@@ -1257,8 +1287,12 @@ export default function Admin({ onBackToPublic }) {
 
   // Save Page Content & Media
   const saveSiteContent = async () => {
-    await saveCollectionData('site_content', siteContent);
-    triggerToast('Section images and content saved and published live!');
+    const result = await saveCollectionData('site_content', siteContent);
+    if (result && result.ok === false) {
+      triggerToast(`Save failed on server: ${result.error || 'Please try re-uploading the image.'}`);
+      return;
+    }
+    triggerToast('Section images and content saved and published live for all devices!');
   };
 
   const triggerToast = (msg) => {

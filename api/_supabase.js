@@ -103,6 +103,7 @@ async function setCollection(collectionKey, payload) {
 
 module.exports = {
   getSupabaseConfig,
+  buildHeaders,
   readJsonBody,
   getCollection,
   setCollection,

@@ -37,6 +37,9 @@ module.exports = async function handler(req, res) {
           pan: donation.pan,
           city: donation.city,
           formattedDate: donation.formattedDate,
+        }, {
+          origin: req.headers.origin,
+          referer: req.headers.referer,
         });
       } catch (mailErr) {
         console.warn('[api/donations] Email notification warning:', mailErr.message);

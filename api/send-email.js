@@ -23,7 +23,7 @@ function buildRowsHtml(fields) {
     .join('');
 }
 
-async function sendNotificationEmail(payload) {
+async function sendNotificationEmail(payload, reqMeta = {}) {
   const toEmail = process.env.NOTIFICATION_EMAIL || DEFAULT_TO_EMAIL;
   const type = String(payload.type || 'contact').toLowerCase();
 
@@ -98,7 +98,10 @@ async function sendNotificationEmail(payload) {
     return { ok: true, provider: 'resend' };
   }
 
-  // Option 2: FormSubmit fallback (no API key required; requires 1-time activation click in Gmail)
+  // Option 2: FormSubmit fallback (forward Origin/Referer headers so FormSubmit accepts it)
+  const originHeader = reqMeta.origin || 'https://sezhiyam-foundation.vercel.app';
+  const refererHeader = reqMeta.referer || `${originHeader}/`;
+
   const formBody = {
     _subject: emailSubject,
     _template: 'table',
@@ -122,13 +125,20 @@ async function sendNotificationEmail(payload) {
     headers: {
       'Content-Type': 'application/json',
       Accept: 'application/json',
+      Origin: originHeader,
+      Referer: refererHeader,
     },
     body: JSON.stringify(formBody),
   });
 
-  if (!fsRes.ok) {
-    const errText = await fsRes.text().catch(() => '');
-    return { ok: false, provider: 'formsubmit', error: errText || `FormSubmit failed (${fsRes.status})` };
+  const fsData = await fsRes.json().catch(() => null);
+  const confirmed = fsRes.ok && fsData && (fsData.success === 'true' || fsData.success === true);
+  if (!confirmed) {
+    return {
+      ok: false,
+      provider: 'formsubmit',
+      error: (fsData && fsData.message) || `FormSubmit returned ${fsRes.status}`,
+    };
   }
   return { ok: true, provider: 'formsubmit' };
 }
@@ -166,7 +176,10 @@ async function handler(req, res) {
       }
     }
 
-    const result = await sendNotificationEmail(payload);
+    const result = await sendNotificationEmail(payload, {
+      origin: req.headers.origin,
+      referer: req.headers.referer,
+    });
     if (!result.ok) {
       console.warn('[api/send-email] Email delivery warning:', result.error);
       return res.status(200).json({ success: false, saved: true, warning: result.error, provider: result.provider });

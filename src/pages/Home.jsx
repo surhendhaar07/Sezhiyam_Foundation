@@ -10,6 +10,7 @@ import ProjectDetailModal from '../components/ProjectDetailModal';
 import PartnersSection from '../components/PartnersSection';
 import { initialData, DEFAULT_LOCATIONS, DEFAULT_PROJECTS, DEFAULT_NALAM, DEFAULT_TEAM, DEFAULT_PARTNERS, DEFAULT_NEWS, DEFAULT_SECTIONS, DEFAULT_SITE_CONTENT, fetchCollection, parseProjectDate, sortProjectsDescending } from '../data/store';
 import { computeNonOverlappingMapLayout } from '../utils/mapLayout';
+import { sendFormNotification } from '../utils/email';
 
 // Smooth Animated Stat Counter with Indian locale & live target updates
 function StatCounter({ target, suffix = '', prefix = '', isYear = false }) {
@@ -424,19 +425,11 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
       console.warn('Error saving enquiry', err);
     }
 
-    // Send email notification to sezhiyamfoundation@gmail.com + save to Supabase
-    try {
-      await fetch('/api/send-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'contact',
-          ...newEnquiry,
-        }),
-      });
-    } catch (err) {
-      console.warn('Could not send contact email notification', err);
-    }
+    // Send email notification to sezhiyamfoundation@gmail.com + save to Supabase (with browser fallback)
+    await sendFormNotification({
+      type: 'contact',
+      ...newEnquiry,
+    });
 
     setContactSubmitted(true);
     setTimeout(() => {
@@ -1677,8 +1670,8 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                         type="button"
                         onClick={() => setTeamIndex(i)}
                         className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${i === teamIndex
-                            ? 'w-6 bg-amber-500'
-                            : 'w-2 bg-gray-200 hover:bg-gray-300'
+                          ? 'w-6 bg-amber-500'
+                          : 'w-2 bg-gray-200 hover:bg-gray-300'
                           }`}
                         aria-label={`Go to slide ${i + 1}`}
                       />
@@ -1804,133 +1797,133 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
       .map(({ item }) => item);
 
     return (
-    <section
-      key="nalam"
-      id="nalam"
-      className="py-5 md:py-6 bg-[#1B4332] text-white relative overflow-hidden"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 text-center sm:text-left">
-          <div className="space-y-1.5">
-            <span className="ngo-badge-gold">
-              <i className="fas fa-hand-holding-heart text-xs"></i> Flagship Community Welfare Initiative
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif text-white tracking-tight">
-              NALAM — Community Welfare Initiatives
-            </h2>
-            <p className="text-cream-200 text-sm sm:text-base font-serif italic">
-              Dedicated festive and community welfare drives bringing relief, nourishment, and togetherness.
-            </p>
+      <section
+        key="nalam"
+        id="nalam"
+        className="py-5 md:py-6 bg-[#1B4332] text-white relative overflow-hidden"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 text-center sm:text-left">
+            <div className="space-y-1.5">
+              <span className="ngo-badge-gold">
+                <i className="fas fa-hand-holding-heart text-xs"></i> Flagship Community Welfare Initiative
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif text-white tracking-tight">
+                NALAM — Community Welfare Initiatives
+              </h2>
+              <p className="text-cream-200 text-sm sm:text-base font-serif italic">
+                Dedicated festive and community welfare drives bringing relief, nourishment, and togetherness.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (typeof onNavigateNalamProjects === 'function') {
+                  onNavigateNalamProjects();
+                } else {
+                  window.location.hash = 'nalam-projects';
+                }
+              }}
+              className="inline-flex items-center justify-center gap-2 self-center sm:self-end shrink-0 px-4 py-2 rounded-full bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider shadow-sm transition cursor-pointer"
+            >
+              <span>View All NALAM Projects</span>
+              <i className="fas fa-arrow-right text-[11px]"></i>
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              if (typeof onNavigateNalamProjects === 'function') {
-                onNavigateNalamProjects();
-              } else {
-                window.location.hash = 'nalam-projects';
-              }
-            }}
-            className="inline-flex items-center justify-center gap-2 self-center sm:self-end shrink-0 px-4 py-2 rounded-full bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-xs uppercase tracking-wider shadow-sm transition cursor-pointer"
-          >
-            <span>View All NALAM Projects</span>
-            <i className="fas fa-arrow-right text-[11px]"></i>
-          </button>
-        </div>
+          <div className="grid lg:grid-cols-2 gap-6 items-stretch">
+            {latestTwoNalam.map((edition, idx) => {
+              const badge = edition.badge || `NALAM ${idx + 1}.0`;
+              const locationText = edition.location || `${edition.city || ''}${edition.district ? (edition.city ? ', ' : '') + edition.district : ''}`;
+              const photosList = Array.isArray(edition.photos) && edition.photos.length > 0
+                ? edition.photos
+                : (edition.img ? [edition.img] : []);
 
-        <div className="grid lg:grid-cols-2 gap-6 items-stretch">
-          {latestTwoNalam.map((edition, idx) => {
-            const badge = edition.badge || `NALAM ${idx + 1}.0`;
-            const locationText = edition.location || `${edition.city || ''}${edition.district ? (edition.city ? ', ' : '') + edition.district : ''}`;
-            const photosList = Array.isArray(edition.photos) && edition.photos.length > 0
-              ? edition.photos
-              : (edition.img ? [edition.img] : []);
+              const rawReach = edition.beneficiaries || edition.screenings || '1,200';
+              const reachFormatted = String(rawReach).toLowerCase().includes('beneficiar')
+                ? rawReach
+                : `${rawReach} Beneficiaries`;
 
-            const rawReach = edition.beneficiaries || edition.screenings || '1,200';
-            const reachFormatted = String(rawReach).toLowerCase().includes('beneficiar')
-              ? rawReach
-              : `${rawReach} Beneficiaries`;
+              const nalamProject = {
+                ...edition,
+                fullTitle: edition.fullTitle || edition.title,
+                title: edition.title,
+                category: edition.category || 'Flagship Community Welfare',
+                location: locationText,
+                cover: edition.img || edition.cover,
+                photos: photosList,
+                beneficiaries: reachFormatted,
+                duration: edition.duration || '1 day',
+                date: edition.date || '18/10/2025'
+              };
 
-            const nalamProject = {
-              ...edition,
-              fullTitle: edition.fullTitle || edition.title,
-              title: edition.title,
-              category: edition.category || 'Flagship Community Welfare',
-              location: locationText,
-              cover: edition.img || edition.cover,
-              photos: photosList,
-              beneficiaries: reachFormatted,
-              duration: edition.duration || '1 day',
-              date: edition.date || '18/10/2025'
-            };
-
-            return (
-              <div
-                key={idx}
-                className="forest-cinema-card p-4 sm:p-5 rounded-3xl flex flex-col sm:flex-row gap-4 items-stretch group cursor-pointer transition hover:border-gold-400/80 hover:shadow-2xl"
-                onClick={() => setSelectedProjectDetail(nalamProject)}
-              >
-                {/* Photo Left */}
-                <div className="sm:w-[48%] shrink-0 flex flex-col justify-center">
-                  <NalamPhotoSlideshow photos={photosList} title={edition.title} />
-                </div>
-
-                {/* Details Right */}
-                <div className="flex-1 min-w-0 flex flex-col justify-between gap-3">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="ngo-badge-white">{badge}</span>
-                    </div>
-
-                    <h3 className="text-lg sm:text-xl font-bold font-serif text-white group-hover:text-gold-200 transition-colors leading-snug">
-                      {edition.title}
-                    </h3>
-
-                    <div className="flex flex-col gap-1 text-[11px] sm:text-xs pt-0.5">
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <i className="fas fa-location-dot text-[#D4AF37] shrink-0 text-[10px]"></i>
-                        <span className="font-bold text-[#D4AF37] shrink-0">Location:</span>
-                        <span className="text-cream-100 font-medium truncate" title={locationText}>
-                          {locationText || 'Tamil Nadu'}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <i className="fas fa-calendar text-[#D4AF37] shrink-0 text-[10px]"></i>
-                        <span className="font-bold text-[#D4AF37] shrink-0">Date:</span>
-                        <span className="text-cream-100 font-medium whitespace-nowrap">
-                          {edition.date || '—'}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <i className="fas fa-users text-[#D4AF37] shrink-0 text-[10px]"></i>
-                        <span className="font-bold text-[#D4AF37] shrink-0">Reach:</span>
-                        <span className="text-cream-100 font-medium whitespace-nowrap">
-                          {reachFormatted}
-                        </span>
-                      </div>
-                    </div>
+              return (
+                <div
+                  key={idx}
+                  className="forest-cinema-card p-4 sm:p-5 rounded-3xl flex flex-col sm:flex-row gap-4 items-stretch group cursor-pointer transition hover:border-gold-400/80 hover:shadow-2xl"
+                  onClick={() => setSelectedProjectDetail(nalamProject)}
+                >
+                  {/* Photo Left */}
+                  <div className="sm:w-[48%] shrink-0 flex flex-col justify-center">
+                    <NalamPhotoSlideshow photos={photosList} title={edition.title} />
                   </div>
 
-                  {/* Prominent Action Button for Project Details & Financial Transparency */}
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedProjectDetail(nalamProject);
-                    }}
-                    className="w-full py-2.5 px-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition active:scale-98 cursor-pointer"
-                  >
-                    <i className="fas fa-file-invoice text-xs"></i>
-                    <span>View Details & Financials &rarr;</span>
-                  </button>
+                  {/* Details Right */}
+                  <div className="flex-1 min-w-0 flex flex-col justify-between gap-3">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="ngo-badge-white">{badge}</span>
+                      </div>
+
+                      <h3 className="text-lg sm:text-xl font-bold font-serif text-white group-hover:text-gold-200 transition-colors leading-snug">
+                        {edition.title}
+                      </h3>
+
+                      <div className="flex flex-col gap-1 text-[11px] sm:text-xs pt-0.5">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <i className="fas fa-location-dot text-[#D4AF37] shrink-0 text-[10px]"></i>
+                          <span className="font-bold text-[#D4AF37] shrink-0">Location:</span>
+                          <span className="text-cream-100 font-medium truncate" title={locationText}>
+                            {locationText || 'Tamil Nadu'}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <i className="fas fa-calendar text-[#D4AF37] shrink-0 text-[10px]"></i>
+                          <span className="font-bold text-[#D4AF37] shrink-0">Date:</span>
+                          <span className="text-cream-100 font-medium whitespace-nowrap">
+                            {edition.date || '—'}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <i className="fas fa-users text-[#D4AF37] shrink-0 text-[10px]"></i>
+                          <span className="font-bold text-[#D4AF37] shrink-0">Reach:</span>
+                          <span className="text-cream-100 font-medium whitespace-nowrap">
+                            {reachFormatted}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Prominent Action Button for Project Details & Financial Transparency */}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedProjectDetail(nalamProject);
+                      }}
+                      className="w-full py-2.5 px-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition active:scale-98 cursor-pointer"
+                    >
+                      <i className="fas fa-file-invoice text-xs"></i>
+                      <span>View Details & Financials &rarr;</span>
+                    </button>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
     );
   };
 

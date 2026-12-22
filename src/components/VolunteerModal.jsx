@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { initialData } from '../data/store';
+import { sendFormNotification } from '../utils/email';
 
 export default function VolunteerModal({ isOpen, onClose }) {
   const [name, setName] = useState('');
@@ -50,19 +51,11 @@ export default function VolunteerModal({ isOpen, onClose }) {
       console.warn('Could not store volunteer enquiry', err);
     }
 
-    // Send email notification to sezhiyamfoundation@gmail.com + save to Supabase
-    try {
-      await fetch('/api/send-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'volunteer',
-          ...newEnquiry,
-        }),
-      });
-    } catch (err) {
-      console.warn('Could not send volunteer email notification', err);
-    }
+    // Send email notification to sezhiyamfoundation@gmail.com + save to Supabase (with browser fallback)
+    await sendFormNotification({
+      type: 'volunteer',
+      ...newEnquiry,
+    });
 
     setSubmitted(true);
     setTimeout(() => {

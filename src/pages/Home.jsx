@@ -103,28 +103,31 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
     return DEFAULT_SITE_CONTENT;
   });
 
-  // Data from store / local storage
+  // Data from store / local storage (always overlay per-collection admin keys so latest images render immediately on refresh)
   const [data, setData] = useState(() => {
+    let base = { ...initialData };
     try {
       const stored = localStorage.getItem('sezhiyam_store');
-      if (stored) return JSON.parse(stored);
+      if (stored) base = { ...base, ...JSON.parse(stored) };
     } catch (e) { }
     try {
       const projects = localStorage.getItem('sezhiyam_admin_projects');
       const nalam = localStorage.getItem('sezhiyam_admin_nalam');
       const locations = localStorage.getItem('sezhiyam_admin_locations');
       const team = localStorage.getItem('sezhiyam_admin_team');
-      if (projects || nalam || locations || team) {
-        return {
-          ...initialData,
-          ...(projects ? { projects: JSON.parse(projects) } : {}),
-          ...(nalam ? { nalam: JSON.parse(nalam) } : {}),
-          ...(locations ? { locations: JSON.parse(locations) } : {}),
-          ...(team ? { team: JSON.parse(team) } : {})
-        };
-      }
+      const partners = localStorage.getItem('sezhiyam_admin_partners');
+      const news = localStorage.getItem('sezhiyam_admin_news');
+      base = {
+        ...base,
+        ...(projects ? { projects: JSON.parse(projects) } : {}),
+        ...(nalam ? { nalam: JSON.parse(nalam) } : {}),
+        ...(locations ? { locations: JSON.parse(locations) } : {}),
+        ...(team ? { team: JSON.parse(team) } : {}),
+        ...(partners ? { partners: JSON.parse(partners) } : {}),
+        ...(news ? { news: JSON.parse(news) } : {})
+      };
     } catch (e) { }
-    return initialData;
+    return base;
   });
 
   // Where We Work Location selection (dynamic from admin)

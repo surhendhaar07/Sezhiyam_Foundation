@@ -239,7 +239,7 @@ export default function DonationModal({ isOpen, onClose }) {
                 <input
                   type="number"
                   min="10"
-                  step="50"
+                  step="1"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   className="w-full pl-10 pr-4 py-3 rounded-2xl border-2 border-cream-300 focus:border-forest-700 bg-cream-50 font-serif font-bold text-2xl text-forest-950 focus:outline-none transition shadow-inner"

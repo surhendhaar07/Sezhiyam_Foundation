@@ -41,16 +41,6 @@ export default function ProjectDetailModal({ isOpen, project, onClose, onOpenPho
     ? formatRupee(project.fundsUsed)
     : (receivedNum ? formatRupee(receivedNum) : '₹2,280');
 
-  // Compute utilization percentage
-  let utilizedDisplay = project.fundsUtilized || '';
-  if (!utilizedDisplay) {
-    if (receivedNum > 0 && usedNum > 0) {
-      utilizedDisplay = `${Math.min(100, Math.round((usedNum / receivedNum) * 100))}%`;
-    } else {
-      utilizedDisplay = '98%';
-    }
-  }
-
   // Multi-paragraph description
   const rawStory = (project.desc || project.about || '').trim();
   const paragraphs = rawStory
@@ -206,37 +196,26 @@ export default function ProjectDetailModal({ isOpen, project, onClose, onOpenPho
               </p>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-1">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 pt-1">
               {/* FUNDS RECEIVED */}
-              <div className="bg-[#184831] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 border border-emerald-600/25 space-y-1 sm:space-y-2">
+              <div className="bg-[#184831] rounded-xl sm:rounded-2xl p-3 sm:p-5 border border-emerald-600/25 space-y-1 sm:space-y-2">
                 <div className="text-amber-500 text-xs sm:text-sm font-bold font-serif">₹</div>
-                <p className="text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-200/90 truncate leading-tight">
+                <p className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-200/90 truncate leading-tight">
                   FUNDS RECEIVED
                 </p>
-                <p className="font-serif text-base sm:text-2xl md:text-3xl font-bold text-amber-500 truncate" title={receivedDisplay}>
+                <p className="font-serif text-lg sm:text-2xl md:text-3xl font-bold text-amber-500 truncate" title={receivedDisplay}>
                   {receivedDisplay}
                 </p>
               </div>
 
               {/* FUNDS USED */}
-              <div className="bg-[#184831] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 border border-emerald-600/25 space-y-1 sm:space-y-2">
+              <div className="bg-[#184831] rounded-xl sm:rounded-2xl p-3 sm:p-5 border border-emerald-600/25 space-y-1 sm:space-y-2">
                 <div className="text-amber-500 text-xs sm:text-sm font-bold font-serif">₹</div>
-                <p className="text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-200/90 truncate leading-tight">
+                <p className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-200/90 truncate leading-tight">
                   FUNDS USED
                 </p>
-                <p className="font-serif text-base sm:text-2xl md:text-3xl font-bold text-amber-500 truncate" title={usedDisplay}>
+                <p className="font-serif text-lg sm:text-2xl md:text-3xl font-bold text-amber-500 truncate" title={usedDisplay}>
                   {usedDisplay}
-                </p>
-              </div>
-
-              {/* UTILIZED */}
-              <div className="bg-[#184831] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 border border-emerald-600/25 space-y-1 sm:space-y-2">
-                <div className="text-amber-500 text-xs sm:text-sm font-bold font-serif">₹</div>
-                <p className="text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-200/90 truncate leading-tight">
-                  UTILIZED
-                </p>
-                <p className="font-serif text-base sm:text-2xl md:text-3xl font-bold text-amber-500 truncate" title={utilizedDisplay}>
-                  {utilizedDisplay}
                 </p>
               </div>
             </div>

@@ -1858,15 +1858,6 @@ export default function Admin({ onBackToPublic }) {
       formattedReceived = `₹${parseInt(formattedReceived.replace(/,/g, ''), 10).toLocaleString('en-IN')}`;
     }
 
-    let calculatedUtilized = (formData.fundsUtilized || '').trim();
-    if (!calculatedUtilized && formattedReceived && formattedFunds) {
-      const rec = parseFloat(formattedReceived.replace(/[^0-9.]/g, ''));
-      const usd = parseFloat(formattedFunds.replace(/[^0-9.]/g, ''));
-      if (rec > 0 && usd > 0) {
-        calculatedUtilized = `${Math.min(100, Math.round((usd / rec) * 100))}%`;
-      }
-    }
-
     const record = {
       ...formData,
       title: shortTitle,
@@ -1877,7 +1868,6 @@ export default function Admin({ onBackToPublic }) {
       beneficiaries: formData.beneficiaries || '',
       fundsReceived: formattedReceived || '',
       fundsUsed: formattedFunds,
-      fundsUtilized: calculatedUtilized || (formData.fundsUsed ? '98%' : ''),
       cover: coverImage,
       photos: currentPhotos,
       reportPdf: reportPdfUrl,
@@ -2075,7 +2065,6 @@ export default function Admin({ onBackToPublic }) {
       beneficiaries: formData.beneficiaries || formData.screenings || '',
       fundsReceived: formData.fundsReceived || '',
       fundsUsed: formData.fundsUsed || '',
-      fundsUtilized: formData.fundsUtilized || '',
       items: items.length > 0 ? items : (formData.items || []),
       photos: photosArr,
       reportPdf: reportPdfUrl
@@ -5760,10 +5749,10 @@ export default function Admin({ onBackToPublic }) {
                   </span>
                 </div>
                 <p className="text-[11px] text-emerald-800/80 leading-normal">
-                  Reports funds received, expenses used, and percentage utilized for this project to public donors.
+                  Reports funds received and expenses used for this project to public donors.
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div className="space-y-1">
                     <label className="block text-emerald-950 font-bold text-[10px] uppercase">
                       Funds Received (Donations)
@@ -5794,35 +5783,6 @@ export default function Admin({ onBackToPublic }) {
                         className="w-full pl-7 p-2 rounded-xl border border-gray-300 text-xs font-semibold bg-white"
                       />
                     </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between">
-                      <label className="block text-emerald-950 font-bold text-[10px] uppercase">
-                        Utilized %
-                      </label>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const rec = parseFloat(String(formData.fundsReceived || '').replace(/[^0-9.]/g, ''));
-                          const usd = parseFloat(String(formData.fundsUsed || '').replace(/[^0-9.]/g, ''));
-                          if (rec > 0 && usd > 0) {
-                            setFormData((prev) => ({ ...prev, fundsUtilized: `${Math.min(100, Math.round((usd / rec) * 100))}%` }));
-                          }
-                        }}
-                        className="text-[9px] font-bold text-emerald-700 hover:underline cursor-pointer"
-                        title="Auto calculate from received & used"
-                      >
-                        Auto-calc
-                      </button>
-                    </div>
-                    <input
-                      type="text"
-                      placeholder="e.g. 98%"
-                      value={formData.fundsUtilized || ''}
-                      onChange={(e) => setFormData({ ...formData, fundsUtilized: e.target.value })}
-                      className="w-full p-2 rounded-xl border border-gray-300 text-xs font-semibold bg-white"
-                    />
                   </div>
                 </div>
               </div>
@@ -6048,10 +6008,10 @@ export default function Admin({ onBackToPublic }) {
                   </span>
                 </div>
                 <p className="text-[11px] text-emerald-800/80 leading-normal">
-                  Reports funds received, expenses used, and percentage utilized for this NALAM edition.
+                  Reports funds received and expenses used for this NALAM edition.
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div className="space-y-1">
                     <label className="block text-emerald-950 font-bold text-[10px] uppercase">
                       Funds Received (Donations)
@@ -6082,35 +6042,6 @@ export default function Admin({ onBackToPublic }) {
                         className="w-full pl-7 p-2 rounded-xl border border-gray-300 text-xs font-semibold bg-white"
                       />
                     </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between">
-                      <label className="block text-emerald-950 font-bold text-[10px] uppercase">
-                        Utilized %
-                      </label>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const rec = parseFloat(String(formData.fundsReceived || '').replace(/[^0-9.]/g, ''));
-                          const usd = parseFloat(String(formData.fundsUsed || '').replace(/[^0-9.]/g, ''));
-                          if (rec > 0 && usd > 0) {
-                            setFormData((prev) => ({ ...prev, fundsUtilized: `${Math.min(100, Math.round((usd / rec) * 100))}%` }));
-                          }
-                        }}
-                        className="text-[9px] font-bold text-emerald-700 hover:underline cursor-pointer"
-                        title="Auto calculate from received & used"
-                      >
-                        Auto-calc
-                      </button>
-                    </div>
-                    <input
-                      type="text"
-                      placeholder="e.g. 97%"
-                      value={formData.fundsUtilized || ''}
-                      onChange={(e) => setFormData({ ...formData, fundsUtilized: e.target.value })}
-                      className="w-full p-2 rounded-xl border border-gray-300 text-xs font-semibold bg-white"
-                    />
                   </div>
                 </div>
               </div>

@@ -1083,8 +1083,8 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
               </span>
             </div>
 
-            {/* Vector Map Wrapper with Absolute Pin Markers */}
-            <div ref={mapWrapperRef} className="map-svg-wrapper my-auto relative min-h-[420px] sm:min-h-[500px]">
+            {/* Vector Map Wrapper locked to exact SVG 500:580 aspect ratio so pins always land accurately */}
+            <div ref={mapWrapperRef} className="map-svg-wrapper my-auto relative w-full max-w-[520px] aspect-[500/580] mx-auto">
               <svg
                 viewBox="0 0 500 580"
                 className="w-full h-full drop-shadow-sm"
@@ -1112,14 +1112,6 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                   strokeLinecap="round"
                   filter="url(#mapGlow)"
                 />
-
-                {/* Regional Highlights Glow / Tint Circles */}
-                <circle cx="437.8" cy="75.5" r="22" fill="#52B788" opacity="0.25" />
-                <circle cx="406.6" cy="86.4" r="16" fill="#52B788" opacity="0.2" />
-                <circle cx="384.1" cy="99.1" r="18" fill="#52B788" opacity="0.2" />
-                <circle cx="410.6" cy="113.3" r="18" fill="#52B788" opacity="0.2" />
-                <circle cx="238.4" cy="252.2" r="22" fill="#52B788" opacity="0.2" />
-                <circle cx="397.2" cy="295.0" r="22" fill="#52B788" opacity="0.2" />
               </svg>
 
               {/* Dotted leader lines connecting every pin all the way to its label pill */}

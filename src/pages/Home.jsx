@@ -317,7 +317,10 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
   const rawBeneficiaries = currentProjects.reduce((acc, p) => acc + parseCleanNumber(p.beneficiaries), 0) +
     currentNalam.reduce((acc, n) => acc + parseCleanNumber(n.screenings || n.beneficiaries), 0);
 
-  const rawFunds = currentProjects.reduce((acc, p) => acc + parseCleanNumber(p.fundsUsed), 0);
+  // Real-time Funds Mobilized: sum funds across BOTH Projects and NALAM editions (prefer fundsReceived, fallback to fundsUsed)
+  const rawFunds =
+    currentProjects.reduce((acc, p) => acc + parseCleanNumber(p.fundsReceived || p.fundsUsed), 0) +
+    currentNalam.reduce((acc, n) => acc + parseCleanNumber(n.fundsReceived || n.fundsUsed), 0);
 
   const rawCompletedProjects = currentProjects.length;
   const rawNalamCompleted = currentNalam.filter(n => (n.status || '').toLowerCase() === 'completed' || n.status === 'Active' || !n.status).length;
@@ -338,14 +341,8 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
     return Math.floor(rawBeneficiaries / 100) * 100;
   })();
 
-  // 2. Funds Mobilized: round off with "+" (e.g. 23,40,000 -> 23,00,000+)
-  const roundedFunds = (() => {
-    if (rawFunds <= 0) return 200000;
-    if (rawFunds >= 100000) {
-      return Math.floor(rawFunds / 100000) * 100000;
-    }
-    return Math.floor(rawFunds / 50000) * 50000;
-  })();
+  // 2. Funds Mobilized: real-time exact total across Projects & NALAM (updates immediately on any add/edit/delete)
+  const roundedFunds = rawFunds > 0 ? rawFunds : 0;
 
   // 3. Projects Completed: round off with "+" (e.g. 6 -> 5+, 23 -> 20+)
   const roundedProjects = (() => {
@@ -824,7 +821,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
               <i className="fas fa-indian-rupee-sign text-xl"></i>
             </div>
             <p className="font-serif font-bold text-forest-950 text-3xl md:text-4xl leading-none">
-              <StatCounter target={roundedFunds} suffix="+" prefix="₹" />
+              <StatCounter target={roundedFunds} prefix="₹" />
             </p>
             <p className="mt-2 text-xs uppercase tracking-widest text-forest-700 font-bold leading-snug">
               Funds Mobilized

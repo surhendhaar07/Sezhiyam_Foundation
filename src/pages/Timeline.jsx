@@ -458,15 +458,20 @@ export default function Timeline({ onNavigateHome, onNavigateAdmin }) {
               0
             );
 
-            const validYears = allMilestones
-              .map((m) => parseInt(m.year, 10))
-              .filter((y) => !isNaN(y) && y >= 2000 && y <= 2100);
-            const activeYears = validYears.length > 0
-              ? Math.max(1, new Date().getFullYear() - Math.min(...validYears) + 1)
-              : 0;
-            const yearsLabel = activeYears === 0
-              ? '0 Years'
-              : `${activeYears}+ ${activeYears === 1 ? 'Year' : 'Years'}`;
+            // Foundation started on 21 July 2024 — auto-updates every anniversary (21 July)
+            const now = new Date();
+            const startYear = 2024;
+            const startMonth = 6; // July (0-indexed)
+            const startDay = 21;
+            let completedYears = now.getFullYear() - startYear;
+            if (
+              now.getMonth() < startMonth ||
+              (now.getMonth() === startMonth && now.getDate() < startDay)
+            ) {
+              completedYears -= 1;
+            }
+            const activeYears = Math.max(1, completedYears);
+            const yearsLabel = `${activeYears}+ ${activeYears === 1 ? 'Year' : 'Years'}`;
 
             return (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-4 border-t border-forest-800/80">

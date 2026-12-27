@@ -388,9 +388,6 @@ function renderDynamicGalleryGrid(projects, nalam) {
             </div>
             <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
                 <div class="space-y-2">
-                    <div class="flex items-center gap-2">
-                        <span class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">${escapeHtml(badgeLabel)}</span>
-                    </div>
                     <h3 class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">${escapeHtml(title)}</h3>
                     <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5">
                         <i class="fas fa-location-dot text-forest-600 shrink-0"></i>

@@ -445,25 +445,50 @@ export default function Timeline({ onNavigateHome, onNavigateAdmin }) {
             </p>
           </div>
 
-          {/* Key Statistics Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-4 border-t border-forest-800/80">
-            <div className="bg-forest-900/80 p-3.5 rounded-2xl border border-forest-800">
-              <span className="block text-2xl font-bold font-serif text-gold-400">{allMilestones.length}</span>
-              <span className="text-[11px] font-semibold text-cream-200/70 uppercase tracking-wider">Documented Milestones</span>
-            </div>
-            <div className="bg-forest-900/80 p-3.5 rounded-2xl border border-forest-800">
-              <span className="block text-2xl font-bold font-serif text-gold-400">3+ Years</span>
-              <span className="text-[11px] font-semibold text-cream-200/70 uppercase tracking-wider">Active Community Action</span>
-            </div>
-            <div className="bg-forest-900/80 p-3.5 rounded-2xl border border-forest-800">
-              <span className="block text-2xl font-bold font-serif text-gold-400">10,000+</span>
-              <span className="text-[11px] font-semibold text-cream-200/70 uppercase tracking-wider">Lives Touched</span>
-            </div>
-            <div className="bg-forest-900/80 p-3.5 rounded-2xl border border-forest-800">
-              <span className="block text-2xl font-bold font-serif text-gold-400">100%</span>
-              <span className="text-[11px] font-semibold text-cream-200/70 uppercase tracking-wider">Verified Grassroots Aid</span>
-            </div>
-          </div>
+          {/* Key Statistics Strip (100% live from Admin / Supabase projects & NALAM) */}
+          {(() => {
+            const parseNum = (val) => {
+              if (!val) return 0;
+              const num = parseInt(String(val).replace(/[^0-9]/g, ''), 10);
+              return isNaN(num) ? 0 : num;
+            };
+
+            const totalLives = allMilestones.reduce(
+              (sum, m) => sum + parseNum(m.beneficiaries),
+              0
+            );
+
+            const validYears = allMilestones
+              .map((m) => parseInt(m.year, 10))
+              .filter((y) => !isNaN(y) && y >= 2000 && y <= 2100);
+            const activeYears = validYears.length > 0
+              ? Math.max(1, new Date().getFullYear() - Math.min(...validYears) + 1)
+              : 0;
+            const yearsLabel = activeYears === 0
+              ? '0 Years'
+              : `${activeYears}+ ${activeYears === 1 ? 'Year' : 'Years'}`;
+
+            return (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-4 border-t border-forest-800/80">
+                <div className="bg-forest-900/80 p-3.5 rounded-2xl border border-forest-800">
+                  <span className="block text-2xl font-bold font-serif text-gold-400">{allMilestones.length}</span>
+                  <span className="text-[11px] font-semibold text-cream-200/70 uppercase tracking-wider">Documented Milestones</span>
+                </div>
+                <div className="bg-forest-900/80 p-3.5 rounded-2xl border border-forest-800">
+                  <span className="block text-2xl font-bold font-serif text-gold-400">{yearsLabel}</span>
+                  <span className="text-[11px] font-semibold text-cream-200/70 uppercase tracking-wider">Active Community Action</span>
+                </div>
+                <div className="bg-forest-900/80 p-3.5 rounded-2xl border border-forest-800">
+                  <span className="block text-2xl font-bold font-serif text-gold-400">{totalLives.toLocaleString('en-IN')}</span>
+                  <span className="text-[11px] font-semibold text-cream-200/70 uppercase tracking-wider">Lives Touched</span>
+                </div>
+                <div className="bg-forest-900/80 p-3.5 rounded-2xl border border-forest-800">
+                  <span className="block text-2xl font-bold font-serif text-gold-400">100%</span>
+                  <span className="text-[11px] font-semibold text-cream-200/70 uppercase tracking-wider">Verified Grassroots Aid</span>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </section>
 

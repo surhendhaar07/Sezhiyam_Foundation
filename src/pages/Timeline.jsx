@@ -16,8 +16,26 @@ import {
 } from '../data/store';
 
 export default function Timeline({ onNavigateHome, onNavigateAdmin }) {
-  const [projects, setProjects] = useState([]);
-  const [nalamList, setNalamList] = useState([]);
+  const [projects, setProjects] = useState(() => {
+    try {
+      const saved = localStorage.getItem('sezhiyam_admin_projects');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return sortProjectsDescending(parsed);
+      }
+    } catch (e) {}
+    return sortProjectsDescending(DEFAULT_PROJECTS);
+  });
+  const [nalamList, setNalamList] = useState(() => {
+    try {
+      const saved = localStorage.getItem('sezhiyam_admin_nalam');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch (e) {}
+    return DEFAULT_NALAM;
+  });
   const [siteSections, setSiteSections] = useState(() => {
     try {
       const saved = localStorage.getItem('sezhiyam_admin_site_sections');
@@ -53,12 +71,8 @@ export default function Timeline({ onNavigateHome, onNavigateAdmin }) {
           fetchCollection('nalam', DEFAULT_NALAM),
           fetchCollection('site_sections', DEFAULT_SECTIONS)
         ]);
-        if (proj && Array.isArray(proj) && proj.length > 0) setProjects(sortProjectsDescending(proj));
-        else setProjects(sortProjectsDescending(DEFAULT_PROJECTS));
-
-        if (nalam && Array.isArray(nalam) && nalam.length > 0) setNalamList(nalam);
-        else setNalamList(DEFAULT_NALAM);
-
+        if (Array.isArray(proj)) setProjects(sortProjectsDescending(proj));
+        if (Array.isArray(nalam)) setNalamList(nalam);
         if (sections && Array.isArray(sections) && sections.length > 0) setSiteSections(sections);
       } catch (e) {
         setProjects(sortProjectsDescending(DEFAULT_PROJECTS));
@@ -249,13 +263,9 @@ export default function Timeline({ onNavigateHome, onNavigateAdmin }) {
       }
     ];
 
-    baselineMilestones.forEach((item) => {
-      const { year, timestamp } = parseInitiativeDate(item.date);
-      itemsMap.set(item.title.toLowerCase().trim(), { ...item, year, timestamp });
-    });
-
-    // 2. Add dynamic projects from store
-    const currentProjects = projects.length > 0 ? projects : DEFAULT_PROJECTS;
+    // Always reflect the authoritative live Projects & NALAM lists from Admin / Supabase
+    // (no hardcoded baseline milestones so deleted or edited items stay accurately synced).
+    const currentProjects = Array.isArray(projects) ? projects : [];
     currentProjects.forEach((p) => {
       const fullTitle = (p.fullTitle || p.title || 'Community Project').trim();
       const { year, timestamp } = parseInitiativeDate(p.date);
@@ -266,46 +276,64 @@ export default function Timeline({ onNavigateHome, onNavigateAdmin }) {
         } with ₹${p.fundsUsed || 'funded'} relief.`;
       const photos = p.photos && p.photos.length > 0 ? p.photos : (p.cover ? [p.cover] : []);
 
-      itemsMap.set(fullTitle.toLowerCase(), {
+      itemsMap.set(`proj-${fullTitle.toLowerCase()}-${p.date || ''}`, {
         title: fullTitle,
         fullTitle,
         date: p.date || 'Active Initiative',
         duration: p.duration || '1 day',
         category: p.category || 'Field Project',
+        status: p.status || 'Completed',
         location: locText,
         city: p.city || '',
         district: p.district || '',
         beneficiaries: p.beneficiaries || '100',
         fundsReceived: p.fundsReceived || '',
         fundsUsed: p.fundsUsed || '',
-        fundsUtilized: p.fundsUtilized || '',
         desc: p.desc || descText,
         about: p.about || p.desc || descText,
-        img: p.cover || photos[0] || 'projects/pre-new-year-celebration-and-warmth-drive/images/impact-07.jpg',
+        img: p.cover || photos[0] || 'images/logo.png',
         cover: p.cover || photos[0] || '',
         photos,
+        reportPdf: p.reportPdf || null,
+        reportPdfName: p.reportPdfName || '',
         year,
         timestamp: timestamp || new Date(2025, 5, 1).getTime(),
         rawProject: p
       });
     });
 
-    // 3. Add dynamic NALAM editions
-    const currentNalam = nalamList.length > 0 ? nalamList : DEFAULT_NALAM;
+    const currentNalam = Array.isArray(nalamList) ? nalamList : [];
     currentNalam.forEach((n) => {
-      const title = (n.title || 'NALAM Community Welfare').trim();
+      const title = (n.fullTitle || n.title || 'NALAM Community Welfare').trim();
       const { year, timestamp } = parseInitiativeDate(n.date || '18/10/2025');
       const locText = n.location || (n.city ? `${n.city}, ${n.district || 'Tamil Nadu'}` : (n.district || 'Tamil Nadu'));
-      itemsMap.set(title.toLowerCase(), {
-        title: title,
+      const photos = Array.isArray(n.photos) && n.photos.length > 0
+        ? n.photos
+        : (n.img || n.cover ? [n.img || n.cover] : []);
+      itemsMap.set(`nalam-${title.toLowerCase()}-${n.date || ''}`, {
+        title,
+        fullTitle: title,
         date: n.date || '18/10/2025',
+        duration: n.duration || '1 day',
         category: n.badge || 'NALAM Fest',
+        status: n.status || 'Completed',
         location: locText,
+        city: n.city || '',
+        district: n.district || '',
+        beneficiaries: n.beneficiaries || n.screenings || '—',
+        fundsReceived: n.fundsReceived || '',
+        fundsUsed: n.fundsUsed || '',
         desc: n.desc || 'Comprehensive festive welfare initiative distributing essential provisions, clothes, and food.',
-        img: n.img || 'projects/nalam-1-0-diwali-special-welfare-initiative/images/nalam-01.png',
-        photos: n.img ? [n.img] : [],
+        about: n.about || n.desc || '',
+        img: n.cover || n.img || photos[0] || 'images/logo.png',
+        cover: n.cover || n.img || photos[0] || '',
+        photos,
+        reportPdf: n.reportPdf || null,
+        reportPdfName: n.reportPdfName || '',
+        items: Array.isArray(n.items) ? n.items : [],
         year,
-        timestamp: timestamp || new Date(2025, 9, 18).getTime()
+        timestamp: timestamp || new Date(2025, 9, 18).getTime(),
+        rawProject: n
       });
     });
 

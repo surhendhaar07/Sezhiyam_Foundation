@@ -260,31 +260,211 @@ function formatRupeeText(val) {
     return '₹' + num.toLocaleString('en-IN');
 }
 
+function escapeHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function parseProjectDateMs(dateStr) {
+    if (!dateStr) return 0;
+    const str = String(dateStr).trim();
+    const dmy = str.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
+    if (dmy) return new Date(parseInt(dmy[3], 10), parseInt(dmy[2], 10) - 1, parseInt(dmy[1], 10)).getTime();
+    const ymd = str.match(/^(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})$/);
+    if (ymd) return new Date(parseInt(ymd[1], 10), parseInt(ymd[2], 10) - 1, parseInt(ymd[3], 10)).getTime();
+    const parsed = Date.parse(str);
+    return isNaN(parsed) ? 0 : parsed;
+}
+
+function getGalleryFilterKey(rec, isNalam) {
+    if (isNalam) return 'nalam';
+    const cat = String(rec.category || '').toLowerCase();
+    if (cat.includes('educat') || cat.includes('student') || cat.includes('youth') || cat.includes('school')) return 'education';
+    if (cat.includes('food') || cat.includes('relief') || cat.includes('hunger') || cat.includes('meal') || cat.includes('ration')) return 'food';
+    if (cat.includes('med') || cat.includes('health') || cat.includes('camp')) return 'medical';
+    if (cat.includes('env') || cat.includes('tree') || cat.includes('nature') || cat.includes('green')) return 'environment';
+    if (cat.includes('nalam')) return 'nalam';
+    return 'community';
+}
+
+function getCategoryIcon(filterKey) {
+    switch (filterKey) {
+        case 'education': return 'fa-graduation-cap';
+        case 'food': return 'fa-bowl-rice';
+        case 'medical': return 'fa-stethoscope';
+        case 'environment': return 'fa-leaf';
+        case 'nalam': return 'fa-hand-holding-heart';
+        default: return 'fa-hands-holding-child';
+    }
+}
+
+function applyGalleryFilterAndSearch() {
+    const activeBtn = document.querySelector('.gallery-tab-btn.active');
+    const filterValue = (activeBtn ? activeBtn.getAttribute('data-filter') : 'all') || 'all';
+    const searchInput = document.getElementById('impactSearchInput');
+    const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+    const cards = document.querySelectorAll('#galleryGrid .gallery-item-card');
+    cards.forEach((card) => {
+        const categories = (card.getAttribute('data-category') || '').toLowerCase().split(' ');
+        const matchesFilter = filterValue === 'all' || categories.includes(filterValue.toLowerCase());
+        const title = card.querySelector('h3') ? card.querySelector('h3').textContent.toLowerCase() : '';
+        const text = card.textContent ? card.textContent.toLowerCase() : '';
+        const matchesSearch = !query || title.includes(query) || text.includes(query);
+
+        if (matchesFilter && matchesSearch) {
+            card.style.display = 'flex';
+            card.classList.remove('is-hidden');
+        } else {
+            card.style.display = 'none';
+            card.classList.add('is-hidden');
+        }
+    });
+}
+
+function renderDynamicGalleryGrid(projects, nalam) {
+    const grid = document.getElementById('galleryGrid');
+    if (!grid) return;
+
+    const combined = [
+        ...(Array.isArray(projects) ? projects.map((r) => ({ rec: r, isNalam: false })) : []),
+        ...(Array.isArray(nalam) ? nalam.map((r) => ({ rec: r, isNalam: true })) : [])
+    ].sort((a, b) => parseProjectDateMs(b.rec.date) - parseProjectDateMs(a.rec.date));
+
+    const allBtn = document.querySelector('.gallery-tab-btn[data-filter="all"]');
+    if (allBtn) allBtn.textContent = `ALL (${combined.length})`;
+
+    grid.innerHTML = '';
+
+    if (combined.length === 0) {
+        grid.innerHTML = '<div class="col-span-full py-12 text-center text-forest-700/75 text-sm font-semibold bg-white rounded-3xl border border-cream-200">No projects published yet.</div>';
+        return;
+    }
+
+    combined.forEach(({ rec, isNalam }, idx) => {
+        const filterKey = getGalleryFilterKey(rec, isNalam);
+        const categoryLabel = rec.category || (isNalam ? 'NALAM Welfare' : 'Community Care');
+        const title = rec.fullTitle || rec.title || 'Project';
+        const date = rec.date || '—';
+        const yearMatch = String(date).match(/\b(20\d{2})\b/);
+        const year = yearMatch ? yearMatch[1] : '';
+        const location = rec.location || [rec.city, rec.district].filter(Boolean).join(', ') || 'Tamil Nadu';
+        const photos = Array.isArray(rec.photos) && rec.photos.length > 0 ? rec.photos : [];
+        const thumb = rec.cover || rec.img || photos[0] || 'images/logo.png';
+        const rawDesc = String(rec.desc || rec.about || '').trim();
+        const shortDesc = rawDesc.split(/\n\s*\n/)[0] || 'Community impact initiative by Sezhiyam Foundation.';
+        const numLabel = String(idx + 1).padStart(2, '0');
+        const badgeLabel = isNalam ? (rec.badge || `NALAM`) : (year ? `${numLabel} • ${year}` : numLabel);
+        const iconClass = getCategoryIcon(filterKey);
+
+        const card = document.createElement('div');
+        card.className = 'gallery-item-card activity-card group cursor-pointer';
+        card.setAttribute('data-category', filterKey);
+
+        card.innerHTML = `
+            <div class="relative h-56 sm:h-60 overflow-hidden bg-cream-100">
+                <img src="${escapeHtml(thumb)}" alt="${escapeHtml(title)}"
+                    class="gallery-card-img w-full h-full object-cover" loading="lazy"
+                    onerror="this.src='images/logo.png';this.classList.add('object-contain','p-6');">
+                <div class="absolute inset-0 bg-forest-950/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="bg-white/95 backdrop-blur-sm text-forest-950 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">
+                        <i class="fas fa-file-invoice text-gold-600"></i> View Details
+                    </span>
+                </div>
+                <div class="absolute top-3 left-3 z-10">
+                    <span class="ngo-badge-forest bg-white/95 backdrop-blur-sm shadow-sm text-[10px] px-2.5 py-1">
+                        <i class="fas ${iconClass} text-xs"></i> ${escapeHtml(categoryLabel)}
+                    </span>
+                </div>
+                <div class="absolute top-3 right-3 z-10">
+                    <span class="text-[10px] font-bold text-forest-900 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-cream-300 shadow-sm">
+                        <i class="fas fa-calendar mr-1 text-gold-600"></i> ${escapeHtml(date)}
+                    </span>
+                </div>
+            </div>
+            <div class="p-5 sm:p-6 space-y-2.5 flex flex-col justify-between flex-grow bg-white">
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-forest-100 text-forest-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">${escapeHtml(badgeLabel)}</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold font-serif text-forest-950 group-hover:text-forest-700 transition leading-snug">${escapeHtml(title)}</h3>
+                    <p class="text-xs font-semibold text-forest-700 flex items-center gap-1.5">
+                        <i class="fas fa-location-dot text-forest-600 shrink-0"></i>
+                        <span class="truncate">${escapeHtml(location)}</span>
+                    </p>
+                    <p class="text-forest-800/80 text-xs leading-relaxed line-clamp-2 font-normal">${escapeHtml(shortDesc)}</p>
+                </div>
+                <div class="pt-3 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-700 group-hover:text-forest-950">
+                    <span>View Project Details</span>
+                    <i class="fas fa-arrow-right text-gold-600 transition-transform group-hover:translate-x-1"></i>
+                </div>
+            </div>
+        `;
+
+        card.addEventListener('click', () => {
+            openProjectDetailModal({
+                ...rec,
+                fullTitle: title,
+                title: rec.title || title,
+                category: categoryLabel,
+                location,
+                date,
+                desc: rawDesc,
+                cover: thumb,
+                photos: photos.length > 0 ? photos : (thumb ? [thumb] : [])
+            });
+        });
+
+        grid.appendChild(card);
+    });
+
+    applyGalleryFilterAndSearch();
+}
+
 async function loadDynamicProjectRecords() {
-    let projects = [];
-    let nalam = [];
+    let projects = null;
+    let nalam = null;
+
+    // 1. Paint immediately from localStorage cache (zero flash of old deleted items)
     try {
         const storedP = localStorage.getItem('sezhiyam_admin_projects');
-        if (storedP) projects = JSON.parse(storedP);
+        if (storedP) {
+            const parsedP = JSON.parse(storedP);
+            if (Array.isArray(parsedP)) projects = parsedP;
+        }
     } catch (e) {}
     try {
         const storedN = localStorage.getItem('sezhiyam_admin_nalam');
-        if (storedN) nalam = JSON.parse(storedN);
+        if (storedN) {
+            const parsedN = JSON.parse(storedN);
+            if (Array.isArray(parsedN)) nalam = parsedN;
+        }
     } catch (e) {}
 
-    let hasAuthoritativeProjects = false;
-    let hasAuthoritativeNalam = false;
+    if (projects !== null || nalam !== null) {
+        dynamicProjectRecords = [
+            ...(Array.isArray(projects) ? projects : []),
+            ...(Array.isArray(nalam) ? nalam : [])
+        ];
+        renderDynamicGalleryGrid(projects || [], nalam || []);
+    }
 
+    // 2. Always fetch authoritative live copy from Supabase
     try {
         const [pRes, nRes] = await Promise.all([
             fetch('/api/content/projects', { cache: 'no-store' }),
             fetch('/api/content/nalam', { cache: 'no-store' })
         ]);
+        let fetchedAny = false;
         if (pRes.ok) {
             const pJson = await pRes.json();
             if (pJson && Array.isArray(pJson.data)) {
                 projects = pJson.data;
-                hasAuthoritativeProjects = true;
+                fetchedAny = true;
                 try { localStorage.setItem('sezhiyam_admin_projects', JSON.stringify(projects)); } catch (e) {}
             }
         }
@@ -292,80 +472,22 @@ async function loadDynamicProjectRecords() {
             const nJson = await nRes.json();
             if (nJson && Array.isArray(nJson.data)) {
                 nalam = nJson.data;
-                hasAuthoritativeNalam = true;
+                fetchedAny = true;
                 try { localStorage.setItem('sezhiyam_admin_nalam', JSON.stringify(nalam)); } catch (e) {}
             }
         }
-    } catch (e) {}
 
-    dynamicProjectRecords = [
-        ...(Array.isArray(projects) ? projects : []),
-        ...(Array.isArray(nalam) ? nalam : [])
-    ];
-
-    // Sync hardcoded gallery grid cards with authoritative server records (hide deleted items)
-    if (hasAuthoritativeProjects || hasAuthoritativeNalam) {
-        syncGalleryCardsWithRecords(projects, nalam, hasAuthoritativeProjects, hasAuthoritativeNalam);
-    }
-}
-
-function syncGalleryCardsWithRecords(projects, nalam, syncProjects, syncNalam) {
-    const grid = document.getElementById('galleryGrid');
-    if (!grid) return;
-    const cards = Array.from(grid.querySelectorAll('.gallery-item-card'));
-    if (cards.length === 0) return;
-
-    let visibleCount = 0;
-    cards.forEach((card) => {
-        const category = (card.getAttribute('data-category') || '').toLowerCase();
-        const isNalam = category === 'nalam';
-        if ((isNalam && !syncNalam) || (!isNalam && !syncProjects)) {
-            visibleCount++;
-            return;
+        if (fetchedAny || projects === null || nalam === null) {
+            dynamicProjectRecords = [
+                ...(Array.isArray(projects) ? projects : []),
+                ...(Array.isArray(nalam) ? nalam : [])
+            ];
+            renderDynamicGalleryGrid(projects || [], nalam || []);
         }
-
-        const titleEl = card.querySelector('h3');
-        const imgEl = card.querySelector('img');
-        const onclickAttr = card.getAttribute('onclick') || '';
-        const title = titleEl ? titleEl.textContent.trim() : '';
-        const imgSrc = imgEl ? (imgEl.getAttribute('data-original-src') || imgEl.getAttribute('src') || '') : '';
-        const dateMatch = onclickAttr.match(/(\d{2}\/\d{2}\/\d{4})/);
-        const date = dateMatch ? dateMatch[1] : '';
-
-        const targetList = isNalam ? nalam : projects;
-        const normTitle = normalizeProjectKey(title);
-        const imgBase = getFileBaseName(imgSrc);
-        const titleWords = new Set(normTitle.split(' ').filter(w => w.length >= 3));
-
-        const stillExists = Array.isArray(targetList) && targetList.some((rec) => {
-            const recTitle = normalizeProjectKey(rec.fullTitle || rec.title || '');
-            if (recTitle && normTitle && (recTitle === normTitle || recTitle.includes(normTitle) || normTitle.includes(recTitle))) {
-                return true;
-            }
-            const recImgs = [rec.cover, rec.img, ...(Array.isArray(rec.photos) ? rec.photos : [])].filter(Boolean);
-            if (imgBase && recImgs.some(u => getFileBaseName(u) === imgBase)) {
-                return true;
-            }
-            if (date && String(rec.date || '').trim() === date) {
-                const recWords = recTitle.split(' ').filter(w => w.length >= 3);
-                if (recWords.some(w => titleWords.has(w))) return true;
-            }
-            return false;
-        });
-
-        if (stillExists) {
-            card.style.display = '';
-            card.removeAttribute('data-deleted');
-            visibleCount++;
-        } else {
-            card.style.display = 'none';
-            card.setAttribute('data-deleted', 'true');
+    } catch (e) {
+        if (projects === null && nalam === null) {
+            renderDynamicGalleryGrid([], []);
         }
-    });
-
-    const allBtn = document.querySelector('.gallery-tab-btn[data-filter="all"]');
-    if (allBtn) {
-        allBtn.textContent = `ALL (${visibleCount})`;
     }
 }
 
@@ -648,22 +770,10 @@ function initWingTabs() {
 // ================= IMPACT SEARCH & FILTER =================
 function initImpactSearch() {
     const searchInput = document.getElementById('impactSearchInput');
-    const cards = document.querySelectorAll('.activity-card');
-
     if (!searchInput) return;
 
-    searchInput.addEventListener('input', (e) => {
-        const query = e.target.value.toLowerCase().trim();
-        cards.forEach(card => {
-            const title = card.querySelector('h3') ? card.querySelector('h3').textContent.toLowerCase() : '';
-            const loc = card.querySelector('p') ? card.querySelector('p').textContent.toLowerCase() : '';
-            
-            if (title.includes(query) || loc.includes(query)) {
-                card.style.display = '';
-            } else {
-                card.style.display = 'none';
-            }
-        });
+    searchInput.addEventListener('input', () => {
+        applyGalleryFilterAndSearch();
     });
 }
 
@@ -744,33 +854,13 @@ function initPreloader() {
 // ================= GALLERY & IMPACT FILTER TABS =================
 function initGalleryFilters() {
     const filterBtns = document.querySelectorAll('.gallery-tab-btn');
-    const galleryItems = document.querySelectorAll('.gallery-item-card');
-
-    if (!filterBtns.length || !galleryItems.length) return;
+    if (!filterBtns.length) return;
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             filterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-
-            const filterValue = btn.getAttribute('data-filter') || 'all';
-
-            galleryItems.forEach(item => {
-                if (item.getAttribute('data-deleted') === 'true') {
-                    item.style.display = 'none';
-                    item.classList.add('is-hidden');
-                    return;
-                }
-                const categories = (item.getAttribute('data-category') || '').toLowerCase().split(' ');
-                if (filterValue === 'all' || categories.includes(filterValue.toLowerCase())) {
-                    item.style.display = 'flex';
-                    item.classList.remove('is-hidden');
-                } else {
-                    item.style.display = 'none';
-                    item.classList.add('is-hidden');
-                }
-            });
-
+            applyGalleryFilterAndSearch();
             updateImpactPhotoList();
         });
     });

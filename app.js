@@ -284,6 +284,7 @@ function getGalleryFilterKey(rec, isNalam) {
     if (isNalam) return 'nalam';
     const cat = String(rec.category || '').toLowerCase();
     if (cat.includes('educat') || cat.includes('student') || cat.includes('youth') || cat.includes('school')) return 'education';
+    if (cat.includes('women') || cat.includes('empower')) return 'women';
     if (cat.includes('food') || cat.includes('relief') || cat.includes('hunger') || cat.includes('meal') || cat.includes('ration')) return 'food';
     if (cat.includes('med') || cat.includes('health') || cat.includes('camp')) return 'medical';
     if (cat.includes('env') || cat.includes('tree') || cat.includes('nature') || cat.includes('green')) return 'environment';
@@ -294,6 +295,7 @@ function getGalleryFilterKey(rec, isNalam) {
 function getCategoryIcon(filterKey) {
     switch (filterKey) {
         case 'education': return 'fa-graduation-cap';
+        case 'women': return 'fa-venus';
         case 'food': return 'fa-bowl-rice';
         case 'medical': return 'fa-stethoscope';
         case 'environment': return 'fa-leaf';
@@ -853,6 +855,21 @@ function initGalleryFilters() {
     const filterBtns = document.querySelectorAll('.gallery-tab-btn');
     if (!filterBtns.length) return;
 
+    // Auto-apply ?filter=... query param (e.g. when clicking a wing card on Home)
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const requestedFilter = (params.get('filter') || '').toLowerCase().trim();
+        if (requestedFilter) {
+            const matchBtn = Array.from(filterBtns).find(
+                (b) => (b.getAttribute('data-filter') || '').toLowerCase() === requestedFilter
+            );
+            if (matchBtn) {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                matchBtn.classList.add('active');
+            }
+        }
+    } catch (e) {}
+
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             filterBtns.forEach(b => b.classList.remove('active'));
@@ -861,6 +878,8 @@ function initGalleryFilters() {
             updateImpactPhotoList();
         });
     });
+
+    applyGalleryFilterAndSearch();
 }
 
 function initImpactFilters() {

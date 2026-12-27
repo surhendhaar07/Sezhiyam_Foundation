@@ -1464,10 +1464,21 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
             {wingsItems.map((wing, wIdx) => {
               const badgeTheme = iconThemeClasses[wing.iconTheme] || iconThemeClasses.forest;
               const fallbackCode = `WING ${String(wIdx + 1).padStart(2, '0')}`;
+              const wingNameLower = String(wing.name || '').toLowerCase();
+              let filterKey = 'community';
+              if (wingNameLower.includes('educat') || wingNameLower.includes('student') || wingNameLower.includes('youth')) filterKey = 'education';
+              else if (wingNameLower.includes('women') || wingNameLower.includes('empower')) filterKey = 'women';
+              else if (wingNameLower.includes('med') || wingNameLower.includes('health')) filterKey = 'medical';
+              else if (wingNameLower.includes('food') || wingNameLower.includes('relief')) filterKey = 'food';
+              else if (wingNameLower.includes('env') || wingNameLower.includes('nature') || wingNameLower.includes('green')) filterKey = 'environment';
+              else if (wingNameLower.includes('nalam')) filterKey = 'nalam';
+              const targetUrl = `projects.html?filter=${encodeURIComponent(filterKey)}`;
               return (
-                <div
+                <a
                   key={`${wing.code || fallbackCode}-${wIdx}`}
-                  className="wing-card editorial-card p-5 sm:p-6 rounded-2xl bg-white border border-cream-300 flex flex-col justify-between w-[80vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink"
+                  href={targetUrl}
+                  title={`View ${wing.name} projects`}
+                  className="wing-card editorial-card p-5 sm:p-6 rounded-2xl bg-white border border-cream-300 flex flex-col justify-between w-[80vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink cursor-pointer hover:border-forest-500/60 hover:shadow-lg transition group"
                 >
                   <div className="space-y-4">
                     <div
@@ -1507,7 +1518,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                       </span>
                     </div>
                   </div>
-                </div>
+                </a>
               );
             })}
           </div>

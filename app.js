@@ -272,6 +272,9 @@ async function loadDynamicProjectRecords() {
         if (storedN) nalam = JSON.parse(storedN);
     } catch (e) {}
 
+    let hasAuthoritativeProjects = false;
+    let hasAuthoritativeNalam = false;
+
     try {
         const [pRes, nRes] = await Promise.all([
             fetch('/api/content/projects', { cache: 'no-store' }),
@@ -279,11 +282,19 @@ async function loadDynamicProjectRecords() {
         ]);
         if (pRes.ok) {
             const pJson = await pRes.json();
-            if (pJson && Array.isArray(pJson.data) && pJson.data.length > 0) projects = pJson.data;
+            if (pJson && Array.isArray(pJson.data)) {
+                projects = pJson.data;
+                hasAuthoritativeProjects = true;
+                try { localStorage.setItem('sezhiyam_admin_projects', JSON.stringify(projects)); } catch (e) {}
+            }
         }
         if (nRes.ok) {
             const nJson = await nRes.json();
-            if (nJson && Array.isArray(nJson.data) && nJson.data.length > 0) nalam = nJson.data;
+            if (nJson && Array.isArray(nJson.data)) {
+                nalam = nJson.data;
+                hasAuthoritativeNalam = true;
+                try { localStorage.setItem('sezhiyam_admin_nalam', JSON.stringify(nalam)); } catch (e) {}
+            }
         }
     } catch (e) {}
 
@@ -291,6 +302,71 @@ async function loadDynamicProjectRecords() {
         ...(Array.isArray(projects) ? projects : []),
         ...(Array.isArray(nalam) ? nalam : [])
     ];
+
+    // Sync hardcoded gallery grid cards with authoritative server records (hide deleted items)
+    if (hasAuthoritativeProjects || hasAuthoritativeNalam) {
+        syncGalleryCardsWithRecords(projects, nalam, hasAuthoritativeProjects, hasAuthoritativeNalam);
+    }
+}
+
+function syncGalleryCardsWithRecords(projects, nalam, syncProjects, syncNalam) {
+    const grid = document.getElementById('galleryGrid');
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll('.gallery-item-card'));
+    if (cards.length === 0) return;
+
+    let visibleCount = 0;
+    cards.forEach((card) => {
+        const category = (card.getAttribute('data-category') || '').toLowerCase();
+        const isNalam = category === 'nalam';
+        if ((isNalam && !syncNalam) || (!isNalam && !syncProjects)) {
+            visibleCount++;
+            return;
+        }
+
+        const titleEl = card.querySelector('h3');
+        const imgEl = card.querySelector('img');
+        const onclickAttr = card.getAttribute('onclick') || '';
+        const title = titleEl ? titleEl.textContent.trim() : '';
+        const imgSrc = imgEl ? (imgEl.getAttribute('data-original-src') || imgEl.getAttribute('src') || '') : '';
+        const dateMatch = onclickAttr.match(/(\d{2}\/\d{2}\/\d{4})/);
+        const date = dateMatch ? dateMatch[1] : '';
+
+        const targetList = isNalam ? nalam : projects;
+        const normTitle = normalizeProjectKey(title);
+        const imgBase = getFileBaseName(imgSrc);
+        const titleWords = new Set(normTitle.split(' ').filter(w => w.length >= 3));
+
+        const stillExists = Array.isArray(targetList) && targetList.some((rec) => {
+            const recTitle = normalizeProjectKey(rec.fullTitle || rec.title || '');
+            if (recTitle && normTitle && (recTitle === normTitle || recTitle.includes(normTitle) || normTitle.includes(recTitle))) {
+                return true;
+            }
+            const recImgs = [rec.cover, rec.img, ...(Array.isArray(rec.photos) ? rec.photos : [])].filter(Boolean);
+            if (imgBase && recImgs.some(u => getFileBaseName(u) === imgBase)) {
+                return true;
+            }
+            if (date && String(rec.date || '').trim() === date) {
+                const recWords = recTitle.split(' ').filter(w => w.length >= 3);
+                if (recWords.some(w => titleWords.has(w))) return true;
+            }
+            return false;
+        });
+
+        if (stillExists) {
+            card.style.display = '';
+            card.removeAttribute('data-deleted');
+            visibleCount++;
+        } else {
+            card.style.display = 'none';
+            card.setAttribute('data-deleted', 'true');
+        }
+    });
+
+    const allBtn = document.querySelector('.gallery-tab-btn[data-filter="all"]');
+    if (allBtn) {
+        allBtn.textContent = `ALL (${visibleCount})`;
+    }
 }
 
 function findMatchingProjectRecord(title, date, imgSrc) {
@@ -680,6 +756,11 @@ function initGalleryFilters() {
             const filterValue = btn.getAttribute('data-filter') || 'all';
 
             galleryItems.forEach(item => {
+                if (item.getAttribute('data-deleted') === 'true') {
+                    item.style.display = 'none';
+                    item.classList.add('is-hidden');
+                    return;
+                }
                 const categories = (item.getAttribute('data-category') || '').toLowerCase().split(' ');
                 if (filterValue === 'all' || categories.includes(filterValue.toLowerCase())) {
                     item.style.display = 'flex';

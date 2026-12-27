@@ -2017,7 +2017,7 @@ export default function Admin({ onBackToPublic }) {
       const list = projects.filter((_, i) => i !== idx);
       const sorted = sortProjectsDescending(list);
       setProjects(sorted);
-      await saveCollectionData('projects', sorted);
+      const projRes = await saveCollectionData('projects', sorted);
 
       if (deletedItem) {
         const itemTitle = deletedItem.fullTitle || deletedItem.title;
@@ -2028,7 +2028,11 @@ export default function Admin({ onBackToPublic }) {
         setLocations(updatedLocations);
         await saveCollectionData('locations', updatedLocations);
       }
-      triggerToast('Project deleted');
+      if (projRes && projRes.ok === false) {
+        triggerToast(`Deleted locally, but server sync failed: ${projRes.error || 'Try again'}`);
+      } else {
+        triggerToast('Project deleted & synced to all devices');
+      }
       recordAuditLog({
         actionType: 'delete',
         targetCollection: 'projects',
@@ -2206,7 +2210,7 @@ export default function Admin({ onBackToPublic }) {
       const deletedItem = nalamList[idx];
       const list = nalamList.filter((_, i) => i !== idx);
       setNalamList(list);
-      await saveCollectionData('nalam', list);
+      const nalamRes = await saveCollectionData('nalam', list);
 
       if (deletedItem) {
         const itemTitle = deletedItem.title;
@@ -2217,7 +2221,11 @@ export default function Admin({ onBackToPublic }) {
         setLocations(updatedLocations);
         await saveCollectionData('locations', updatedLocations);
       }
-      triggerToast('NALAM Edition removed');
+      if (nalamRes && nalamRes.ok === false) {
+        triggerToast(`Deleted locally, but server sync failed: ${nalamRes.error || 'Try again'}`);
+      } else {
+        triggerToast('NALAM Edition removed & synced to all devices');
+      }
       recordAuditLog({
         actionType: 'delete',
         targetCollection: 'nalam',

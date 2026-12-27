@@ -266,10 +266,10 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
         ]);
         setData((prev) => ({
           ...prev,
-          projects: projects && projects.length ? projects : prev.projects,
-          nalam: nalam && nalam.length ? nalam : prev.nalam,
-          locations: locations && locations.length ? locations : prev.locations,
-          team: team && team.length ? team : prev.team,
+          projects: Array.isArray(projects) ? projects : prev.projects,
+          nalam: Array.isArray(nalam) ? nalam : prev.nalam,
+          locations: Array.isArray(locations) ? locations : prev.locations,
+          team: Array.isArray(team) ? team : prev.team,
           partners: Array.isArray(partners) ? partners : prev.partners,
           news: Array.isArray(news) ? news : prev.news,
         }));
@@ -293,9 +293,9 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
     return isNaN(parsed) ? 0 : parsed;
   };
 
-  const currentProjects = sortProjectsDescending(Array.isArray(data.projects) && data.projects.length > 0 ? data.projects : DEFAULT_PROJECTS);
-  const currentNalam = Array.isArray(data.nalam) && data.nalam.length > 0 ? data.nalam : DEFAULT_NALAM;
-  const currentTeam = Array.isArray(data.team) && data.team.length > 0 ? data.team : DEFAULT_TEAM;
+  const currentProjects = sortProjectsDescending(Array.isArray(data.projects) ? data.projects : DEFAULT_PROJECTS);
+  const currentNalam = Array.isArray(data.nalam) ? data.nalam : DEFAULT_NALAM;
+  const currentTeam = Array.isArray(data.team) ? data.team : DEFAULT_TEAM;
 
   // Auto-advance team carousel slowly ("it should change one by one slowly")
   useEffect(() => {

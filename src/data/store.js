@@ -961,7 +961,8 @@ export async function fetchCollection(key, fallback) {
       if (data && data.data !== undefined && data.data !== null) {
         let resolved = null;
         if (Array.isArray(fallback)) {
-          if (Array.isArray(data.data) && (data.data.length > 0 || fallback.length === 0)) resolved = data.data;
+          // Trust any array from the server (including empty []) so deletions sync across all devices
+          if (Array.isArray(data.data)) resolved = data.data;
         } else if (typeof fallback === 'object') {
           resolved = { ...fallback, ...data.data };
         } else {
@@ -969,9 +970,13 @@ export async function fetchCollection(key, fallback) {
         }
 
         if (resolved !== null) {
-          // Keep localStorage synced with the authoritative server copy
+          // Keep BOTH per-collection localStorage and sezhiyam_store synced with the authoritative server copy
           try {
             localStorage.setItem(`sezhiyam_admin_${key}`, JSON.stringify(resolved));
+            const existing = localStorage.getItem('sezhiyam_store');
+            const fullStore = existing ? JSON.parse(existing) : { ...initialData };
+            fullStore[key] = resolved;
+            localStorage.setItem('sezhiyam_store', JSON.stringify(fullStore));
           } catch (e) {}
           return resolved;
         }
@@ -983,7 +988,7 @@ export async function fetchCollection(key, fallback) {
     const saved = localStorage.getItem(`sezhiyam_admin_${key}`);
     if (saved) {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(fallback) && Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(fallback) && Array.isArray(parsed)) return parsed;
       if (typeof fallback === 'object' && !Array.isArray(fallback)) return { ...fallback, ...parsed };
       return parsed;
     }

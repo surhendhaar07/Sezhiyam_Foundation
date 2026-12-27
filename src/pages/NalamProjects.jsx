@@ -74,7 +74,7 @@ export default function NalamProjects({ onNavigateHome, onNavigateAdmin }) {
       const saved = localStorage.getItem('sezhiyam_admin_nalam');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed)) return parsed;
       }
     } catch (e) {}
     return DEFAULT_NALAM;
@@ -109,7 +109,7 @@ export default function NalamProjects({ onNavigateHome, onNavigateAdmin }) {
           fetchCollection('nalam', DEFAULT_NALAM),
           fetchCollection('site_sections', DEFAULT_SECTIONS)
         ]);
-        if (Array.isArray(nalam) && nalam.length > 0) setNalamList(nalam);
+        if (Array.isArray(nalam)) setNalamList(nalam);
         if (Array.isArray(sections) && sections.length > 0) setSiteSections(sections);
       } catch (e) {}
     };

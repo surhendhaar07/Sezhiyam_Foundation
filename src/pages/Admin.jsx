@@ -5856,6 +5856,7 @@ export default function Admin({ onBackToPublic }) {
                     <option value="Education">Education</option>
                     <option value="Women Empowerment">Women Empowerment</option>
                     <option value="Community Development">Community Development</option>
+                    <option value="Food Relief">Food Relief</option>
                     <option value="Disaster Relief">Disaster Relief</option>
                   </select>
                 </div>

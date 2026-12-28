@@ -34,7 +34,7 @@ function NalamCardSlideshow({ photos = [], cover = '', useCoverOnly = false, tit
 
   if (displayPhotos.length === 0) return null;
 
-  const currentImg = displayPhotos[photoIndex % displayPhotos.length];
+  const activeSlideIdx = photoIndex % displayPhotos.length;
   const handlePrev = (e) => {
     e.stopPropagation();
     setPhotoIndex((prev) => (prev - 1 + displayPhotos.length) % displayPhotos.length);
@@ -46,12 +46,18 @@ function NalamCardSlideshow({ photos = [], cover = '', useCoverOnly = false, tit
 
   return (
     <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-forest-950/60 border border-forest-600/30 shadow-inner group/slide">
-      <img
-        src={currentImg}
-        alt={`${title} photo ${photoIndex + 1}`}
-        className="w-full h-full object-cover object-center transition-transform duration-500 group-hover/slide:scale-105"
-        loading="lazy"
-      />
+      {displayPhotos.map((src, i) => (
+        <img
+          key={`${src}-${i}`}
+          src={src}
+          alt={`${title} photo ${i + 1}`}
+          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out ${
+            i === activeSlideIdx ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none'
+          }`}
+          loading="eager"
+          decoding="async"
+        />
+      ))}
       {!useCoverOnly && displayPhotos.length > 1 && (
         <>
           <button

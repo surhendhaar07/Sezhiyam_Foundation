@@ -82,15 +82,22 @@ function AutoSlideshowImg({ photos = [], cover = '', useCoverOnly = false, alt =
     return () => clearInterval(t);
   }, [useCoverOnly, list.length]);
 
-  const src = list[idx % Math.max(1, list.length)] || cover || 'images/logo.png';
+  const activeIdx = idx % Math.max(1, list.length);
   return (
-    <img
-      key={src}
-      src={src}
-      alt={alt}
-      className={className}
-      loading="lazy"
-    />
+    <div className="relative w-full h-full overflow-hidden">
+      {list.map((src, i) => (
+        <img
+          key={`${src}-${i}`}
+          src={src}
+          alt={alt}
+          className={`${className} absolute inset-0 transition-opacity duration-700 ease-in-out ${
+            i === activeIdx ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none'
+          }`}
+          loading="eager"
+          decoding="async"
+        />
+      ))}
+    </div>
   );
 }
 
@@ -118,7 +125,7 @@ function NalamPhotoSlideshow({ photos = [], cover = '', useCoverOnly = false, ti
 
   if (!count) return null;
 
-  const currentSrc = displayList[photoIndex % count] || displayList[0];
+  const activeSlideIdx = photoIndex % count;
 
   const handlePrev = (e) => {
     e.stopPropagation();
@@ -136,15 +143,20 @@ function NalamPhotoSlideshow({ photos = [], cover = '', useCoverOnly = false, ti
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <img
-        key={currentSrc}
-        src={currentSrc}
-        alt={`${title} photo ${photoIndex + 1}`}
-        className="w-full h-full object-cover object-center transition-opacity duration-700 ease-out"
-        loading="lazy"
-      />
+      {displayList.map((src, i) => (
+        <img
+          key={`${src}-${i}`}
+          src={src}
+          alt={`${title} photo ${i + 1}`}
+          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out ${
+            i === activeSlideIdx ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none'
+          }`}
+          loading="eager"
+          decoding="async"
+        />
+      ))}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent pointer-events-none z-[2]" />
 
       {count > 1 && (
         <>
@@ -1472,7 +1484,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                   alt={dominantStory.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/25 to-transparent flex items-end p-6 sm:p-8">
+                <div className="absolute inset-0 z-[2] bg-gradient-to-t from-forest-950/85 via-forest-950/25 to-transparent flex items-end p-6 sm:p-8">
                   <div className="space-y-2 text-white">
                     <div className="flex items-center gap-2">
                       <span className="ngo-badge-gold text-[10px]">

@@ -100,6 +100,27 @@ function AutoSlideshowImg({ photos = [], cover = '', useCoverOnly = false, alt =
           />
         ))}
       </div>
+      {!useCoverOnly && list.length > 1 && (
+        <div
+          className="absolute bottom-1.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 px-2 py-1 rounded-full bg-black/45 backdrop-blur-xs"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {list.map((_, dotIdx) => (
+            <button
+              key={dotIdx}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIdx(dotIdx);
+              }}
+              aria-label={`Show image ${dotIdx + 1} of ${list.length}`}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                dotIdx === activeIdx ? 'w-3.5 bg-amber-400' : 'w-1.5 bg-white/60 hover:bg-white'
+              }`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

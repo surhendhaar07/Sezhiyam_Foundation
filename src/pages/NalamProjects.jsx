@@ -79,7 +79,26 @@ function NalamCardSlideshow({ photos = [], cover = '', useCoverOnly = false, tit
           >
             <i className="fas fa-chevron-right text-xs"></i>
           </button>
-          <div className="absolute bottom-2.5 right-3 bg-black/60 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+          <div
+            className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-xs z-10"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {displayPhotos.map((_, dotIdx) => (
+              <button
+                key={dotIdx}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setPhotoIndex(dotIdx);
+                }}
+                aria-label={`Show image ${dotIdx + 1} of ${displayPhotos.length}`}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  dotIdx === activeSlideIdx ? 'w-3.5 bg-amber-400' : 'w-1.5 bg-white/55 hover:bg-white'
+                }`}
+              />
+            ))}
+          </div>
+          <div className="absolute bottom-2.5 right-3 bg-black/60 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full z-10">
             {photoIndex + 1} / {displayPhotos.length}
           </div>
         </>

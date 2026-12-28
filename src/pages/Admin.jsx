@@ -3527,6 +3527,36 @@ export default function Admin({ onBackToPublic }) {
                       </div>
                     </div>
 
+                    {/* SOP Document PDF Uploader (same UI as Project Reports) */}
+                    <div className="pt-4 border-t border-gray-100 space-y-2">
+                      <label className="block text-xs font-bold uppercase text-gray-700 tracking-wider">
+                        Standard Operating Procedure (SOP) PDF
+                      </label>
+                      <p className="text-[11px] text-gray-500">
+                        Displayed when visitors click the <strong>Our SOP</strong> button next to Learn More About Us.
+                      </p>
+                      <ProjectReportPdfUploader
+                        projectSlug=""
+                        reportPdf={siteContent.about?.sopPdf || '/documents/Sezhiyam_Foundation_SOP.pdf'}
+                        reportPdfName={siteContent.about?.sopPdfName || 'Sezhiyam_Foundation_SOP.pdf'}
+                        reportPdfSize={siteContent.about?.sopPdfSize || '168 KB'}
+                        reportPdfDate={siteContent.about?.sopPdfDate || '28 Dec 2026'}
+                        onChange={(pdfData) =>
+                          setSiteContent((prev) => ({
+                            ...prev,
+                            about: {
+                              ...prev.about,
+                              sopPdf: pdfData.reportPdf !== undefined ? pdfData.reportPdf : prev.about?.sopPdf,
+                              sopPdfName: pdfData.reportPdfName !== undefined ? pdfData.reportPdfName : prev.about?.sopPdfName,
+                              sopPdfSize: pdfData.reportPdfSize !== undefined ? pdfData.reportPdfSize : prev.about?.sopPdfSize,
+                              sopPdfDate: pdfData.reportPdfDate !== undefined ? pdfData.reportPdfDate : prev.about?.sopPdfDate
+                            }
+                          }))
+                        }
+                        triggerToast={triggerToast}
+                      />
+                    </div>
+
                     <div className="pt-4 border-t border-gray-100 flex justify-end">
                       <button
                         type="button"

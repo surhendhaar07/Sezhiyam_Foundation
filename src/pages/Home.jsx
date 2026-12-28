@@ -241,6 +241,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
   // Modals state
   const [isDonationOpen, setIsDonationOpen] = useState(false);
   const [isVolunteerOpen, setIsVolunteerOpen] = useState(false);
+  const [isSopModalOpen, setIsSopModalOpen] = useState(false);
   const [selectedProjectDetail, setSelectedProjectDetail] = useState(null);
   const [teamIndex, setTeamIndex] = useState(0);
   const [isTeamPaused, setIsTeamPaused] = useState(false);
@@ -1110,14 +1111,26 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
               ))}
             </ul>
 
-            {/* Learn More Button */}
-            <a
-              href={siteContent.about?.ctaLink || "#reach"}
-              className="mt-5 inline-flex items-center gap-2 px-6 py-2.5 bg-forest-800 hover:bg-forest-700 text-white text-sm font-semibold rounded-full transition-colors shadow-md"
-            >
-              <span>{siteContent.about?.ctaText || "Learn More About Us"}</span>
-              <i className="fas fa-arrow-right text-xs"></i>
-            </a>
+            {/* Learn More & Our SOP Buttons */}
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <a
+                href={siteContent.about?.ctaLink || "#reach"}
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-forest-800 hover:bg-forest-700 text-white text-sm font-semibold rounded-full transition-colors shadow-md"
+              >
+                <span>{siteContent.about?.ctaText || "Learn More About Us"}</span>
+                <i className="fas fa-arrow-right text-xs"></i>
+              </a>
+              {(siteContent.about?.sopPdf || '/documents/Sezhiyam_Foundation_SOP.pdf') && (
+                <button
+                  type="button"
+                  onClick={() => setIsSopModalOpen(true)}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-white hover:bg-forest-50 text-forest-900 border border-forest-300 text-sm font-semibold rounded-full transition-colors shadow-sm cursor-pointer"
+                >
+                  <i className="fas fa-file-pdf text-rose-500 text-xs"></i>
+                  <span>Our SOP</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -2459,6 +2472,76 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
         isOpen={isVolunteerOpen}
         onClose={() => setIsVolunteerOpen(false)}
       />
+
+      {/* SOP PDF Viewer Modal (matches Admin PDF preview UI) */}
+      {isSopModalOpen && (() => {
+        const sopUrl = siteContent.about?.sopPdf || '/documents/Sezhiyam_Foundation_SOP.pdf';
+        const sopName = siteContent.about?.sopPdfName || 'Sezhiyam_Foundation_SOP.pdf';
+        return (
+          <div
+            className="fixed inset-0 z-50 bg-[#0A1B14]/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setIsSopModalOpen(false);
+            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Our SOP Document"
+          >
+            <div className="bg-white rounded-3xl max-w-4xl w-full h-[88vh] flex flex-col shadow-2xl overflow-hidden border border-cream-300">
+              <div className="px-4 sm:px-6 py-3.5 bg-white border-b border-gray-200 flex items-center justify-between gap-3 shrink-0">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-100 text-rose-500 flex items-center justify-center shrink-0">
+                    <i className="fas fa-file-pdf text-lg"></i>
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm sm:text-base font-bold text-gray-900 truncate">{sopName}</h3>
+                    <p className="text-[11px] text-emerald-700 font-semibold flex items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                        <i className="fas fa-shield-halved text-[10px]"></i> Official Policy Document
+                      </span>
+                      <span className="hidden sm:inline text-gray-400">• Sezhiyam Foundation</span>
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    href={sopUrl}
+                    download={sopName}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition"
+                  >
+                    <i className="fas fa-download text-[11px]"></i>
+                    <span className="hidden sm:inline">Download</span>
+                  </a>
+                  <a
+                    href={sopUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold transition"
+                  >
+                    <i className="fas fa-arrow-up-right-from-square text-[11px]"></i>
+                    <span className="hidden sm:inline">New Tab</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setIsSopModalOpen(false)}
+                    aria-label="Close SOP modal"
+                    className="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition cursor-pointer"
+                  >
+                    <i className="fas fa-times text-xs"></i>
+                  </button>
+                </div>
+              </div>
+              <div className="flex-1 bg-gray-800 overflow-hidden">
+                <iframe
+                  src={sopUrl}
+                  title={sopName}
+                  className="w-full h-full border-0"
+                />
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* 6. DONATION MODAL */}
       <DonationModal

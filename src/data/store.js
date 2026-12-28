@@ -720,7 +720,11 @@ export const DEFAULT_SITE_CONTENT = {
     mainImage: '/images/uploads/about-volunteers.png',
     accentImage: '/images/uploads/about-moment.jpg',
     ctaText: 'Learn More About Us',
-    ctaLink: '#reach'
+    ctaLink: '#reach',
+    sopPdf: '/documents/Sezhiyam_Foundation_SOP.pdf',
+    sopPdfName: 'Sezhiyam_Foundation_SOP.pdf',
+    sopPdfSize: '168 KB',
+    sopPdfDate: '28 Dec 2026'
   },
   pillars: {
     visionTitle: 'Our Vision',

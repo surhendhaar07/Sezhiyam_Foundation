@@ -124,44 +124,6 @@ function buildLabelRect(cx, cy, dir, labelW, labelH, pinHalf, gap, extraDx = 0, 
   };
 }
 
-function separatePins(rawPins, width, height, minPinDist, minAxisGap) {
-  const pins = rawPins.map((p) => ({ ...p }));
-  const padX = Math.max(18, width * 0.045);
-  const padY = Math.max(18, height * 0.045);
-
-  for (let iter = 0; iter < 50; iter++) {
-    let moved = false;
-    for (let i = 0; i < pins.length; i++) {
-      for (let j = i + 1; j < pins.length; j++) {
-        let dx = pins[j].px - pins[i].px;
-        let dy = pins[j].py - pins[i].py;
-        let dist = Math.hypot(dx, dy);
-        const needAxis = Math.abs(dx) < minAxisGap && Math.abs(dy) < minAxisGap;
-        if (dist < minPinDist || needAxis) {
-          if (dist < 0.01) {
-            // Break exact ties deterministically along diagonal
-            dx = ((i % 2 === 0 ? 1 : -1) * 0.8);
-            dy = ((j % 2 === 0 ? 1 : -1) * 0.6);
-            dist = Math.hypot(dx, dy);
-          }
-          const target = Math.max(minPinDist, needAxis ? minAxisGap * 1.15 : 0);
-          const push = Math.max(1, (target - dist) / 2 + 0.5);
-          const ux = dx / dist;
-          const uy = dy / dist;
-          pins[i].px = clamp(pins[i].px - ux * push, padX, width - padX);
-          pins[i].py = clamp(pins[i].py - uy * push, padY, height - padY);
-          pins[j].px = clamp(pins[j].px + ux * push, padX, width - padX);
-          pins[j].py = clamp(pins[j].py + uy * push, padY, height - padY);
-          moved = true;
-        }
-      }
-    }
-    if (!moved) break;
-  }
-
-  return pins;
-}
-
 function buildCandidates(loc, pin, labelW, labelH, width, height, pinHalf, gap) {
   const preferred = LABEL_DIRECTIONS.includes(loc.labelPos) ? loc.labelPos : 'right';
   const orderedDirs = [preferred, ...LABEL_DIRECTIONS.filter((d) => d !== preferred)];
@@ -275,8 +237,6 @@ export function computeNonOverlappingMapLayout(locations = [], mapWidth = 500, m
   const isMobile = width < 460;
 
   const pinHalf = isMobile ? 12 : 14;
-  const minPinDist = isMobile ? 32 : 38;
-  const minAxisGap = pinHalf * 2 + 6;
   const gap = isMobile ? 6 : 8;
 
   // 1. Keep every pin locked to its exact geographic coordinate on ALL viewports (laptop, tablet, and mobile)

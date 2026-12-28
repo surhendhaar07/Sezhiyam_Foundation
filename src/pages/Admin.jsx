@@ -1898,8 +1898,13 @@ export default function Admin({ onBackToPublic }) {
   const totalBeneficiaries = projects.reduce((acc, p) => acc + parseCleanNumber(p.beneficiaries), 0) +
     nalamList.reduce((acc, n) => acc + parseCleanNumber(n.screenings || n.beneficiaries), 0);
 
-  const totalFunds = projects.reduce((acc, p) => acc + parseCleanNumber(p.fundsUsed), 0);
-  const completedProjects = projects.length;
+  const totalFunds =
+    projects.reduce((acc, p) => acc + parseCleanNumber(p.fundsReceived || p.fundsUsed), 0) +
+    nalamList.reduce((acc, n) => acc + parseCleanNumber(n.fundsReceived || n.fundsUsed), 0);
+  const completedNalamCount = nalamList.filter(
+    (n) => (n.status || '').toLowerCase() === 'completed' || n.status === 'Active' || !n.status
+  ).length;
+  const completedProjects = projects.length + completedNalamCount;
 
   // Generic Save Handlers
   const saveProject = async (e) => {
@@ -2785,7 +2790,7 @@ export default function Admin({ onBackToPublic }) {
                     </div>
                   </div>
                   <div className="text-3xl font-bold text-gray-900">₹{totalFunds.toLocaleString('en-IN')}</div>
-                  <p className="text-xs text-gray-500">{projects.length} funded community initiatives</p>
+                  <p className="text-xs text-gray-500">{projects.length} Projects • {nalamList.length} NALAM Editions</p>
                 </div>
 
                 <div className="bg-white rounded-3xl border border-gray-200/80 p-6 shadow-sm space-y-2">
@@ -2795,8 +2800,8 @@ export default function Admin({ onBackToPublic }) {
                       <i className="fas fa-building text-sm"></i>
                     </div>
                   </div>
-                  <div className="text-3xl font-bold text-gray-900">{projects.length}</div>
-                  <p className="text-xs text-blue-700 font-semibold">{projects.length} Total Initiatives Executed</p>
+                  <div className="text-3xl font-bold text-gray-900">{completedProjects}</div>
+                  <p className="text-xs text-blue-700 font-semibold">{projects.length} Projects • {completedNalamCount} NALAM Editions</p>
                 </div>
 
                 <div className="bg-white rounded-3xl border border-gray-200/80 p-6 shadow-sm space-y-2">

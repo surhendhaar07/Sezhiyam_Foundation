@@ -1787,7 +1787,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
               </div>
 
               {/* Right Column: Member Details */}
-              <div className="md:col-span-7 p-6 sm:p-8 md:p-10 flex flex-col justify-between h-[310px] sm:h-[320px] md:h-full overflow-hidden">
+              <div className="md:col-span-7 p-5 sm:p-8 md:p-10 flex flex-col justify-between gap-4 min-h-[340px] md:h-full md:overflow-hidden">
                 <div className="space-y-3.5 flex-1 flex flex-col justify-start">
                   <div>
                     <span className="inline-block px-3.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider uppercase bg-amber-100/80 text-amber-900 border border-amber-200/80">

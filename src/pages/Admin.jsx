@@ -2005,16 +2005,24 @@ export default function Admin({ onBackToPublic }) {
       });
     }
     const sorted = sortProjectsDescending(list);
-    setProjects(sorted);
-    await saveCollectionData('projects', sorted);
-
-    // Auto-detect & sync location in Tamil Nadu map
     const updatedLocations = autoSyncLocationWithItem(record, 'Project', locations);
+
+    // Instant UI feedback: update state, close modal & show acknowledgement immediately
+    setProjects(sorted);
     setLocations(updatedLocations);
-    await saveCollectionData('locations', updatedLocations);
+    setModalType(null);
     triggerToast(`Project saved & pinned to ${record.district || 'Tamil Nadu'} on map!`);
 
-    setModalType(null);
+    // Persist both collections to Supabase in parallel in the background
+    Promise.all([
+      saveCollectionData('projects', sorted),
+      saveCollectionData('locations', updatedLocations)
+    ]).then(([projRes, locRes]) => {
+      if ((projRes && projRes.ok === false) || (locRes && locRes.ok === false)) {
+        const err = (projRes && projRes.error) || (locRes && locRes.error) || 'Sync failed';
+        triggerToast(`Saved locally, but server sync failed: ${err}`);
+      }
+    });
   };
 
   const deleteProject = async (idx) => {
@@ -2200,16 +2208,24 @@ export default function Admin({ onBackToPublic }) {
         newState: record
       });
     }
-    setNalamList(list);
-    await saveCollectionData('nalam', list);
-
-    // Auto-detect & sync location in Tamil Nadu map
     const updatedLocations = autoSyncLocationWithItem(record, 'NALAM', locations);
-    setLocations(updatedLocations);
-    await saveCollectionData('locations', updatedLocations);
-    triggerToast(`NALAM Fest saved & pinned to ${record.district || 'Tamil Nadu'} on map!`);
 
+    // Instant UI feedback: update state, close modal & show acknowledgement immediately
+    setNalamList(list);
+    setLocations(updatedLocations);
     setModalType(null);
+    triggerToast(`NALAM Edition saved & pinned to ${record.district || 'Tamil Nadu'} on map!`);
+
+    // Persist both collections to Supabase in parallel in the background
+    Promise.all([
+      saveCollectionData('nalam', list),
+      saveCollectionData('locations', updatedLocations)
+    ]).then(([nalamRes, locRes]) => {
+      if ((nalamRes && nalamRes.ok === false) || (locRes && locRes.ok === false)) {
+        const err = (nalamRes && nalamRes.error) || (locRes && locRes.error) || 'Sync failed';
+        triggerToast(`Saved locally, but server sync failed: ${err}`);
+      }
+    });
   };
 
   const deleteNalam = async (idx) => {

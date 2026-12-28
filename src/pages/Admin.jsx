@@ -2811,8 +2811,10 @@ export default function Admin({ onBackToPublic }) {
                       <i className="fas fa-people-carry-box text-sm"></i>
                     </div>
                   </div>
-                  <div className="text-3xl font-bold text-gray-900">{80 + team.length}</div>
-                  <p className="text-xs text-purple-700 font-semibold">80 Field Volunteers • {team.length} Core Members</p>
+                  <div className="text-3xl font-bold text-gray-900">
+                    {parseCleanNumber(siteContent.stats?.metric5?.number) || 80}
+                  </div>
+                  <p className="text-xs text-purple-700 font-semibold">Fixed count (edit in Page Content &amp; Media)</p>
                 </div>
               </div>
 
@@ -3638,7 +3640,7 @@ export default function Admin({ onBackToPublic }) {
 
                     {/* Metric 5 */}
                     <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200 space-y-2">
-                      <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">Metric 05: Active Volunteers</span>
+                      <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">Metric 05: Active Volunteers (Fixed Count)</span>
                       <input
                         type="text"
                         value={siteContent.stats?.metric5?.label || ''}
@@ -3651,8 +3653,30 @@ export default function Admin({ onBackToPublic }) {
                         className="w-full p-2.5 rounded-xl border border-gray-300 text-xs font-bold"
                         placeholder="ACTIVE VOLUNTEERS"
                       />
-                      <p className="text-[11px] text-emerald-700 font-semibold bg-emerald-50 p-2 rounded-lg border border-emerald-200">
-                        ✓ Rounded with "+" (e.g. 80+, 100+) from state network & team leaders.
+                      <div>
+                        <label className="block text-[10px] font-bold text-gray-500 uppercase mb-1">Volunteers Count</label>
+                        <input
+                          type="number"
+                          min="0"
+                          value={String(siteContent.stats?.metric5?.number ?? '').replace(/[^0-9]/g, '')}
+                          onChange={(e) =>
+                            setSiteContent((prev) => ({
+                              ...prev,
+                              stats: {
+                                ...prev.stats,
+                                metric5: {
+                                  ...prev.stats?.metric5,
+                                  number: e.target.value.replace(/[^0-9]/g, '')
+                                }
+                              }
+                            }))
+                          }
+                          className="w-full p-2.5 rounded-xl border border-emerald-400 bg-white text-sm font-bold text-gray-900"
+                          placeholder="e.g. 85"
+                        />
+                      </div>
+                      <p className="text-[11px] text-blue-700 font-semibold bg-blue-50 p-2 rounded-lg border border-blue-200">
+                        Fixed value — will NOT change automatically when team members are added or removed.
                       </p>
                     </div>
                   </div>

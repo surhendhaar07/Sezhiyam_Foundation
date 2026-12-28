@@ -698,7 +698,7 @@ export const DEFAULT_SITE_CONTENT = {
     metric2: { icon: 'fas fa-users', number: '5,000+', label: 'BENEFICIARIES REACHED', autoSync: true },
     metric3: { icon: 'fas fa-indian-rupee-sign', number: '₹2,00,000+', label: 'FUNDS MOBILIZED', autoSync: true },
     metric4: { icon: 'fas fa-building-ngo', number: '20+', label: 'PROJECTS COMPLETED', autoSync: true },
-    metric5: { icon: 'fas fa-people-carry-box', number: '100+', label: 'ACTIVE VOLUNTEERS' }
+    metric5: { icon: 'fas fa-people-carry-box', number: '80', label: 'ACTIVE VOLUNTEERS' }
   },
   about: {
     tag: 'About Us',

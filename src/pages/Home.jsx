@@ -326,7 +326,8 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
   const rawNalamCompleted = currentNalam.filter(n => (n.status || '').toLowerCase() === 'completed' || n.status === 'Active' || !n.status).length;
   const totalCompletedProjects = rawCompletedProjects + rawNalamCompleted;
 
-  const rawVolunteers = 80 + currentTeam.length;
+  // Fixed Active Volunteers count set directly by Admin in Page Content & Media (Metric 05)
+  const fixedVolunteersCount = parseCleanNumber(siteContent.stats?.metric5?.number) || 80;
 
   // Public Site Rounded Calculations with "+" symbol (exact raw numbers stay only in admin overview)
   // 1. Beneficiaries: round to 500's or 1000's with "+" (e.g. 10,200 -> 10,000+)
@@ -353,11 +354,8 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
     return totalCompletedProjects;
   })();
 
-  // 4. Active Volunteers: round off with "+" (e.g. 86 -> 80+, 105 -> 100+)
-  const roundedVolunteers = (() => {
-    if (rawVolunteers <= 0) return 80;
-    return Math.floor(rawVolunteers / 10) * 10;
-  })();
+  // 4. Active Volunteers: fixed admin-configured value (never auto-changes with team size)
+  const roundedVolunteers = fixedVolunteersCount;
 
   // Open Lightbox helper
   const openLightboxWith = (itemOrList, index = 0) => {
@@ -847,10 +845,10 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
               <i className="fas fa-user-group text-xl"></i>
             </div>
             <p className="font-serif font-bold text-forest-950 text-3xl md:text-4xl leading-none">
-              <StatCounter target={roundedVolunteers} suffix="+" />
+              <StatCounter target={roundedVolunteers} />
             </p>
             <p className="mt-2 text-xs uppercase tracking-widest text-forest-700 font-bold leading-snug">
-              Active Volunteers
+              {siteContent.stats?.metric5?.label || "Active Volunteers"}
             </p>
           </div>
         </div>

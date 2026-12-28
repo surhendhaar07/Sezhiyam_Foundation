@@ -342,8 +342,13 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
     return Math.floor(rawBeneficiaries / 100) * 100;
   })();
 
-  // 2. Funds Mobilized: real-time exact total across Projects & NALAM (updates immediately on any add/edit/delete)
-  const roundedFunds = rawFunds > 0 ? rawFunds : 0;
+  // 2. Funds Mobilized: approximate floor value (never rounds up) — e.g. 2,38,550 -> ₹2,30,000+
+  const roundedFunds = (() => {
+    if (rawFunds <= 0) return 0;
+    if (rawFunds >= 10000) return Math.floor(rawFunds / 10000) * 10000;
+    if (rawFunds >= 1000) return Math.floor(rawFunds / 1000) * 1000;
+    return rawFunds;
+  })();
 
   // 3. Projects Completed: round off with "+" (e.g. 6 -> 5+, 23 -> 20+)
   const roundedProjects = (() => {
@@ -354,8 +359,11 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
     return totalCompletedProjects;
   })();
 
-  // 4. Active Volunteers: fixed admin-configured value (never auto-changes with team size)
-  const roundedVolunteers = fixedVolunteersCount;
+  // 4. Active Volunteers: approximate floor value of fixed admin count (never rounds up) — e.g. 61 -> 60+
+  const roundedVolunteers =
+    fixedVolunteersCount >= 10
+      ? Math.floor(fixedVolunteersCount / 10) * 10
+      : fixedVolunteersCount;
 
   // Open Lightbox helper
   const openLightboxWith = (itemOrList, index = 0) => {
@@ -819,7 +827,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
               <i className="fas fa-indian-rupee-sign text-xl"></i>
             </div>
             <p className="font-serif font-bold text-forest-950 text-3xl md:text-4xl leading-none">
-              <StatCounter target={roundedFunds} prefix="₹" />
+              <StatCounter target={roundedFunds} suffix="+" prefix="₹" />
             </p>
             <p className="mt-2 text-xs uppercase tracking-widest text-forest-700 font-bold leading-snug">
               Funds Mobilized
@@ -845,7 +853,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
               <i className="fas fa-user-group text-xl"></i>
             </div>
             <p className="font-serif font-bold text-forest-950 text-3xl md:text-4xl leading-none">
-              <StatCounter target={roundedVolunteers} />
+              <StatCounter target={roundedVolunteers} suffix="+" />
             </p>
             <p className="mt-2 text-xs uppercase tracking-widest text-forest-700 font-bold leading-snug">
               {siteContent.stats?.metric5?.label || "Active Volunteers"}

@@ -1115,7 +1115,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href={siteContent.about?.ctaLink || "#reach"}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-forest-800 hover:bg-forest-700 text-white text-sm font-semibold rounded-full transition-colors shadow-md"
+                className="inline-flex items-center justify-center gap-2 h-10 px-6 bg-forest-800 hover:bg-forest-700 text-white text-sm font-semibold rounded-full transition-colors shadow-md"
               >
                 <span>{siteContent.about?.ctaText || "Learn More About Us"}</span>
                 <i className="fas fa-arrow-right text-xs"></i>
@@ -1124,10 +1124,10 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                 <button
                   type="button"
                   onClick={() => setIsSopModalOpen(true)}
-                  className="group inline-flex items-center gap-2.5 pl-2.5 pr-5 py-2 bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#C59B27] hover:brightness-105 text-[#133024] border border-amber-200/80 text-sm font-bold tracking-wide rounded-full shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer"
+                  className="group inline-flex items-center justify-center gap-2 h-10 pl-2 pr-5 bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#C59B27] hover:brightness-105 text-[#133024] border border-amber-200/80 text-sm font-bold tracking-wide rounded-full shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer"
                 >
-                  <span className="w-7 h-7 rounded-full bg-[#133024] text-[#E5C158] flex items-center justify-center shadow-inner shrink-0 group-hover:scale-105 transition-transform">
-                    <i className="fas fa-file-shield text-[11px]"></i>
+                  <span className="w-6 h-6 rounded-full bg-[#133024] text-[#E5C158] flex items-center justify-center shadow-inner shrink-0 group-hover:scale-105 transition-transform">
+                    <i className="fas fa-file-shield text-[10px]"></i>
                   </span>
                   <span>Our SOP</span>
                   <i className="fas fa-arrow-up-right-from-square text-[10px] opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>

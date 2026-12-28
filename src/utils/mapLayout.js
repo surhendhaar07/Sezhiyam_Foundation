@@ -279,13 +279,13 @@ export function computeNonOverlappingMapLayout(locations = [], mapWidth = 500, m
   const minAxisGap = pinHalf * 2 + 6;
   const gap = isMobile ? 6 : 8;
 
-  // 1. Separate pins if any two coordinates sit closer than minPinDist / overlap box
-  const rawPins = locations.map((loc, idx) => ({
+  // 1. Keep every pin locked to its exact geographic coordinate on ALL viewports (laptop, tablet, and mobile)
+  //    so pins never drift or get pushed outside the Tamil Nadu border.
+  const pins = locations.map((loc, idx) => ({
     idx,
     px: (clamp(Number(loc.left) || 50, 5, 95) / 100) * width,
     py: (clamp(Number(loc.top) || 50, 5, 95) / 100) * height,
   }));
-  const pins = separatePins(rawPins, width, height, minPinDist, minAxisGap);
 
   const pinRects = pins.map((p) => ({
     x1: p.px - pinHalf,

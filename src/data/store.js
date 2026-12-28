@@ -424,8 +424,8 @@ export const DEFAULT_LOCATIONS = [
     status: 'Primary Hub',
     initiativesCount: '7+ Documented Drives',
     localities: 'Mannivakkam, Tambaram, Nungambakkam, Pallavaram Slums, Sanatorium, Chrompet, Sembakkam',
-    left: 87.6,
-    top: 13.0,
+    left: 85.2,
+    top: 13.2,
     labelPos: 'top',
     desc: 'Registered Office, volunteer coordination hub, transit food drives, and slum welfare projects.',
     activities: [
@@ -495,9 +495,9 @@ export const DEFAULT_LOCATIONS = [
     status: 'Field Operations',
     initiativesCount: '2 Documented Initiatives',
     localities: 'Sriperumbudur & Sri Sairam Engineering College',
-    left: 81.3,
-    top: 14.9,
-    labelPos: 'top-left',
+    left: 80.5,
+    top: 15.2,
+    labelPos: 'left',
     desc: 'Pongal welfare drives for 40 families, and youth empowerment conferences.',
     activities: [
       {
@@ -524,9 +524,9 @@ export const DEFAULT_LOCATIONS = [
     status: 'Field Operations',
     initiativesCount: '3 Documented Drives',
     localities: 'Thiruvenkaranai, Thenambakkam Village, Kaliyanoor',
-    left: 76.8,
-    top: 17.1,
-    labelPos: 'bottom-left',
+    left: 75.8,
+    top: 17.4,
+    labelPos: 'left',
     desc: 'Rural education drives, village grocery distributions, and NALAM 1.0 Diwali community fest.',
     activities: [
       {
@@ -560,9 +560,9 @@ export const DEFAULT_LOCATIONS = [
     status: 'Community Outreach',
     initiativesCount: '1 Documented Initiative',
     localities: 'Irular Community at Puligundram',
-    left: 82.1,
-    top: 19.5,
-    labelPos: 'bottom-right',
+    left: 81.2,
+    top: 20.2,
+    labelPos: 'bottom',
     desc: 'Support for tribal and underserved communities with festive food and livelihood tools.',
     activities: [
       {
@@ -604,7 +604,7 @@ export const DEFAULT_LOCATIONS = [
     status: 'Educational Aid',
     initiativesCount: '1 Documented Initiative',
     localities: 'Velankanni (Our Lady of Health Higher Secondary School)',
-    left: 79.4,
+    left: 77.2,
     top: 50.9,
     labelPos: 'left',
     desc: 'School fees, uniform, and higher secondary educational empowerment.',

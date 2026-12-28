@@ -114,9 +114,8 @@ function AutoSlideshowImg({ photos = [], cover = '', useCoverOnly = false, alt =
                 setIdx(dotIdx);
               }}
               aria-label={`Show image ${dotIdx + 1} of ${list.length}`}
-              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                dotIdx === activeIdx ? 'w-3.5 bg-amber-400' : 'w-1.5 bg-white/60 hover:bg-white'
-              }`}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${dotIdx === activeIdx ? 'w-3.5 bg-amber-400' : 'w-1.5 bg-white/60 hover:bg-white'
+                }`}
             />
           ))}
         </div>
@@ -309,7 +308,16 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
   });
 
   // Where We Work Location selection (dynamic from admin)
-  const locationsList = (data.locations && data.locations.length > 0) ? data.locations : DEFAULT_LOCATIONS;
+  // Normalize known coastal regions slightly inland so pins stay strictly inside the TN outline on all viewports
+  const locationsList = ((data.locations && data.locations.length > 0) ? data.locations : DEFAULT_LOCATIONS).map((loc) => {
+    const idKey = String(loc.id || loc.name || '').toLowerCase();
+    if (idKey.includes('chennai')) return { ...loc, left: 85.2, top: 13.2, labelPos: 'top' };
+    if (idKey.includes('sriperumbudur')) return { ...loc, left: 80.5, top: 15.2, labelPos: 'left' };
+    if (idKey.includes('kanchipuram')) return { ...loc, left: 75.8, top: 17.4, labelPos: 'left' };
+    if (idKey.includes('chengalpattu')) return { ...loc, left: 81.2, top: 20.2, labelPos: 'bottom' };
+    if (idKey.includes('nagapattinam')) return { ...loc, left: 77.2, top: 50.9, labelPos: 'left' };
+    return loc;
+  });
   const [selectedLocId, setSelectedLocId] = useState('chennai');
   const mapWrapperRef = useRef(null);
   const [mapSize, setMapSize] = useState({ width: 500, height: 580 });

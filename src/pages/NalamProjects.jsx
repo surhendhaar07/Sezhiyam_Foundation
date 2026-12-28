@@ -13,24 +13,35 @@ import {
   parseProjectDate
 } from '../data/store';
 
-function NalamCardSlideshow({ photos = [], title = 'NALAM Event' }) {
+function NalamCardSlideshow({ photos = [], cover = '', useCoverOnly = false, title = 'NALAM Event' }) {
   const [photoIndex, setPhotoIndex] = useState(0);
-  const validPhotos = photos.filter(Boolean);
+  const validPhotos = (Array.isArray(photos) ? photos : []).filter(Boolean);
+  const displayPhotos = useCoverOnly
+    ? [cover || validPhotos[0]].filter(Boolean)
+    : (validPhotos.length > 0 ? validPhotos : [cover].filter(Boolean));
 
   useEffect(() => {
     setPhotoIndex(0);
-  }, [photos.length]);
+  }, [displayPhotos.length, useCoverOnly, cover]);
 
-  if (validPhotos.length === 0) return null;
+  useEffect(() => {
+    if (useCoverOnly || displayPhotos.length <= 1) return;
+    const timer = setInterval(() => {
+      setPhotoIndex((prev) => (prev + 1) % displayPhotos.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [useCoverOnly, displayPhotos.length]);
 
-  const currentImg = validPhotos[photoIndex % validPhotos.length];
+  if (displayPhotos.length === 0) return null;
+
+  const currentImg = displayPhotos[photoIndex % displayPhotos.length];
   const handlePrev = (e) => {
     e.stopPropagation();
-    setPhotoIndex((prev) => (prev - 1 + validPhotos.length) % validPhotos.length);
+    setPhotoIndex((prev) => (prev - 1 + displayPhotos.length) % displayPhotos.length);
   };
   const handleNext = (e) => {
     e.stopPropagation();
-    setPhotoIndex((prev) => (prev + 1) % validPhotos.length);
+    setPhotoIndex((prev) => (prev + 1) % displayPhotos.length);
   };
 
   return (
@@ -41,7 +52,7 @@ function NalamCardSlideshow({ photos = [], title = 'NALAM Event' }) {
         className="w-full h-full object-cover object-center transition-transform duration-500 group-hover/slide:scale-105"
         loading="lazy"
       />
-      {validPhotos.length > 1 && (
+      {!useCoverOnly && displayPhotos.length > 1 && (
         <>
           <button
             type="button"
@@ -60,7 +71,7 @@ function NalamCardSlideshow({ photos = [], title = 'NALAM Event' }) {
             <i className="fas fa-chevron-right text-xs"></i>
           </button>
           <div className="absolute bottom-2.5 right-3 bg-black/60 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-            {photoIndex + 1} / {validPhotos.length}
+            {photoIndex + 1} / {displayPhotos.length}
           </div>
         </>
       )}
@@ -257,7 +268,12 @@ export default function NalamProjects({ onNavigateHome, onNavigateAdmin }) {
                       </div>
                     </div>
 
-                    <NalamCardSlideshow photos={photosList} title={edition.title} />
+                    <NalamCardSlideshow
+                      photos={photosList}
+                      cover={edition.cover || edition.img}
+                      useCoverOnly={Boolean(edition.useCoverOnly)}
+                      title={edition.title}
+                    />
 
                     {shortDesc && (
                       <p className="text-cream-200/85 text-xs sm:text-sm leading-relaxed line-clamp-3">

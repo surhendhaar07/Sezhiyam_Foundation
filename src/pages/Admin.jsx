@@ -1960,6 +1960,7 @@ export default function Admin({ onBackToPublic }) {
       title: shortTitle,
       fullTitle,
       category: formData.category || 'Health',
+      useCoverOnly: Boolean(formData.useCoverOnly),
       date: formData.date || getTodayFormatted(),
       duration: formData.duration || '1 day',
       beneficiaries: formData.beneficiaries || '',
@@ -2159,8 +2160,9 @@ export default function Admin({ onBackToPublic }) {
       fullTitle,
       category: formData.category || 'Flagship Community Welfare',
       status: formData.status || 'Active',
-      img: imgUrl,
-      cover: coverUrl || imgUrl,
+      img: coverUrl || imgUrl || photosArr[0] || '',
+      cover: coverUrl || imgUrl || photosArr[0] || '',
+      useCoverOnly: Boolean(formData.useCoverOnly),
       date: formData.date || getTodayFormatted(),
       duration: formData.duration || '1 day',
       desc: formData.desc || '',
@@ -6009,6 +6011,18 @@ export default function Admin({ onBackToPublic }) {
                 triggerToast={triggerToast}
               />
 
+              <label className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={Boolean(formData.useCoverOnly)}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, useCoverOnly: e.target.checked }))}
+                  className="w-4 h-4 mt-0.5 accent-emerald-700 cursor-pointer shrink-0"
+                />
+                <span className="text-[11px] leading-snug text-amber-950 font-semibold">
+                  Set as static cover image on Homepage <span className="font-normal text-amber-800">(disables slideshow and shows only the selected cover image)</span>
+                </span>
+              </label>
+
               <ProjectReportPdfUploader
                 projectSlug={(formData.fullTitle || formData.title || '').trim() ? slugifyProjectName(formData.fullTitle || formData.title) : (formData._draftSlug || '')}
                 reportPdf={formData.reportPdf || null}
@@ -6284,13 +6298,38 @@ export default function Admin({ onBackToPublic }) {
                 ></textarea>
               </div>
 
-              <ImageDropzone
-                label="NALAM Image / Cover"
-                value={formData.img || ''}
+              <MultiPhotoGalleryManager
+                photos={Array.isArray(formData.photos) && formData.photos.length > 0 ? formData.photos : (formData.cover || formData.img ? [formData.cover || formData.img] : [])}
+                cover={formData.cover || formData.img || ''}
                 projectSlug={(formData.fullTitle || formData.title || '').trim() ? slugifyProjectName(formData.fullTitle || formData.title) : (formData._draftSlug || '')}
-                onChange={(url) => setFormData((prev) => ({ ...prev, img: url, cover: url }))}
+                onPhotosChange={(newPhotos) => {
+                  setFormData((prev) => {
+                    const prevList = Array.isArray(prev.photos) && prev.photos.length > 0 ? prev.photos : (prev.cover || prev.img ? [prev.cover || prev.img] : []);
+                    const updatedPhotos = typeof newPhotos === 'function' ? newPhotos(prevList) : newPhotos;
+                    const nextCover = prev.cover || prev.img || (updatedPhotos && updatedPhotos[0]) || '';
+                    return {
+                      ...prev,
+                      photos: updatedPhotos,
+                      cover: nextCover,
+                      img: nextCover
+                    };
+                  });
+                }}
+                onCoverChange={(newCover) => setFormData((prev) => ({ ...prev, cover: newCover, img: newCover }))}
                 triggerToast={triggerToast}
               />
+
+              <label className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={Boolean(formData.useCoverOnly)}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, useCoverOnly: e.target.checked }))}
+                  className="w-4 h-4 mt-0.5 accent-emerald-700 cursor-pointer shrink-0"
+                />
+                <span className="text-[11px] leading-snug text-amber-950 font-semibold">
+                  Set as static cover image on Homepage <span className="font-normal text-amber-800">(disables slideshow and shows only the selected cover image)</span>
+                </span>
+              </label>
 
               <ProjectReportPdfUploader
                 projectSlug={(formData.fullTitle || formData.title || '').trim() ? slugifyProjectName(formData.fullTitle || formData.title) : (formData._draftSlug || '')}

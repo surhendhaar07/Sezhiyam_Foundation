@@ -635,6 +635,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
           img: p.cover || photos[0] || 'projects/pre-new-year-celebration-and-warmth-drive/images/impact-07.jpg',
           cover: p.cover || photos[0] || '',
           photos,
+          useCoverOnly: Boolean(p.useCoverOnly),
           badge: `Featured ${p.category || 'Project'}`,
           reportPdf: p.reportPdf || null,
           rawProject: p
@@ -1288,6 +1289,38 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
 
 
 
+  // Reusable continuous slideshow for project cards (disabled when useCoverOnly is checked)
+  const AutoSlideshowImg = ({ photos = [], cover = '', useCoverOnly = false, alt = 'Project photo', className = '' }) => {
+    const valid = (Array.isArray(photos) ? photos : []).filter(Boolean);
+    const list = useCoverOnly
+      ? [cover || valid[0]].filter(Boolean)
+      : (valid.length > 0 ? valid : [cover].filter(Boolean));
+    const [idx, setIdx] = useState(0);
+
+    useEffect(() => {
+      setIdx(0);
+    }, [list.length, useCoverOnly, cover]);
+
+    useEffect(() => {
+      if (useCoverOnly || list.length <= 1) return;
+      const t = setInterval(() => {
+        setIdx((prev) => (prev + 1) % list.length);
+      }, 3000);
+      return () => clearInterval(t);
+    }, [useCoverOnly, list.length]);
+
+    const src = list[idx % Math.max(1, list.length)] || cover || 'images/logo.png';
+    return (
+      <img
+        key={src}
+        src={src}
+        alt={alt}
+        className={className}
+        loading="lazy"
+      />
+    );
+  };
+
   const renderImpactSection = () => (
     <section
       key="impact"
@@ -1328,11 +1361,12 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
               onClick={() => setSelectedProjectDetail(dominantStory)}
             >
               <div className="relative h-64 sm:h-72 overflow-hidden bg-cream-100">
-                <img
-                  src={dominantStory.img}
+                <AutoSlideshowImg
+                  photos={dominantStory.photos}
+                  cover={dominantStory.cover || dominantStory.img}
+                  useCoverOnly={Boolean(dominantStory.useCoverOnly)}
                   alt={dominantStory.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/25 to-transparent flex items-end p-6 sm:p-8">
                   <div className="space-y-2 text-white">
@@ -1379,11 +1413,12 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                 onClick={() => setSelectedProjectDetail(story)}
               >
                 <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-cream-100 shrink-0 relative border border-cream-200">
-                  <img
-                    src={story.img}
+                  <AutoSlideshowImg
+                    photos={story.photos}
+                    cover={story.cover || story.img}
+                    useCoverOnly={Boolean(story.useCoverOnly)}
                     alt={story.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    loading="lazy"
                   />
                 </div>
                 <div className="space-y-1.5 flex-1 min-w-0">
@@ -1688,23 +1723,31 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
     );
   };
 
-  // Photo Slideshow component for NALAM Events
-  const NalamPhotoSlideshow = ({ photos = [], title = 'NALAM Event' }) => {
+  // Photo Slideshow component for NALAM Events (auto-plays unless useCoverOnly is enabled)
+  const NalamPhotoSlideshow = ({ photos = [], cover = '', useCoverOnly = false, title = 'NALAM Event' }) => {
+    const validPhotos = (Array.isArray(photos) ? photos : []).filter(Boolean);
+    const displayList = useCoverOnly
+      ? [cover || validPhotos[0]].filter(Boolean)
+      : (validPhotos.length > 0 ? validPhotos : [cover].filter(Boolean));
     const [photoIndex, setPhotoIndex] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
-    const count = photos.length;
+    const count = displayList.length;
 
     useEffect(() => {
-      if (isPaused || count <= 1) return;
+      setPhotoIndex(0);
+    }, [count, useCoverOnly, cover]);
+
+    useEffect(() => {
+      if (useCoverOnly || isPaused || count <= 1) return;
       const timer = setInterval(() => {
         setPhotoIndex((prev) => (prev + 1) % count);
-      }, 3500);
+      }, 3000);
       return () => clearInterval(timer);
-    }, [isPaused, count]);
+    }, [useCoverOnly, isPaused, count]);
 
     if (!count) return null;
 
-    const currentSrc = photos[photoIndex] || photos[0];
+    const currentSrc = displayList[photoIndex % count] || displayList[0];
 
     const handlePrev = (e) => {
       e.stopPropagation();
@@ -1758,7 +1801,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                 {photoIndex + 1} / {count}
               </span>
               <div className="flex items-center gap-1">
-                {photos.map((_, dotIdx) => (
+                {displayList.map((_, dotIdx) => (
                   <button
                     key={dotIdx}
                     type="button"
@@ -1875,7 +1918,12 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                 >
                   {/* Photo Left */}
                   <div className="sm:w-[48%] shrink-0 flex flex-col justify-center">
-                    <NalamPhotoSlideshow photos={photosList} title={edition.title} />
+                    <NalamPhotoSlideshow
+                      photos={photosList}
+                      cover={edition.cover || edition.img}
+                      useCoverOnly={Boolean(edition.useCoverOnly)}
+                      title={edition.title}
+                    />
                   </div>
 
                   {/* Details Right */}

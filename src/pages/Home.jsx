@@ -1327,7 +1327,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
               className="lg:col-span-7 editorial-card overflow-hidden bg-white border border-cream-300 rounded-3xl shadow-xl flex flex-col justify-between group cursor-pointer"
               onClick={() => setSelectedProjectDetail(dominantStory)}
             >
-              <div className="relative h-72 sm:h-96 overflow-hidden bg-cream-100">
+              <div className="relative h-64 sm:h-72 overflow-hidden bg-cream-100">
                 <img
                   src={dominantStory.img}
                   alt={dominantStory.title}
@@ -1354,8 +1354,8 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 space-y-4 bg-white flex flex-col justify-between flex-grow">
-                <p className="text-forest-800/90 text-sm sm:text-base leading-relaxed font-normal">
+              <div className="p-5 sm:p-6 space-y-4 bg-white flex flex-col justify-between flex-grow">
+                <p className="text-forest-800/90 text-sm sm:text-base leading-relaxed font-normal line-clamp-3">
                   {dominantStory.desc}
                 </p>
                 <div className="pt-4 border-t border-cream-200 flex items-center justify-between text-xs font-bold text-forest-800 group-hover:text-forest-950">

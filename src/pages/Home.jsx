@@ -1785,15 +1785,22 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
   };
 
   const renderNalamSection = () => {
-    // Latest 2 NALAM projects sorted descending (latest appears on the left)
-    const latestTwoNalam = [...currentNalam]
+    // First assign true chronological edition numbers (oldest -> newest: 1.0, 2.0, 3.0...)
+    const chronologicalWithNum = [...currentNalam]
       .map((item, idx) => ({ item, idx, time: parseProjectDate(item.date) }))
       .sort((a, b) => {
-        if (a.time && b.time && a.time !== b.time) return b.time - a.time;
-        return b.idx - a.idx;
+        if (a.time && b.time && a.time !== b.time) return a.time - b.time;
+        return a.idx - b.idx;
       })
-      .slice(0, 2)
-      .map(({ item }) => item);
+      .map((entry, orderIdx) => ({
+        ...entry,
+        editionNum: orderIdx + 1
+      }));
+
+    // Then show only the latest 2 (latest on the left) while preserving each edition's true badge
+    const latestTwoNalam = [...chronologicalWithNum]
+      .reverse()
+      .slice(0, 2);
 
     return (
       <section
@@ -1832,8 +1839,8 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-6 items-stretch">
-            {latestTwoNalam.map((edition, idx) => {
-              const badge = edition.badge || `NALAM ${idx + 1}.0`;
+            {latestTwoNalam.map(({ item: edition, editionNum }) => {
+              const badge = edition.badge || `NALAM ${editionNum}.0`;
               const locationText = edition.location || `${edition.city || ''}${edition.district ? (edition.city ? ', ' : '') + edition.district : ''}`;
               const photosList = Array.isArray(edition.photos) && edition.photos.length > 0
                 ? edition.photos
@@ -1859,7 +1866,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
 
               return (
                 <div
-                  key={idx}
+                  key={edition.id || `${edition.title}-${editionNum}`}
                   className="forest-cinema-card p-4 sm:p-5 rounded-3xl flex flex-col sm:flex-row gap-4 items-stretch group cursor-pointer transition hover:border-gold-400/80 hover:shadow-2xl"
                   onClick={() => setSelectedProjectDetail(nalamProject)}
                 >

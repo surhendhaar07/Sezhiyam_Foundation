@@ -330,16 +330,11 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
   const fixedVolunteersCount = parseCleanNumber(siteContent.stats?.metric5?.number) || 80;
 
   // Public Site Rounded Calculations with "+" symbol (exact raw numbers stay only in admin overview)
-  // 1. Beneficiaries: round to 500's or 1000's with "+" (e.g. 10,200 -> 10,000+)
+  // 1. Beneficiaries: approximate floor value to nearest 100 (never rounds up) — e.g. 1,833 -> 1,800+
   const roundedBeneficiaries = (() => {
-    if (rawBeneficiaries <= 0) return 5000;
-    if (rawBeneficiaries >= 10000) {
-      return Math.floor(rawBeneficiaries / 500) * 500;
-    }
-    if (rawBeneficiaries >= 1000) {
-      return Math.floor(rawBeneficiaries / 500) * 500;
-    }
-    return Math.floor(rawBeneficiaries / 100) * 100;
+    if (rawBeneficiaries <= 0) return 0;
+    if (rawBeneficiaries >= 100) return Math.floor(rawBeneficiaries / 100) * 100;
+    return rawBeneficiaries;
   })();
 
   // 2. Funds Mobilized: approximate floor value (never rounds up) — e.g. 2,38,550 -> ₹2,30,000+

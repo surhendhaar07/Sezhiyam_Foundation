@@ -46,18 +46,21 @@ function NalamCardSlideshow({ photos = [], cover = '', useCoverOnly = false, tit
 
   return (
     <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-forest-950/60 border border-forest-600/30 shadow-inner group/slide">
-      {displayPhotos.map((src, i) => (
-        <img
-          key={`${src}-${i}`}
-          src={src}
-          alt={`${title} photo ${i + 1}`}
-          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out ${
-            i === activeSlideIdx ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none'
-          }`}
-          loading="eager"
-          decoding="async"
-        />
-      ))}
+      <div
+        className="flex w-full h-full transition-transform duration-700 ease-in-out will-change-transform"
+        style={{ transform: `translate3d(-${activeSlideIdx * 100}%, 0, 0)` }}
+      >
+        {displayPhotos.map((src, i) => (
+          <img
+            key={`${src}-${i}`}
+            src={src}
+            alt={`${title} photo ${i + 1}`}
+            className="w-full h-full shrink-0 object-cover object-center"
+            loading="eager"
+            decoding="async"
+          />
+        ))}
+      </div>
       {!useCoverOnly && displayPhotos.length > 1 && (
         <>
           <button

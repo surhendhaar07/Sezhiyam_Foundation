@@ -85,18 +85,21 @@ function AutoSlideshowImg({ photos = [], cover = '', useCoverOnly = false, alt =
   const activeIdx = idx % Math.max(1, list.length);
   return (
     <div className="relative w-full h-full overflow-hidden">
-      {list.map((src, i) => (
-        <img
-          key={`${src}-${i}`}
-          src={src}
-          alt={alt}
-          className={`${className} absolute inset-0 transition-opacity duration-700 ease-in-out ${
-            i === activeIdx ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none'
-          }`}
-          loading="eager"
-          decoding="async"
-        />
-      ))}
+      <div
+        className="flex w-full h-full transition-transform duration-700 ease-in-out will-change-transform"
+        style={{ transform: `translate3d(-${activeIdx * 100}%, 0, 0)` }}
+      >
+        {list.map((src, i) => (
+          <img
+            key={`${src}-${i}`}
+            src={src}
+            alt={alt}
+            className="w-full h-full shrink-0 object-cover object-center"
+            loading="eager"
+            decoding="async"
+          />
+        ))}
+      </div>
     </div>
   );
 }
@@ -143,18 +146,21 @@ function NalamPhotoSlideshow({ photos = [], cover = '', useCoverOnly = false, ti
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {displayList.map((src, i) => (
-        <img
-          key={`${src}-${i}`}
-          src={src}
-          alt={`${title} photo ${i + 1}`}
-          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out ${
-            i === activeSlideIdx ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none'
-          }`}
-          loading="eager"
-          decoding="async"
-        />
-      ))}
+      <div
+        className="flex w-full h-full transition-transform duration-700 ease-in-out will-change-transform"
+        style={{ transform: `translate3d(-${activeSlideIdx * 100}%, 0, 0)` }}
+      >
+        {displayList.map((src, i) => (
+          <img
+            key={`${src}-${i}`}
+            src={src}
+            alt={`${title} photo ${i + 1}`}
+            className="w-full h-full shrink-0 object-cover object-center"
+            loading="eager"
+            decoding="async"
+          />
+        ))}
+      </div>
 
       <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent pointer-events-none z-[2]" />
 

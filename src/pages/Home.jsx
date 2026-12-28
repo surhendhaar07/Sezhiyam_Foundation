@@ -1112,26 +1112,26 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
               ))}
             </ul>
 
-            {/* Learn More & Our SOP Buttons */}
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            {/* Learn More & Our SOP Buttons (side-by-side on mobile too) */}
+            <div className="mt-5 flex flex-nowrap items-center gap-2 sm:gap-3">
               <a
                 href={siteContent.about?.ctaLink || "#reach"}
-                className="inline-flex items-center justify-center gap-2 h-10 px-6 bg-forest-800 hover:bg-forest-700 text-white text-sm font-semibold rounded-full transition-colors shadow-md"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 px-3.5 sm:px-6 bg-forest-800 hover:bg-forest-700 text-white text-xs sm:text-sm font-semibold rounded-full transition-colors shadow-md whitespace-nowrap"
               >
                 <span>{siteContent.about?.ctaText || "Learn More About Us"}</span>
-                <i className="fas fa-arrow-right text-xs"></i>
+                <i className="fas fa-arrow-right text-[10px] sm:text-xs"></i>
               </a>
               {(siteContent.about?.sopPdf || '/documents/Sezhiyam_Foundation_SOP.pdf') && (
                 <button
                   type="button"
                   onClick={() => setIsSopModalOpen(true)}
-                  className="group inline-flex items-center justify-center gap-2 h-10 pl-2 pr-5 bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#C59B27] hover:brightness-105 text-[#133024] border border-amber-200/80 text-sm font-bold tracking-wide rounded-full shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer"
+                  className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 pl-1.5 pr-3 sm:pl-2 sm:pr-5 bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#C59B27] hover:brightness-105 text-[#133024] border border-amber-200/80 text-xs sm:text-sm font-bold tracking-wide rounded-full shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span className="w-6 h-6 rounded-full bg-[#133024] text-[#E5C158] flex items-center justify-center shadow-inner shrink-0 group-hover:scale-105 transition-transform">
                     <i className="fas fa-file-shield text-[10px]"></i>
                   </span>
                   <span>Our SOP</span>
-                  <i className="fas fa-arrow-up-right-from-square text-[10px] opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                  <i className="fas fa-arrow-up-right-from-square text-[9px] sm:text-[10px] opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
                 </button>
               )}
             </div>

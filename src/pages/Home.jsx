@@ -245,6 +245,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
   const [selectedProjectDetail, setSelectedProjectDetail] = useState(null);
   const [teamIndex, setTeamIndex] = useState(0);
   const [isTeamPaused, setIsTeamPaused] = useState(false);
+  const teamTouchStartXRef = useRef(null);
   const [lightboxState, setLightboxState] = useState({
     isOpen: false,
     items: [],
@@ -1748,11 +1749,28 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
             </p>
           </div>
 
-          {/* Featured Slider Card matching screenshot */}
+          {/* Featured Slider Card matching screenshot (supports touch swipe left/right on mobile) */}
           <div
-            className="bg-white rounded-3xl shadow-xl border border-cream-200/90 overflow-hidden max-w-4xl mx-auto w-full transition-all duration-500"
+            className="bg-white rounded-3xl shadow-xl border border-cream-200/90 overflow-hidden max-w-4xl mx-auto w-full transition-all duration-500 touch-pan-y select-none"
             onMouseEnter={() => setIsTeamPaused(true)}
             onMouseLeave={() => setIsTeamPaused(false)}
+            onTouchStart={(e) => {
+              setIsTeamPaused(true);
+              teamTouchStartXRef.current = e.touches && e.touches[0] ? e.touches[0].clientX : null;
+            }}
+            onTouchEnd={(e) => {
+              const startX = teamTouchStartXRef.current;
+              const endX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : null;
+              if (startX !== null && endX !== null) {
+                const diff = startX - endX;
+                if (Math.abs(diff) > 40) {
+                  if (diff > 0) handleNextTeam();
+                  else handlePrevTeam();
+                }
+              }
+              teamTouchStartXRef.current = null;
+              setIsTeamPaused(false);
+            }}
           >
             <div className="grid grid-cols-1 md:grid-cols-12 md:h-[460px]">
               {/* Left Column: Portrait */}
@@ -1855,6 +1873,9 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
 
                     <span className="text-xs sm:text-sm font-bold text-gray-400 font-mono tracking-wider ml-1">
                       {String(teamIndex + 1).padStart(2, '0')} / {String(totalMembers).padStart(2, '0')}
+                    </span>
+                    <span className="md:hidden ml-auto text-[10px] font-bold uppercase tracking-wider text-forest-600/80 flex items-center gap-1">
+                      <i className="fas fa-arrows-left-right text-[10px] text-gold-600"></i> Swipe
                     </span>
                   </div>
 

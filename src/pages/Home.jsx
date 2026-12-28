@@ -2555,11 +2555,22 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                   </button>
                 </div>
               </div>
-              <div className="flex-1 bg-gray-800 overflow-hidden">
+              <div className="flex-1 bg-white md:bg-gray-800 overflow-hidden relative">
+                {/* Desktop: native embedded PDF viewer */}
                 <iframe
                   src={sopUrl}
                   title={sopName}
-                  className="w-full h-full border-0"
+                  className="hidden md:block w-full h-full border-0"
+                />
+                {/* Mobile: Google Docs Viewer so PDF renders inline immediately on Android/iOS/Brave */}
+                <iframe
+                  src={`https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(
+                    /^https?:\/\//i.test(sopUrl)
+                      ? sopUrl
+                      : `${window.location.origin}${sopUrl.startsWith('/') ? '' : '/'}${sopUrl}`
+                  )}`}
+                  title={sopName}
+                  className="block md:hidden w-full h-full border-0 bg-white"
                 />
               </div>
             </div>

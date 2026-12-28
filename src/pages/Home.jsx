@@ -62,6 +62,142 @@ function StatCounter({ target, suffix = '', prefix = '', isYear = false }) {
 
 
 
+// Reusable continuous slideshow for project cards (module scope so Home re-renders never reset it)
+function AutoSlideshowImg({ photos = [], cover = '', useCoverOnly = false, alt = 'Project photo', className = '' }) {
+  const valid = (Array.isArray(photos) ? photos : []).filter(Boolean);
+  const list = useCoverOnly
+    ? [cover || valid[0]].filter(Boolean)
+    : (valid.length > 0 ? valid : [cover].filter(Boolean));
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    setIdx(0);
+  }, [list.length, useCoverOnly, cover]);
+
+  useEffect(() => {
+    if (useCoverOnly || list.length <= 1) return;
+    const t = setInterval(() => {
+      setIdx((prev) => (prev + 1) % list.length);
+    }, 3000);
+    return () => clearInterval(t);
+  }, [useCoverOnly, list.length]);
+
+  const src = list[idx % Math.max(1, list.length)] || cover || 'images/logo.png';
+  return (
+    <img
+      key={src}
+      src={src}
+      alt={alt}
+      className={className}
+      loading="lazy"
+    />
+  );
+}
+
+// Photo Slideshow component for NALAM Events (module scope so Home re-renders never reset it)
+function NalamPhotoSlideshow({ photos = [], cover = '', useCoverOnly = false, title = 'NALAM Event' }) {
+  const validPhotos = (Array.isArray(photos) ? photos : []).filter(Boolean);
+  const displayList = useCoverOnly
+    ? [cover || validPhotos[0]].filter(Boolean)
+    : (validPhotos.length > 0 ? validPhotos : [cover].filter(Boolean));
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const count = displayList.length;
+
+  useEffect(() => {
+    setPhotoIndex(0);
+  }, [count, useCoverOnly, cover]);
+
+  useEffect(() => {
+    if (useCoverOnly || isPaused || count <= 1) return;
+    const timer = setInterval(() => {
+      setPhotoIndex((prev) => (prev + 1) % count);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [useCoverOnly, isPaused, count]);
+
+  if (!count) return null;
+
+  const currentSrc = displayList[photoIndex % count] || displayList[0];
+
+  const handlePrev = (e) => {
+    e.stopPropagation();
+    setPhotoIndex((prev) => (prev - 1 + count) % count);
+  };
+
+  const handleNext = (e) => {
+    e.stopPropagation();
+    setPhotoIndex((prev) => (prev + 1) % count);
+  };
+
+  return (
+    <div
+      className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-forest-950/70 border border-forest-500/30 shadow-inner group/slideshow select-none"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <img
+        key={currentSrc}
+        src={currentSrc}
+        alt={`${title} photo ${photoIndex + 1}`}
+        className="w-full h-full object-cover object-center transition-opacity duration-700 ease-out"
+        loading="lazy"
+      />
+
+      <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent pointer-events-none" />
+
+      {count > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={handlePrev}
+            className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-forest-950/80 hover:bg-forest-900 text-white flex items-center justify-center transition shadow-md opacity-80 hover:opacity-100 hover:scale-105 active:scale-95 cursor-pointer z-10 border border-forest-500/40"
+            aria-label="Previous photo"
+          >
+            <i className="fas fa-chevron-left text-xs"></i>
+          </button>
+          <button
+            type="button"
+            onClick={handleNext}
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-forest-950/80 hover:bg-forest-900 text-white flex items-center justify-center transition shadow-md opacity-80 hover:opacity-100 hover:scale-105 active:scale-95 cursor-pointer z-10 border border-forest-500/40"
+            aria-label="Next photo"
+          >
+            <i className="fas fa-chevron-right text-xs"></i>
+          </button>
+
+          <div className="absolute bottom-3 right-3 flex items-center gap-2 bg-forest-950/85 backdrop-blur-xs px-2.5 py-1 rounded-full border border-forest-500/40 z-10">
+            <span className="text-[10px] font-mono font-bold text-cream-200">
+              {photoIndex + 1} / {count}
+            </span>
+            <div className="flex items-center gap-1">
+              {displayList.map((_, dotIdx) => (
+                <button
+                  key={dotIdx}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setPhotoIndex(dotIdx);
+                  }}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${dotIdx === photoIndex ? 'w-3.5 bg-amber-400' : 'w-1.5 bg-white/40 hover:bg-white/75'
+                    }`}
+                  aria-label={`Go to slide ${dotIdx + 1}`}
+                />
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+
+      <div className="absolute bottom-3 left-3 z-10 pointer-events-none">
+        <span className="text-[11px] font-semibold text-cream-100 bg-forest-950/80 backdrop-blur-xs px-3 py-1 rounded-lg border border-forest-600/40 flex items-center gap-1.5">
+          <i className="fas fa-magnifying-glass-plus text-gold-400"></i>
+          <span>Click to view details</span>
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
   // Modals state
   const [isDonationOpen, setIsDonationOpen] = useState(false);
@@ -1289,38 +1425,6 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
 
 
 
-  // Reusable continuous slideshow for project cards (disabled when useCoverOnly is checked)
-  const AutoSlideshowImg = ({ photos = [], cover = '', useCoverOnly = false, alt = 'Project photo', className = '' }) => {
-    const valid = (Array.isArray(photos) ? photos : []).filter(Boolean);
-    const list = useCoverOnly
-      ? [cover || valid[0]].filter(Boolean)
-      : (valid.length > 0 ? valid : [cover].filter(Boolean));
-    const [idx, setIdx] = useState(0);
-
-    useEffect(() => {
-      setIdx(0);
-    }, [list.length, useCoverOnly, cover]);
-
-    useEffect(() => {
-      if (useCoverOnly || list.length <= 1) return;
-      const t = setInterval(() => {
-        setIdx((prev) => (prev + 1) % list.length);
-      }, 3000);
-      return () => clearInterval(t);
-    }, [useCoverOnly, list.length]);
-
-    const src = list[idx % Math.max(1, list.length)] || cover || 'images/logo.png';
-    return (
-      <img
-        key={src}
-        src={src}
-        alt={alt}
-        className={className}
-        loading="lazy"
-      />
-    );
-  };
-
   const renderImpactSection = () => (
     <section
       key="impact"
@@ -1720,113 +1824,6 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
           </div>
         </div>
       </section>
-    );
-  };
-
-  // Photo Slideshow component for NALAM Events (auto-plays unless useCoverOnly is enabled)
-  const NalamPhotoSlideshow = ({ photos = [], cover = '', useCoverOnly = false, title = 'NALAM Event' }) => {
-    const validPhotos = (Array.isArray(photos) ? photos : []).filter(Boolean);
-    const displayList = useCoverOnly
-      ? [cover || validPhotos[0]].filter(Boolean)
-      : (validPhotos.length > 0 ? validPhotos : [cover].filter(Boolean));
-    const [photoIndex, setPhotoIndex] = useState(0);
-    const [isPaused, setIsPaused] = useState(false);
-    const count = displayList.length;
-
-    useEffect(() => {
-      setPhotoIndex(0);
-    }, [count, useCoverOnly, cover]);
-
-    useEffect(() => {
-      if (useCoverOnly || isPaused || count <= 1) return;
-      const timer = setInterval(() => {
-        setPhotoIndex((prev) => (prev + 1) % count);
-      }, 3000);
-      return () => clearInterval(timer);
-    }, [useCoverOnly, isPaused, count]);
-
-    if (!count) return null;
-
-    const currentSrc = displayList[photoIndex % count] || displayList[0];
-
-    const handlePrev = (e) => {
-      e.stopPropagation();
-      setPhotoIndex((prev) => (prev - 1 + count) % count);
-    };
-
-    const handleNext = (e) => {
-      e.stopPropagation();
-      setPhotoIndex((prev) => (prev + 1) % count);
-    };
-
-    return (
-      <div
-        className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-forest-950/70 border border-forest-500/30 shadow-inner group/slideshow select-none"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
-        <img
-          key={currentSrc}
-          src={currentSrc}
-          alt={`${title} photo ${photoIndex + 1}`}
-          className="w-full h-full object-cover object-center transition-opacity duration-700 ease-out"
-          loading="lazy"
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent pointer-events-none" />
-
-        {/* Prev / Next navigation buttons */}
-        {count > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={handlePrev}
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-forest-950/80 hover:bg-forest-900 text-white flex items-center justify-center transition shadow-md opacity-80 hover:opacity-100 hover:scale-105 active:scale-95 cursor-pointer z-10 border border-forest-500/40"
-              aria-label="Previous photo"
-            >
-              <i className="fas fa-chevron-left text-xs"></i>
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-forest-950/80 hover:bg-forest-900 text-white flex items-center justify-center transition shadow-md opacity-80 hover:opacity-100 hover:scale-105 active:scale-95 cursor-pointer z-10 border border-forest-500/40"
-              aria-label="Next photo"
-            >
-              <i className="fas fa-chevron-right text-xs"></i>
-            </button>
-
-            {/* Slide Indicator & Dots */}
-            <div className="absolute bottom-3 right-3 flex items-center gap-2 bg-forest-950/85 backdrop-blur-xs px-2.5 py-1 rounded-full border border-forest-500/40 z-10">
-              <span className="text-[10px] font-mono font-bold text-cream-200">
-                {photoIndex + 1} / {count}
-              </span>
-              <div className="flex items-center gap-1">
-                {displayList.map((_, dotIdx) => (
-                  <button
-                    key={dotIdx}
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setPhotoIndex(dotIdx);
-                    }}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${dotIdx === photoIndex ? 'w-3.5 bg-amber-400' : 'w-1.5 bg-white/40 hover:bg-white/75'
-                      }`}
-                    aria-label={`Go to slide ${dotIdx + 1}`}
-                  />
-                ))}
-              </div>
-            </div>
-          </>
-        )}
-
-        {/* View full overlay indicator badge on bottom-left */}
-        <div className="absolute bottom-3 left-3 z-10 pointer-events-none">
-          <span className="text-[11px] font-semibold text-cream-100 bg-forest-950/80 backdrop-blur-xs px-3 py-1 rounded-lg border border-forest-600/40 flex items-center gap-1.5">
-            <i className="fas fa-magnifying-glass-plus text-gold-400"></i>
-            <span>Click to view details</span>
-          </span>
-        </div>
-      </div>
     );
   };
 

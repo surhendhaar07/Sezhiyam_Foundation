@@ -1124,10 +1124,13 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                 <button
                   type="button"
                   onClick={() => setIsSopModalOpen(true)}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-white hover:bg-forest-50 text-forest-900 border border-forest-300 text-sm font-semibold rounded-full transition-colors shadow-sm cursor-pointer"
+                  className="group inline-flex items-center gap-2.5 pl-2.5 pr-5 py-2 bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#C59B27] hover:brightness-105 text-[#133024] border border-amber-200/80 text-sm font-bold tracking-wide rounded-full shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer"
                 >
-                  <i className="fas fa-file-pdf text-rose-500 text-xs"></i>
+                  <span className="w-7 h-7 rounded-full bg-[#133024] text-[#E5C158] flex items-center justify-center shadow-inner shrink-0 group-hover:scale-105 transition-transform">
+                    <i className="fas fa-file-shield text-[11px]"></i>
+                  </span>
                   <span>Our SOP</span>
+                  <i className="fas fa-arrow-up-right-from-square text-[10px] opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
                 </button>
               )}
             </div>

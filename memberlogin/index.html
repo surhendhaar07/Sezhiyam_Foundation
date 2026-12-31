@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sezhiyam Foundation | Member Portal</title>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="./members-data.js"></script>
+<style>
+:root{
+  --green:#176b45;
+  --deep:#104b32;
+  --mint:#eaf5ee;
+  --bg:#f5f8f6;
+  --ink:#17231c;
+  --muted:#68776e;
+  --line:#e0e9e3;
+  --red:#b42318;
+  --red-bg:#fff0ee;
+  --amber:#986500;
+  --amber-bg:#fff8e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+button,input,select{font:inherit}
+button,.btn-link{cursor:pointer;border:0;border-radius:9px;padding:10px 15px;background:var(--green);color:#fff;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:background .15s}
+button:hover,.btn-link:hover{background:var(--deep)}
+button:disabled{opacity:.6;cursor:not-allowed}
+button.secondary,.btn-link.secondary{background:#edf4ef;color:var(--deep);border:1px solid var(--line)}
+button.secondary:hover,.btn-link.secondary:hover{background:#dcebe1}
+button.danger{background:var(--red-bg);color:var(--red)}
+button.danger:hover{background:#ffe1dd}
+button.chip{background:#edf4ef;color:var(--deep);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700}
+button.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.call-btn{background:#176b45;color:#fff;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0}
+.call-btn:hover{background:#104b32}
+
+.brandbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;gap:12px;position:sticky;top:0;z-index:20}
+.brand-left{display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.5px}
+.brand{font-weight:800;color:var(--deep);font-size:17px;line-height:1.15}
+.brand small{display:block;font-size:10.5px;letter-spacing:1.4px;color:var(--muted);font-weight:700;margin-top:2px}
+.sync-badge{font-size:11.5px;color:var(--muted);background:var(--mint);border:1px solid var(--line);padding:5px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+
+.wrap{max-width:1160px;margin:28px auto;padding:0 20px}
+.login{max-width:440px;margin:6vh auto;background:#fff;padding:32px;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px #163c2512}
+.login h1{margin:6px 0 4px;font-size:25px;color:var(--ink)}
+.muted{color:var(--muted)}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px;color:#27372d}
+input,select{width:100%;border:1px solid #d5e0d8;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #b5d9c2;border-color:var(--green)}
+.full{width:100%;margin-top:20px;padding:12px 16px}
+.admin-link{display:block;text-align:center;margin:16px auto 0;color:var(--green);font-weight:700;background:none;padding:4px 8px;font-size:14px}
+.admin-link:hover{background:none;color:var(--deep);text-decoration:underline}
+
+.shell{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 68px)}
+aside{background:#fff;border-right:1px solid var(--line);padding:20px 14px}
+.userbox{padding:10px 12px 18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.userbox strong{display:block;font-size:15px;color:var(--deep)}
+.userbox .role-tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--mint);color:var(--deep);text-transform:uppercase;letter-spacing:.5px}
+.navbtn{width:100%;text-align:left;justify-content:flex-start;background:transparent;color:#526258;padding:11px 12px;border-radius:9px;margin:3px 0;font-weight:650;font-size:14px}
+.navbtn:hover,.navbtn.active{background:var(--mint);color:var(--deep)}
+.navbtn.logout{margin-top:22px;color:var(--red)}
+.navbtn.logout:hover{background:var(--red-bg);color:var(--red)}
+
+main{padding:26px 28px 40px;max-width:1200px;width:100%;margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.topline h1{font-size:25px;margin:0;color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat small{color:var(--muted);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.stat strong{display:block;font-size:25px;margin-top:6px;color:var(--deep)}
+.panel{margin-top:16px}
+.panel h2{font-size:17px;margin:0 0 12px;color:var(--deep)}
+
+.profile-header{display:flex;align-items:center;gap:20px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.avatar-lg{width:96px;height:96px;border-radius:16px;object-fit:cover;object-position:top;border:2px solid var(--line);background:var(--mint);flex-shrink:0}
+.avatar-fallback{width:96px;height:96px;border-radius:16px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:32px;flex-shrink:0;border:2px solid var(--line)}
+.avatar-sm{width:40px;height:40px;border-radius:10px;object-fit:cover;object-position:top;border:1px solid var(--line);background:var(--mint);flex-shrink:0}
+.avatar-sm-fb{width:40px;height:40px;border-radius:10px;background:var(--mint);color:var(--deep);display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0;border:1px solid var(--line)}
+.profile-meta h2{margin:0;font-size:22px;color:var(--ink)}
+.profile-meta .id-pill{display:inline-block;background:var(--mint);color:var(--deep);border:1px solid var(--line);padding:3px 10px;border-radius:999px;font-weight:800;font-size:12px;margin-top:6px}
+
+.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.detail{background:#f9fcfa;border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.detail small{display:block;color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.detail strong{display:block;margin-top:3px;overflow-wrap:anywhere;font-size:14.5px;color:var(--ink)}
+
+.notice{background:var(--amber-bg);border:1px solid #f1dfad;color:#765100;padding:13px 15px;border-radius:10px;margin:15px 0;font-weight:600}
+.success{background:#eaf6ee;border:1px solid #cce6d3;color:#145b35;padding:12px 14px;border-radius:10px;margin:12px 0;font-weight:600}
+.error{background:var(--red-bg);border:1px solid #f5c2bd;color:var(--red);padding:12px 14px;border-radius:10px;margin:12px 0;font-weight:600}
+
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.row>*{flex:1;min-width:150px}
+.row>button,.row>.auto{flex:0 0 auto;min-width:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{color:var(--muted);font-weight:700;background:#f8fbf9;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+.member-cell{display:flex;align-items:center;gap:10px}
+.name-call-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.name-call-row:last-child{border-bottom:0}
+.name-call-left{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.name-call-info{min-width:0}
+.name-call-info strong{display:block;font-size:14.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.name-call-info small{display:block;color:var(--muted);font-size:12px}
+.call-list-box{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+
+.pill{font-size:11px;padding:4px 9px;border-radius:20px;font-weight:800;display:inline-block}
+.paid{background:#e7f5eb;color:#176b45}
+.pending{background:#fff4d8;color:#986500}
+.unpaid{background:var(--red-bg);color:var(--red)}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.hidden{display:none!important}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+
+@media(max-width:860px){
+  .shell{grid-template-columns:1fr}
+  aside{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;display:flex;overflow-x:auto;gap:6px;-webkit-overflow-scrolling:touch}
+  aside nav{display:flex;gap:6px;flex-wrap:nowrap}
+  .userbox{display:none}
+  .navbtn{width:auto;white-space:nowrap;margin:0;padding:9px 12px;font-size:13px}
+  .navbtn.logout{margin:0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  main{padding:18px 14px 36px}
+  .details{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+  .brandbar{padding:0 14px}
+  .brand{font-size:15px}
+  .sync-badge{display:none}
+  .grid{grid-template-columns:1fr 1fr;gap:9px}
+  .stat{padding:13px}
+  .stat strong{font-size:20px}
+  .details,.formgrid{grid-template-columns:1fr}
+  .topline{align-items:flex-start;flex-direction:column}
+  .wrap{padding:0 14px}
+  .login{padding:24px 20px;margin:4vh auto}
+  .avatar-lg,.avatar-fallback{width:76px;height:76px;font-size:26px}
+  .profile-meta h2{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brand-left">
+    <div class="logo">SZ</div>
+    <div class="brand">SEZHIYAM FOUNDATION<small>MEMBER SUBSCRIPTION PORTAL</small></div>
+  </div>
+  <span class="sync-badge" id="syncBadge">Syncing…</span>
+</header>
+
+<!-- Member Login -->
+<div id="loginScreen" class="wrap">
+  <section class="login">
+    <div class="muted" style="font-size:13.5px">Welcome back</div>
+    <h1>Member Login</h1>
+    <p class="muted" style="margin:4px 0 8px;font-size:14px">Sign in to view your membership and subscription details.</p>
+    <div id="memberLoginErr" class="error hidden"></div>
+    <label for="loginId">SZF ID / SF ID</label>
+    <input id="loginId" placeholder="e.g. SF24001 or SZF24001" autocomplete="username">
+    <label for="loginDob">Date of Birth</label>
+    <input id="loginDob" type="date" autocomplete="bday">
+    <button class="full" onclick="memberLogin()">Continue as Member</button>
+    <button class="admin-link" onclick="showAdminLogin()">Admin / Supervisor Login</button>
+  </section>
+</div>
+
+<!-- Admin / Supervisor Login -->
+<div id="adminLoginScreen" class="wrap hidden">
+  <section class="login">
+    <div class="muted" style="font-size:13.5px">Authorized access</div>
+    <h1>Admin / Supervisor Login</h1>
+    <p class="muted" style="margin:4px 0 8px;font-size:14px">Sign in to manage members, payments, login logs, and follow-up calls.</p>
+    <div id="adminLoginErr" class="error hidden"></div>
+    <label for="adminEmailLogin">Email ID</label>
+    <input id="adminEmailLogin" type="email" placeholder="sezhiyamfoundation@gmail.com" autocomplete="username">
+    <label for="adminPassLogin">Password</label>
+    <input id="adminPassLogin" type="password" placeholder="Enter password" autocomplete="current-password">
+    <button class="full" onclick="adminLogin()">Sign In</button>
+    <button class="admin-link" onclick="showMemberLogin()">Back to Member Login</button>
+  </section>
+</div>
+
+<!-- Authenticated Shell -->
+<div id="portal" class="hidden">
+  <div class="shell">
+    <aside>
+      <div class="userbox">
+        <strong id="sideName">Member</strong>
+        <span class="role-tag" id="sideRole">Member</span>
+      </div>
+      <nav id="nav"></nav>
+    </aside>
+    <main>
+      <div class="topline">
+        <h1 id="pageTitle">Dashboard</h1>
+        <span class="muted" id="welcome" style="font-weight:600;font-size:13.5px"></span>
+      </div>
+      <div id="content"></div>
+    </main>
+  </div>
+</div>
+
+<script>
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function getCurrentMonthLabel(){
+  const d = new Date();
+  return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+function getMonthOptions(){
+  const d = new Date();
+  const y = d.getFullYear();
+  const list = [];
+  for(const yr of [y - 1, y, y + 1]){
+    for(const m of MONTHS) list.push(`${m} ${yr}`);
+  }
+  return list;
+}
+const CURRENT_MONTH = getCurrentMonthLabel();
+
+const DEFAULT_ADMINS = [
+  { email: 'sezhiyamfoundation@gmail.com', password: 'Sezhiyam@2026', role: 'Admin', id: 'SF-ADMIN-01', name: 'Primary Admin' },
+  { email: 'supervisor@sezhiyam.org', password: 'Supervisor@2026', role: 'Supervisor', id: 'SF-SUP-01', name: 'Payment Supervisor' }
+];
+
+const SEED_MEMBERS = Array.isArray(window.SZF_SEED_MEMBERS) ? window.SZF_SEED_MEMBERS : [];
+
+function safeParse(key, fallback){
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function mergeMembers(seed, remote){
+  const map = new Map();
+  for(const m of seed){
+    if(m && m.id) map.set(normalizeId(m.id), { ...m, id: normalizeId(m.id) });
+  }
+  if(Array.isArray(remote)){
+    for(const m of remote){
+      if(m && m.id){
+        const id = normalizeId(m.id);
+        map.set(id, { ...(map.get(id) || {}), ...m, id });
+      }
+    }
+  }
+  return Array.from(map.values()).sort((a,b)=>a.id.localeCompare(b.id));
+}
+
+function normalizeId(raw){
+  return String(raw || '').toUpperCase().replace(/\s+/g,'').replace(/^SZF/, 'SF');
+}
+
+function initials(name){
+  return String(name || 'M').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase() || 'M';
+}
+
+function esc(str){
+  return String(str ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+function formatDateDisplay(iso){
+  if(!iso) return '—';
+  const parts = String(iso).split('-');
+  if(parts.length === 3) return `${parts[2]}-${parts[1]}-${parts[0]}`;
+  return iso;
+}
+
+function avatarHtml(m, large=false){
+  const fbClass = large ? 'avatar-fallback' : 'avatar-sm-fb';
+  const imgClass = large ? 'avatar-lg' : 'avatar-sm';
+  const init = esc(initials(m.name));
+  if(!m.photo){
+    return `<div class="${fbClass}">${init}</div>`;
+  }
+  return `<img class="${imgClass}" src="${esc(m.photo)}" alt="${esc(m.name)}" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;${fbClass}&quot;>${init}</div>'">`;
+}
+
+function cleanPhone(phone){
+  const digits = String(phone || '').replace(/\D/g,'');
+  if(digits.length === 10) return digits;
+  if(digits.length > 10 && digits.startsWith('91')) return digits.slice(-10);
+  return digits;
+}
+
+function telHref(phone){
+  const p = cleanPhone(phone);
+  return p ? `tel:+91${p}` : '#';
+}
+
+function detectDevice(){
+  const ua = navigator.userAgent || '';
+  if(/android/i.test(ua)) return 'Android';
+  if(/iphone|ipad|ipod/i.test(ua)) return 'iOS';
+  if(/windows/i.test(ua)) return 'Windows';
+  if(/macintosh|mac os/i.test(ua)) return 'Mac';
+  return 'Browser';
+}
+
+// App State
+let members = mergeMembers(SEED_MEMBERS, safeParse('szf_portal_members', []));
+let payments = safeParse('szf_portal_payments', []);
+let loginLogs = safeParse('szf_portal_login_logs', []);
+let admins = (() => {
+  const saved = safeParse('szf_portal_admins', null);
+  return Array.isArray(saved) && saved.length ? saved : DEFAULT_ADMINS;
+})();
+
+let current = null;
+let mode = 'member'; // 'member' | 'admin' | 'supervisor'
+let page = 'Dashboard';
+let paymentMonthFilter = CURRENT_MONTH;
+let paymentStatusFilter = 'All';
+let paymentSearch = '';
+let unpaidMonthFilter = CURRENT_MONTH;
+let unpaidSearch = '';
+let memberSearch = '';
+let logSearch = '';
+let razorpayKeyId = '';
+let isPaying = false;
+
+const $ = id => document.getElementById(id);
+
+function setSyncStatus(text){
+  const el = $('syncBadge');
+  if(el) el.textContent = text;
+}
+
+function saveLocal(){
+  try {
+    localStorage.setItem('szf_portal_members', JSON.stringify(members));
+    localStorage.setItem('szf_portal_payments', JSON.stringify(payments));
+    localStorage.setItem('szf_portal_login_logs', JSON.stringify(loginLogs));
+    localStorage.setItem('szf_portal_admins', JSON.stringify(admins));
+  } catch {}
+}
+
+async function apiGetCollection(key){
+  try {
+    const res = await fetch(`/api/content/${encodeURIComponent(key)}`, { cache: 'no-store' });
+    if(!res.ok) return null;
+    const json = await res.json();
+    return Array.isArray(json.data) ? json.data : null;
+  } catch {
+    return null;
+  }
+}
+
+async function apiSaveCollection(key, data){
+  saveLocal();
+  try {
+    const res = await fetch(`/api/content/${encodeURIComponent(key)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ data })
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function syncFromServer(){
+  setSyncStatus('Syncing…');
+  try {
+    const [rMembers, rPayments, rLogs, rAdmins, cfg] = await Promise.all([
+      apiGetCollection('portal_members'),
+      apiGetCollection('portal_payments'),
+      apiGetCollection('portal_login_logs'),
+      apiGetCollection('portal_admins'),
+      fetch('/api/config', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+    if(rMembers && rMembers.length) members = mergeMembers(SEED_MEMBERS, rMembers);
+    if(rPayments) payments = rPayments;
+    if(rLogs) loginLogs = rLogs;
+    if(rAdmins && rAdmins.length) admins = rAdmins;
+    if(cfg && cfg.razorpayKeyId) razorpayKeyId = cfg.razorpayKeyId;
+    saveLocal();
+    setSyncStatus('Synced ✓');
+    if(current) render();
+  } catch {
+    setSyncStatus('Local cache');
+  }
+}
+
+// Navigation / Auth Screens
+function showError(id, msg){
+  const el = $(id);
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+function hideError(id){
+  const el = $(id);
+  if(el) el.classList.add('hidden');
+}
+
+function showMemberLogin(){
+  hideError('memberLoginErr');
+  $('loginScreen').classList.remove('hidden');
+  $('adminLoginScreen').classList.add('hidden');
+  $('portal').classList.add('hidden');
+}
+function showAdminLogin(){
+  hideError('adminLoginErr');
+  $('loginScreen').classList.add('hidden');
+  $('adminLoginScreen').classList.remove('hidden');
+  $('portal').classList.add('hidden');
+}
+
+function memberLogin(){
+  hideError('memberLoginErr');
+  const idInput = normalizeId($('loginId').value);
+  const dobInput = $('loginDob').value;
+  if(!idInput || !dobInput){
+    showError('memberLoginErr', 'Please enter your SF ID / SZF ID and Date of Birth.');
+    return;
+  }
+  const m = members.find(x => normalizeId(x.id) === idInput);
+  if(!m || m.dob !== dobInput){
+    showError('memberLoginErr', 'SF ID / SZF ID or Date of Birth is incorrect.');
+    return;
+  }
+  current = m;
+  mode = 'member';
+
+  // Record member login activity in Supabase
+  const logEntry = {
+    id: 'LOG' + Date.now(),
+    memberId: m.id,
+    name: m.name,
+    role: m.role || 'Member',
+    timestamp: new Date().toISOString(),
+    formattedTime: new Date().toLocaleString('en-IN'),
+    device: detectDevice()
+  };
+  loginLogs.unshift(logEntry);
+  if(loginLogs.length > 1000) loginLogs = loginLogs.slice(0, 1000);
+  apiSaveCollection('portal_login_logs', loginLogs);
+
+  openPortal('Dashboard');
+}
+
+function adminLogin(){
+  hideError('adminLoginErr');
+  const email = $('adminEmailLogin').value.trim().toLowerCase();
+  const pass = $('adminPassLogin').value;
+  const a = admins.find(x => x.email.toLowerCase() === email && x.password === pass);
+  if(!a){
+    showError('adminLoginErr', 'Invalid email or password.');
+    return;
+  }
+  current = a;
+  mode = String(a.role || '').toLowerCase() === 'supervisor' ? 'supervisor' : 'admin';
+  openPortal(mode === 'supervisor' ? 'Not Paid' : 'Dashboard');
+}
+
+function openPortal(p){
+  page = p;
+  $('loginScreen').classList.add('hidden');
+  $('adminLoginScreen').classList.add('hidden');
+  $('portal').classList.remove('hidden');
+  $('sideName').textContent = mode === 'member' ? current.name : (current.name || current.email);
+  $('sideRole').textContent = mode === 'member' ? (current.role || 'Member') : current.role;
+  $('welcome').textContent = mode === 'member' ? `${current.id} · ${CURRENT_MONTH}` : `${current.email}`;
+  render();
+}
+
+function navigate(p){
+  if(p === 'Logout'){
+    current = null;
+    showMemberLogin();
+    return;
+  }
+  page = p;
+  render();
+}
+
+function getPaidMemberIdsForMonth(month){
+  const set = new Set();
+  for(const p of payments){
+    const pid = normalizeId(p.memberId || p.member);
+    if(p.status === 'Paid' && p.month === month && pid){
+      set.add(pid);
+    }
+  }
+  return set;
+}
+
+function render(){
+  let items;
+  if(mode === 'member'){
+    items = ['Dashboard','Payment','History','My Receipts','Logout'];
+  } else if(mode === 'supervisor'){
+    items = ['Dashboard','Not Paid','Payments','Logout'];
+  } else {
+    items = ['Dashboard','Not Paid','Payments','Login Activity','Members','Settings','Logout'];
+  }
+  const icons = {
+    Dashboard:'▦',
+    Payment:'₹',
+    History:'◷',
+    'My Receipts':'▤',
+    'Not Paid':'☎',
+    Payments:'⇄',
+    'Login Activity':'◎',
+    Members:'♙',
+    Settings:'⚙',
+    Logout:'↪'
+  };
+  $('nav').innerHTML = items.map(x =>
+    `<button class="navbtn ${page===x?'active':''} ${x==='Logout'?'logout':''}" onclick="navigate('${x}')">${icons[x]||'•'} &nbsp;${x}</button>`
+  ).join('');
+  $('pageTitle').textContent = page === 'Not Paid' ? 'Not Paid · Call List' : page;
+  if(mode === 'member'){
+    $('content').innerHTML = memberPage();
+  } else {
+    $('content').innerHTML = staffPage();
+  }
+}
+
+// ==================== MEMBER VIEW ====================
+function memberPage(){
+  const myId = normalizeId(current.id);
+  const mine = payments.filter(p => normalizeId(p.memberId || p.member) === myId);
+  const paidThisMonth = mine.some(p => p.month === CURRENT_MONTH && p.status === 'Paid');
+
+  if(page === 'Dashboard'){
+    // Strictly EXCLUDE College/office Name, Timestamp, Address (home)
+    const fields = [
+      ['Full Name', current.name],
+      ['SF ID', current.id],
+      ['Date of Birth', formatDateDisplay(current.dob)],
+      ['Gender', current.gender],
+      ['Mobile Number', current.mobile],
+      ['Blood Group', current.blood],
+      ['Email', current.email],
+      ['District', current.district],
+      ['Role', current.role],
+      ['Membership Status', current.status || 'Active']
+    ];
+    return `
+      <div class="panel" style="margin-top:0">
+        <div class="profile-header">
+          ${avatarHtml(current, true)}
+          <div class="profile-meta">
+            <h2>${esc(current.name)}</h2>
+            <span class="id-pill">${esc(current.id)}</span>
+            <span class="pill ${paidThisMonth?'paid':'unpaid'}" style="margin-left:6px">${CURRENT_MONTH}: ${paidThisMonth?'Paid':'Not Paid'}</span>
+          </div>
+        </div>
+        <h2 style="margin-top:0">Membership Details</h2>
+        <div class="details">
+          ${fields.map(([k,v]) => `<div class="detail"><small>${esc(k)}</small><strong>${esc(v || '—')}</strong></div>`).join('')}
+        </div>
+      </div>
+      <div class="${paidThisMonth?'success':'notice'}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <span>${paidThisMonth
+          ? `Your monthly subscription for ${CURRENT_MONTH} is paid. Thank you!`
+          : `Your monthly subscription for ${CURRENT_MONTH} is pending.`}</span>
+        ${paidThisMonth ? '' : `<button onclick="navigate('Payment')">Pay ₹50 Now</button>`}
+      </div>
+      <div class="grid">
+        <div class="stat"><small>Minimum Monthly</small><strong>₹50</strong></div>
+        <div class="stat"><small>Payments Recorded</small><strong>${mine.filter(p=>p.status==='Paid').length}</strong></div>
+        <div class="stat"><small>Total Contributed</small><strong>₹${mine.filter(p=>p.status==='Paid').reduce((a,b)=>a+Number(b.amount||0),0).toLocaleString('en-IN')}</strong></div>
+        <div class="stat"><small>Current Month</small><strong>${paidThisMonth?'Paid':'Due'}</strong></div>
+      </div>
+    `;
+  }
+
+  if(page === 'Payment'){
+    const monthOpts = getMonthOptions();
+    return `
+      <div class="panel" style="margin-top:0">
+        <h2>Pay Monthly Membership Subscription</h2>
+        <p class="muted" style="margin-top:0">Minimum amount is <b>₹50</b> (default). You may enter any custom amount with <b>no maximum limit</b>. Payments are processed securely via Razorpay (UPI, Cards, Net Banking).</p>
+        <div class="formgrid">
+          <div>
+            <label for="payMonth">Subscription Month</label>
+            <select id="payMonth">
+              ${monthOpts.map(m => `<option value="${esc(m)}" ${m===CURRENT_MONTH?'selected':''}>${esc(m)}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label for="payAmount">Amount (₹) — Minimum ₹50</label>
+            <input id="payAmount" type="number" min="50" step="1" value="50" oninput="syncAmountChips(this.value)">
+          </div>
+        </div>
+        <div class="chips">
+          ${[50,100,200,500,1000].map(a => `<button type="button" class="chip ${a===50?'active':''}" data-amt="${a}" onclick="pickAmount(${a})">₹${a}</button>`).join('')}
+        </div>
+        <p class="hint">Minimum: ₹50 · Default: ₹50 · Maximum: No limit</p>
+        <button id="payNowBtn" style="margin-top:12px" onclick="startRazorpayPayment()">Pay Securely via Razorpay</button>
+        <div id="payMessage"></div>
+      </div>
+      <div class="panel">
+        <h2>Recent Payments</h2>
+        ${paymentTable(mine.slice(0, 5), false)}
+      </div>
+    `;
+  }
+
+  if(page === 'History'){
+    return `<div class="panel" style="margin-top:0"><h2>Payment History (${mine.length})</h2>${paymentTable(mine, false)}</div>`;
+  }
+
+  if(page === 'My Receipts'){
+    return `
+      <div class="panel" style="margin-top:0">
+        <h2>Download Payment Statement</h2>
+        <div class="row">
+          <div><label for="fromDate">From date</label><input type="date" id="fromDate"></div>
+          <div><label for="toDate">To date</label><input type="date" id="toDate"></div>
+          <button class="auto" onclick="downloadMemberStatement()">Download CSV</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Individual Receipts</h2>
+        ${mine.length ? `
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Transaction ID</th><th>Month</th><th>Amount</th><th>Date</th><th>Status</th><th>Receipt</th></tr></thead>
+              <tbody>
+                ${mine.map(p => `<tr>
+                  <td class="mono">${esc(p.transactionId || p.id)}</td>
+                  <td>${esc(p.month)}</td>
+                  <td><b>₹${Number(p.amount||0).toLocaleString('en-IN')}</b></td>
+                  <td>${esc(p.date || p.formattedDate || '—')}</td>
+                  <td>${statusPill(p.status)}</td>
+                  <td><button class="secondary" style="padding:6px 12px;font-size:12px" onclick="printReceipt('${esc(p.id)}')">View / Print</button></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>` : '<div class="empty">No payment records yet.</div>'}
+      </div>
+    `;
+  }
+  return '';
+}
+
+function pickAmount(val){
+  const input = $('payAmount');
+  if(input) input.value = val;
+  syncAmountChips(val);
+}
+function syncAmountChips(val){
+  const n = Number(val);
+  document.querySelectorAll('.chip[data-amt]').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.amt) === n);
+  });
+}
+
+async function startRazorpayPayment(){
+  if(isPaying) return;
+  const msgEl = $('payMessage');
+  const btn = $('payNowBtn');
+  const amount = Math.floor(Number($('payAmount')?.value || 0));
+  const month = $('payMonth')?.value || CURRENT_MONTH;
+
+  if(!Number.isFinite(amount) || amount < 50){
+    msgEl.innerHTML = '<div class="error">Minimum subscription amount is ₹50.</div>';
+    return;
+  }
+
+  if(!window.Razorpay){
+    msgEl.innerHTML = '<div class="error">Razorpay Checkout failed to load. Please refresh the page and try again.</div>';
+    return;
+  }
+
+  isPaying = true;
+  btn.disabled = true;
+  btn.textContent = 'Opening Razorpay…';
+  msgEl.innerHTML = '';
+
+  try {
+    const orderRes = await fetch('/api/razorpay-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        amount,
+        cause: `Monthly Membership (${month})`,
+        name: current.name,
+        email: current.email,
+        phone: current.mobile,
+        memberId: current.id,
+        subscriptionMonth: month
+      })
+    });
+    const orderData = await orderRes.json();
+    if(!orderRes.ok || !orderData.orderId){
+      throw new Error(orderData.error || 'Could not initiate payment order.');
+    }
+
+    const rzpKey = orderData.keyId || razorpayKeyId;
+    if(!rzpKey) throw new Error('Razorpay Key ID is not configured on the server.');
+
+    const rzp = new window.Razorpay({
+      key: rzpKey,
+      amount: orderData.amount,
+      currency: orderData.currency || 'INR',
+      name: 'Sezhiyam Foundation',
+      description: `Monthly Membership — ${month}`,
+      order_id: orderData.orderId,
+      prefill: {
+        name: current.name,
+        email: current.email && current.email.includes('@') ? current.email : '',
+        contact: cleanPhone(current.mobile)
+      },
+      notes: {
+        memberId: current.id,
+        month
+      },
+      theme: { color: '#176b45' },
+      handler: async function(response){
+        msgEl.innerHTML = '<div class="notice">Verifying payment… please wait.</div>';
+        try {
+          const verifyRes = await fetch('/api/razorpay-verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              isMemberSubscription: true,
+              memberId: current.id,
+              subscriptionMonth: month,
+              name: current.name,
+              email: current.email,
+              phone: current.mobile,
+              amount,
+              cause: `Monthly Membership (${month})`,
+              formattedDate: new Date().toLocaleString('en-IN')
+            })
+          });
+          const verifyData = await verifyRes.json();
+          if(!verifyRes.ok || !verifyData.verified){
+            throw new Error(verifyData.error || 'Payment verification failed.');
+          }
+          const newRec = {
+            id: response.razorpay_payment_id,
+            transactionId: response.razorpay_payment_id,
+            orderId: response.razorpay_order_id,
+            memberId: current.id,
+            name: current.name,
+            phone: current.mobile,
+            email: current.email,
+            month,
+            amount,
+            date: new Date().toISOString().slice(0, 10),
+            formattedDate: new Date().toLocaleString('en-IN'),
+            method: 'Razorpay',
+            status: 'Paid',
+            verified: true
+          };
+          payments.unshift(newRec);
+          saveLocal();
+          msgEl.innerHTML = `<div class="success">Payment successful! Transaction ID: <span class="mono">${esc(response.razorpay_payment_id)}</span></div>`;
+          setTimeout(() => render(), 900);
+        } catch(err){
+          msgEl.innerHTML = `<div class="error">${esc(err.message || 'Verification error.')}</div>`;
+        } finally {
+          isPaying = false;
+          if($('payNowBtn')){ $('payNowBtn').disabled = false; $('payNowBtn').textContent = 'Pay Securely via Razorpay'; }
+        }
+      },
+      modal: {
+        ondismiss: function(){
+          isPaying = false;
+          if($('payNowBtn')){ $('payNowBtn').disabled = false; $('payNowBtn').textContent = 'Pay Securely via Razorpay'; }
+        }
+      }
+    });
+    rzp.open();
+  } catch(err){
+    msgEl.innerHTML = `<div class="error">${esc(err.message || 'Payment could not be started.')}</div>`;
+    isPaying = false;
+    btn.disabled = false;
+    btn.textContent = 'Pay Securely via Razorpay';
+  }
+}
+
+// ==================== ADMIN & SUPERVISOR VIEW ====================
+function staffPage(){
+  const isAdmin = mode === 'admin';
+  const paidThisMonthIds = getPaidMemberIdsForMonth(CURRENT_MONTH);
+  const currentMonthPayments = payments.filter(p => p.month === CURRENT_MONTH && p.status === 'Paid');
+  const currentMonthTotal = currentMonthPayments.reduce((s, p) => s + Number(p.amount || 0), 0);
+
+  if(page === 'Dashboard'){
+    const unpaidCount = members.filter(m => !paidThisMonthIds.has(normalizeId(m.id))).length;
+    return `
+      <div class="grid">
+        <div class="stat"><small>Total Members</small><strong>${members.length}</strong></div>
+        <div class="stat"><small>Paid (${esc(CURRENT_MONTH.split(' ')[0])})</small><strong style="color:#176b45">${paidThisMonthIds.size}</strong></div>
+        <div class="stat"><small>Not Paid (${esc(CURRENT_MONTH.split(' ')[0])})</small><strong style="color:#b42318">${unpaidCount}</strong></div>
+        <div class="stat"><small>Collected (${esc(CURRENT_MONTH.split(' ')[0])})</small><strong>₹${currentMonthTotal.toLocaleString('en-IN')}</strong></div>
+      </div>
+      <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2 style="margin:0 0 4px">Follow-Up Call List (${unpaidCount} Not Paid)</h2>
+          <p class="muted" style="margin:0;font-size:13.5px">View members who have not paid for ${esc(CURRENT_MONTH)} and call them directly with one tap.</p>
+        </div>
+        <button onclick="navigate('Not Paid')">Open Call List</button>
+      </div>
+      <div class="panel">
+        <h2>Recent Payments (${esc(CURRENT_MONTH)})</h2>
+        ${paymentTable(currentMonthPayments.slice(0, 10), false)}
+      </div>
+    `;
+  }
+
+  if(page === 'Not Paid'){
+    const monthOpts = getMonthOptions();
+    const paidIds = getPaidMemberIdsForMonth(unpaidMonthFilter);
+    const q = unpaidSearch.trim().toLowerCase();
+    const unpaidMembers = members.filter(m => {
+      if(paidIds.has(normalizeId(m.id))) return false;
+      if(!q) return true;
+      return `${m.name} ${m.id} ${m.mobile} ${m.district} ${m.role}`.toLowerCase().includes(q);
+    });
+    return `
+      <div class="panel" style="margin-top:0">
+        <div class="row" style="margin-bottom:14px">
+          <div>
+            <label for="unpaidMonthSel" style="margin-top:0">Subscription Month</label>
+            <select id="unpaidMonthSel" onchange="unpaidMonthFilter=this.value;render()">
+              ${monthOpts.map(m => `<option value="${esc(m)}" ${m===unpaidMonthFilter?'selected':''}>${esc(m)}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label for="unpaidSearchInput" style="margin-top:0">Search member</label>
+            <input id="unpaidSearchInput" placeholder="Search name, SF ID, phone…" value="${esc(unpaidSearch)}" oninput="unpaidSearch=this.value;updateUnpaidListOnly()">
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+          <h2 style="margin:0">Not Paid Members (<span id="unpaidCountSpan">${unpaidMembers.length}</span>)</h2>
+          <span class="pill unpaid">${esc(unpaidMonthFilter)}</span>
+        </div>
+        <div id="unpaidListContainer">
+          ${renderCallListHtml(unpaidMembers)}
+        </div>
+      </div>
+    `;
+  }
+
+  if(page === 'Payments'){
+    const monthOpts = getMonthOptions();
+    const filtered = getFilteredPayments();
+    const filteredTotal = filtered.filter(p => p.status === 'Paid').reduce((s, p) => s + Number(p.amount || 0), 0);
+    return `
+      <div class="panel" style="margin-top:0">
+        <div class="row" style="margin-bottom:14px">
+          <div>
+            <label for="payMonthFilter" style="margin-top:0">Month (default: current month)</label>
+            <select id="payMonthFilter" onchange="paymentMonthFilter=this.value;render()">
+              <option value="All" ${paymentMonthFilter==='All'?'selected':''}>All Months</option>
+              ${monthOpts.map(m => `<option value="${esc(m)}" ${m===paymentMonthFilter?'selected':''}>${esc(m)}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label for="payStatusFilter" style="margin-top:0">Status</label>
+            <select id="payStatusFilter" onchange="paymentStatusFilter=this.value;render()">
+              ${['All','Paid','Pending'].map(s => `<option value="${s}" ${s===paymentStatusFilter?'selected':''}>${s}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label for="paySearchInput" style="margin-top:0">Search</label>
+            <input id="paySearchInput" placeholder="Name, SF ID, Transaction ID…" value="${esc(paymentSearch)}" oninput="paymentSearch=this.value;updatePaymentsTableOnly()">
+          </div>
+          <button class="secondary auto" onclick="exportPaymentsCsv()">Export CSV</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+          <h2 style="margin:0">Payment Transactions (${filtered.length})</h2>
+          <span class="pill paid">Total: ₹${filteredTotal.toLocaleString('en-IN')}</span>
+        </div>
+        <div id="paymentsTableContainer">${paymentTable(filtered, isAdmin)}</div>
+      </div>
+    `;
+  }
+
+  if(page === 'Login Activity' && isAdmin){
+    const q = logSearch.trim().toLowerCase();
+    const filteredLogs = loginLogs.filter(l => {
+      if(!q) return true;
+      return `${l.name} ${l.memberId} ${l.device} ${l.formattedTime}`.toLowerCase().includes(q);
+    });
+    return `
+      <div class="panel" style="margin-top:0">
+        <div class="row" style="margin-bottom:14px">
+          <div>
+            <label for="logSearchInput" style="margin-top:0">Search Login Activity</label>
+            <input id="logSearchInput" placeholder="Search member name, SF ID, device…" value="${esc(logSearch)}" oninput="logSearch=this.value;updateLogsTableOnly()">
+          </div>
+          <button class="secondary auto" onclick="syncFromServer()">Refresh</button>
+        </div>
+        <h2 style="margin:0 0 10px">Member Login Activities (${filteredLogs.length})</h2>
+        <div id="logsTableContainer">${renderLogsTableHtml(filteredLogs)}</div>
+      </div>
+    `;
+  }
+
+  if(page === 'Members' && isAdmin){
+    const q = memberSearch.trim().toLowerCase();
+    const filteredMembers = members.filter(m => {
+      if(!q) return true;
+      return `${m.name} ${m.id} ${m.mobile} ${m.email} ${m.district} ${m.role}`.toLowerCase().includes(q);
+    });
+    return `
+      <div class="panel" style="margin-top:0">
+        <h2>Add Member</h2>
+        <div class="formgrid">
+          <div><label>Full Name</label><input id="mName" placeholder="Full Name"></div>
+          <div><label>SF ID</label><input id="mId" placeholder="e.g. SF24065"></div>
+          <div><label>Date of Birth</label><input id="mDob" type="date"></div>
+          <div><label>Gender</label><select id="mGender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div><label>Mobile Number (10 digits)</label><input id="mMobile" type="tel" maxlength="10" placeholder="9876543210" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,10)"></div>
+          <div><label>Blood Group</label><input id="mBlood" placeholder="e.g. O+ve"></div>
+          <div><label>Email</label><input id="mEmail" type="email" placeholder="member@email.com"></div>
+          <div><label>District</label><input id="mDistrict" placeholder="Chengalpattu"></div>
+          <div><label>Role</label><input id="mRole" placeholder="Member" value="Member"></div>
+          <div><label>Photo URL (optional)</label><input id="mPhoto" placeholder="https://..."></div>
+        </div>
+        <button style="margin-top:14px" onclick="addMember()">Add Member</button>
+        <div id="addMemberMsg"></div>
+      </div>
+      <div class="panel">
+        <div class="row" style="margin-bottom:12px">
+          <h2 style="margin:0">Member Directory (${filteredMembers.length})</h2>
+          <input placeholder="Search directory…" value="${esc(memberSearch)}" oninput="memberSearch=this.value;render()">
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Member</th><th>SF ID</th><th>DOB</th><th>Mobile</th><th>District</th><th>Role</th><th>Status</th></tr></thead>
+            <tbody>
+              ${filteredMembers.map(m => `<tr>
+                <td><div class="member-cell">${avatarHtml(m, false)}<strong>${esc(m.name)}</strong></div></td>
+                <td class="mono">${esc(m.id)}</td>
+                <td>${formatDateDisplay(m.dob)}</td>
+                <td><a class="call-btn" style="padding:4px 10px;font-size:11.5px" href="${telHref(m.mobile)}">☎ ${esc(cleanPhone(m.mobile)||'—')}</a></td>
+                <td>${esc(m.district || '—')}</td>
+                <td>${esc(m.role || 'Member')}</td>
+                <td><span class="pill paid">${esc(m.status || 'Active')}</span></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  if(page === 'Settings' && isAdmin){
+    return `
+      <div class="panel" style="margin-top:0">
+        <h2>Create Admin or Supervisor Account</h2>
+        <p class="muted" style="margin-top:0"><b>Supervisor</b> accounts can oversee unpaid members, make direct calls from the Call List, and view current-month payments. <b>Admin</b> accounts have full access including login logs, member management, and settings.</p>
+        <div class="formgrid">
+          <div><label>Full Name</label><input id="newAdminName" placeholder="e.g. Arun Kumar"></div>
+          <div><label>Email ID</label><input id="newAdminEmail" type="email" placeholder="name@sezhiyam.org"></div>
+          <div><label>Account Role</label><select id="newAdminRole"><option value="Supervisor">Supervisor (Call List &amp; Unpaid Oversight)</option><option value="Admin">Admin (Full Access)</option></select></div>
+          <div><label>Password (min 6 chars)</label><input id="newAdminPass" type="password" placeholder="Create password"></div>
+        </div>
+        <button style="margin-top:14px" onclick="createStaffAccount()">Create Account</button>
+        <div id="staffMsg"></div>
+      </div>
+      <div class="panel">
+        <h2>Staff Accounts (${admins.length})</h2>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
+            <tbody>
+              ${admins.map((a, idx) => `<tr>
+                <td><strong>${esc(a.name || a.id || 'Staff')}</strong></td>
+                <td>${esc(a.email)}</td>
+                <td><span class="pill ${String(a.role).toLowerCase()==='admin'?'paid':'pending'}">${esc(a.role)}</span></td>
+                <td>${idx === 0 ? '<span class="muted" style="font-size:12px">Primary</span>' : `<button class="danger" style="padding:5px 10px;font-size:12px" onclick="removeStaffAccount(${idx})">Remove</button>`}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+  return '';
+}
+
+function renderCallListHtml(list){
+  if(!list.length) return '<div class="empty">All members have paid for this month!</div>';
+  return `<div class="call-list-box">${list.map(m => {
+    const phone = cleanPhone(m.mobile);
+    return `
+      <div class="name-call-row">
+        <div class="name-call-left">
+          ${avatarHtml(m, false)}
+          <div class="name-call-info">
+            <strong>${esc(m.name)}</strong>
+            <small>${esc(m.id)} · ${esc(m.role || 'Member')}${m.district ? ' · ' + esc(m.district) : ''}${phone ? ' · ' + esc(phone) : ''}</small>
+          </div>
+        </div>
+        ${phone ? `<a class="call-btn" href="${telHref(phone)}">☎ Call</a>` : `<span class="muted" style="font-size:12px">No Phone</span>`}
+      </div>
+    `;
+  }).join('')}</div>`;
+}
+
+function updateUnpaidListOnly(){
+  const paidIds = getPaidMemberIdsForMonth(unpaidMonthFilter);
+  const q = unpaidSearch.trim().toLowerCase();
+  const list = members.filter(m => {
+    if(paidIds.has(normalizeId(m.id))) return false;
+    if(!q) return true;
+    return `${m.name} ${m.id} ${m.mobile} ${m.district} ${m.role}`.toLowerCase().includes(q);
+  });
+  const container = $('unpaidListContainer');
+  const countSpan = $('unpaidCountSpan');
+  if(container) container.innerHTML = renderCallListHtml(list);
+  if(countSpan) countSpan.textContent = list.length;
+}
+
+function getFilteredPayments(){
+  const q = paymentSearch.trim().toLowerCase();
+  return payments.filter(p => {
+    if(paymentMonthFilter !== 'All' && p.month !== paymentMonthFilter) return false;
+    if(paymentStatusFilter !== 'All' && p.status !== paymentStatusFilter) return false;
+    if(!q) return true;
+    return `${p.transactionId||''} ${p.id||''} ${p.memberId||p.member||''} ${p.name||''} ${p.month||''}`.toLowerCase().includes(q);
+  });
+}
+
+function updatePaymentsTableOnly(){
+  const container = $('paymentsTableContainer');
+  if(container) container.innerHTML = paymentTable(getFilteredPayments(), mode === 'admin');
+}
+
+function renderLogsTableHtml(list){
+  if(!list.length) return '<div class="empty">No member login activity recorded yet.</div>';
+  return `<div class="tablewrap"><table>
+    <thead><tr><th>Member</th><th>SF ID</th><th>Role</th><th>Date &amp; Time</th><th>Device</th></tr></thead>
+    <tbody>
+      ${list.map(l => `<tr>
+        <td><strong>${esc(l.name)}</strong></td>
+        <td class="mono">${esc(l.memberId)}</td>
+        <td>${esc(l.role || 'Member')}</td>
+        <td>${esc(l.formattedTime || (l.timestamp ? new Date(l.timestamp).toLocaleString('en-IN') : '—'))}</td>
+        <td>${esc(l.device || 'Browser')}</td>
+      </tr>`).join('')}
+    </tbody>
+  </table></div>`;
+}
+
+function updateLogsTableOnly(){
+  const q = logSearch.trim().toLowerCase();
+  const list = loginLogs.filter(l => {
+    if(!q) return true;
+    return `${l.name} ${l.memberId} ${l.device} ${l.formattedTime}`.toLowerCase().includes(q);
+  });
+  const container = $('logsTableContainer');
+  if(container) container.innerHTML = renderLogsTableHtml(list);
+}
+
+function statusPill(s){
+  const cls = s === 'Paid' ? 'paid' : (s === 'Pending' ? 'pending' : 'unpaid');
+  return `<span class="pill ${cls}">${esc(s || 'Pending')}</span>`;
+}
+
+function paymentTable(list, showVerify=false){
+  if(!list.length) return '<div class="empty">No payment records found for the selected filter.</div>';
+  return `<div class="tablewrap"><table>
+    <thead><tr><th>Transaction ID</th><th>Member</th><th>Month</th><th>Amount</th><th>Date</th><th>Method</th><th>Status</th>${showVerify?'<th>Receipt</th>':''}</tr></thead>
+    <tbody>
+      ${list.map(p => `<tr>
+        <td class="mono">${esc(p.transactionId || p.id || '—')}</td>
+        <td><strong>${esc(p.name || '—')}</strong> <span class="muted">(${esc(p.memberId || p.member || '')})</span></td>
+        <td>${esc(p.month || '—')}</td>
+        <td><b>₹${Number(p.amount || 0).toLocaleString('en-IN')}</b></td>
+        <td>${esc(p.date || p.formattedDate || '—')}</td>
+        <td>${esc(p.method || 'Razorpay')}</td>
+        <td>${statusPill(p.status)}</td>
+        ${showVerify ? `<td><button class="secondary" style="padding:5px 10px;font-size:12px" onclick="printReceipt('${esc(p.id)}')">Receipt</button></td>` : ''}
+      </tr>`).join('')}
+    </tbody>
+  </table></div>`;
+}
+
+async function addMember(){
+  const msg = $('addMemberMsg');
+  const m = {
+    name: $('mName').value.trim(),
+    id: normalizeId($('mId').value),
+    dob: $('mDob').value,
+    gender: $('mGender').value,
+    mobile: cleanPhone($('mMobile').value),
+    blood: $('mBlood').value.trim(),
+    email: $('mEmail').value.trim(),
+    district: $('mDistrict').value.trim(),
+    role: $('mRole').value.trim() || 'Member',
+    photo: $('mPhoto').value.trim(),
+    status: 'Active',
+    fee: 50
+  };
+  if(!m.name || !m.id || !m.dob || m.mobile.length !== 10){
+    msg.innerHTML = '<div class="error">Please enter Name, SF ID, Date of Birth, and a valid 10-digit Mobile Number.</div>';
+    return;
+  }
+  if(members.some(x => normalizeId(x.id) === m.id)){
+    msg.innerHTML = '<div class="error">A member with this SF ID already exists.</div>';
+    return;
+  }
+  members.push(m);
+  members.sort((a,b)=>a.id.localeCompare(b.id));
+  await apiSaveCollection('portal_members', members);
+  render();
+  alert('Member added and synced.');
+}
+
+async function createStaffAccount(){
+  const msg = $('staffMsg');
+  const name = $('newAdminName').value.trim();
+  const email = $('newAdminEmail').value.trim().toLowerCase();
+  const role = $('newAdminRole').value;
+  const password = $('newAdminPass').value;
+  if(!name || !email || password.length < 6){
+    msg.innerHTML = '<div class="error">Enter Name, Email, and a password of at least 6 characters.</div>';
+    return;
+  }
+  if(admins.some(a => a.email.toLowerCase() === email)){
+    msg.innerHTML = '<div class="error">An account with this email already exists.</div>';
+    return;
+  }
+  admins.push({ name, email, role, password, id: (role === 'Supervisor' ? 'SF-SUP-' : 'SF-ADM-') + Date.now().toString().slice(-4) });
+  await apiSaveCollection('portal_admins', admins);
+  render();
+  alert(`${role} account created and synced.`);
+}
+
+async function removeStaffAccount(idx){
+  if(idx <= 0) return;
+  if(!confirm(`Remove account ${admins[idx].email}?`)) return;
+  admins.splice(idx, 1);
+  await apiSaveCollection('portal_admins', admins);
+  render();
+}
+
+function csvDownload(filename, rows){
+  const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function downloadMemberStatement(){
+  const from = $('fromDate').value, to = $('toDate').value;
+  const myId = normalizeId(current.id);
+  const list = payments.filter(p => normalizeId(p.memberId || p.member) === myId && (!from || p.date >= from) && (!to || p.date <= to));
+  csvDownload(`SF_${current.id}_payments.csv`, [
+    ['Transaction ID','SF ID','Member Name','Month','Amount INR','Date','Method','Status'],
+    ...list.map(p => [p.transactionId || p.id, p.memberId || p.member, p.name, p.month, p.amount, p.date, p.method, p.status])
+  ]);
+}
+
+function exportPaymentsCsv(){
+  const list = getFilteredPayments();
+  const suffix = paymentMonthFilter.replace(/\s+/g, '_').toLowerCase();
+  csvDownload(`sezhiyam_member_payments_${suffix}.csv`, [
+    ['Transaction ID','Order ID','SF ID','Member Name','Phone','Month','Amount INR','Date','Method','Status'],
+    ...list.map(p => [p.transactionId || p.id, p.orderId || '', p.memberId || p.member, p.name, p.phone || '', p.month, p.amount, p.date, p.method, p.status])
+  ]);
+}
+
+function printReceipt(id){
+  const p = payments.find(x => x.id === id || x.transactionId === id);
+  if(!p) return;
+  const w = window.open('', '_blank');
+  w.document.write(`<!doctype html><html><head><title>Receipt — ${esc(p.transactionId||p.id)}</title></head>
+  <body style="font-family:Inter,Arial,sans-serif;padding:36px;max-width:560px;margin:auto;color:#17231c">
+    <div style="border:1px solid #d5e0d8;border-radius:12px;padding:28px">
+      <h2 style="text-align:center;color:#176b45;margin:0">SEZHIYAM FOUNDATION</h2>
+      <p style="text-align:center;color:#68776e;margin:4px 0 18px;font-size:13px">Official Monthly Membership Receipt</p>
+      <hr style="border:0;border-top:1px solid #e0e9e3;margin:14px 0">
+      <p><b>Transaction ID:</b> ${esc(p.transactionId || p.id)}</p>
+      <p><b>Order ID:</b> ${esc(p.orderId || '—')}</p>
+      <p><b>Member Name:</b> ${esc(p.name)}</p>
+      <p><b>SF ID:</b> ${esc(p.memberId || p.member)}</p>
+      <p><b>Subscription Month:</b> ${esc(p.month)}</p>
+      <p><b>Amount Paid:</b> ₹${Number(p.amount||0).toLocaleString('en-IN')}</p>
+      <p><b>Payment Date:</b> ${esc(p.formattedDate || p.date || '—')}</p>
+      <p><b>Payment Method:</b> ${esc(p.method || 'Razorpay')}</p>
+      <p><b>Status:</b> ${esc(p.status)}</p>
+      <hr style="border:0;border-top:1px solid #e0e9e3;margin:18px 0">
+      <p style="font-size:12px;color:#68776e;text-align:center">Thank you for your monthly contribution toward Sezhiyam Foundation's community initiatives.</p>
+      <div style="text-align:center;margin-top:18px"><button onclick="window.print()" style="background:#176b45;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer">Print / Save PDF</button></div>
+    </div>
+  </body></html>`);
+  w.document.close();
+}
+
+// Allow Enter key submit on login forms
+$('loginDob').addEventListener('keydown', e => { if(e.key === 'Enter') memberLogin(); });
+$('loginId').addEventListener('keydown', e => { if(e.key === 'Enter') memberLogin(); });
+$('adminPassLogin').addEventListener('keydown', e => { if(e.key === 'Enter') adminLogin(); });
+$('adminEmailLogin').addEventListener('keydown', e => { if(e.key === 'Enter') adminLogin(); });
+
+// Initial background sync from Supabase + Razorpay config
+syncFromServer();
+</script>
+</body>
+</html>

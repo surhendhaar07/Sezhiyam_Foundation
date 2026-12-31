@@ -65,6 +65,30 @@ module.exports = async function handler(req, res) {
 
     // Save verified donation to Supabase & notify sezhiyamfoundation@gmail.com in parallel
     const savePromise = (async () => {
+      // Save to general donations log OR member subscription portal payments
+      const isMemberPortal = Boolean(body.isMemberSubscription || body.memberId);
+      if (isMemberPortal) {
+        const payRes = await getCollection('portal_payments');
+        const payList = Array.isArray(payRes.data) ? payRes.data : [];
+        payList.unshift({
+          id: paymentId,
+          transactionId: paymentId,
+          orderId,
+          memberId: String(body.memberId || '').toUpperCase().trim(),
+          name: donationRecord.name,
+          phone: donationRecord.phone,
+          email: donationRecord.email,
+          month: String(body.subscriptionMonth || '').trim(),
+          amount: donationRecord.amount,
+          date: new Date().toISOString().slice(0, 10),
+          formattedDate: donationRecord.formattedDate,
+          method: 'Razorpay',
+          status: 'Paid',
+          verified: true,
+        });
+        return setCollection('portal_payments', payList);
+      }
+
       const current = await getCollection('donations');
       const list = Array.isArray(current.data) ? current.data : [];
       list.unshift(donationRecord);

@@ -1810,29 +1810,46 @@ function handleRazorpayDonation(e) {
     const donorPayload = {
         name,
         email,
-        phone,
+        phone: cleanPhone,
         amount,
         pan: pan || 'Not Provided',
         cause,
         city: city || 'Not Specified',
         isAnonymous
     };
-    
-    const isMockKey = !key || key.includes('Mock') || key === 'rzp_test_51MockSezhiyam';
-    
-    // If Razorpay SDK is loaded and a real live/test key is configured
-    if (typeof window.Razorpay !== 'undefined' && !isMockKey) {
+
+    if (typeof window.Razorpay === 'undefined') {
+        resetPayButton();
+        setDonationError('Razorpay checkout script failed to load. Please refresh and try again.');
+        return;
+    }
+
+    // Create a real server-side Razorpay order with the locked amount
+    fetch('/api/razorpay-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(donorPayload)
+    })
+    .then(async (res) => ({ ok: res.ok, data: await res.json().catch(() => ({})) }))
+    .then(({ ok, data }) => {
+        if (!ok || !data.success || !data.orderId || !data.keyId) {
+            resetPayButton();
+            setDonationError(data.error || 'Payment gateway is not ready yet. Please try Bank Transfer / UPI.');
+            return;
+        }
+
         const options = {
-            key: key,
-            amount: amountInPaise, // AUTOMATICALLY ENTERED & LOCKED: Donor cannot alter on checkout screen
-            currency: 'INR',
+            key: data.keyId,
+            order_id: data.orderId,
+            amount: data.amount,
+            currency: data.currency || 'INR',
             name: 'Sezhiyam Foundation',
             description: `Donation: ${cause}`,
             image: 'images/logo.png',
             prefill: {
                 name: name,
                 email: email,
-                contact: phone
+                contact: cleanPhone
             },
             notes: {
                 pan_card: pan || 'NOT_PROVIDED',
@@ -1844,39 +1861,55 @@ function handleRazorpayDonation(e) {
                 color: '#133024'
             },
             handler: function (response) {
-                resetPayButton();
-                const paymentId = response.razorpay_payment_id || ('pay_' + Math.random().toString(36).substring(2, 11).toUpperCase());
-                completeDonationSuccess({
-                    ...donorPayload,
-                    paymentId: paymentId,
-                    orderId: response.razorpay_order_id || ('order_' + Math.random().toString(36).substring(2, 9)),
-                    signature: response.razorpay_signature || '',
-                    date: new Date().toISOString()
+                fetch('/api/razorpay-verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        razorpay_order_id: response.razorpay_order_id,
+                        razorpay_payment_id: response.razorpay_payment_id,
+                        razorpay_signature: response.razorpay_signature,
+                        ...donorPayload,
+                        formattedDate: new Date().toLocaleString('en-IN')
+                    })
+                })
+                .then(async (vr) => ({ ok: vr.ok, data: await vr.json().catch(() => ({})) }))
+                .then(({ ok: vok, data: vdata }) => {
+                    resetPayButton();
+                    if (vok && vdata.success) {
+                        completeDonationSuccess({
+                            ...donorPayload,
+                            paymentId: response.razorpay_payment_id,
+                            orderId: response.razorpay_order_id,
+                            signature: response.razorpay_signature || '',
+                            date: new Date().toISOString()
+                        });
+                    } else {
+                        setDonationError(vdata.error || 'Payment received, but verification failed. Please contact sezhiyamfoundation@gmail.com.');
+                    }
+                })
+                .catch(() => {
+                    resetPayButton();
+                    setDonationError('Payment received, but verification timed out. Please contact sezhiyamfoundation@gmail.com.');
                 });
             },
             modal: {
                 ondismiss: function () {
                     resetPayButton();
-                    showToast('Razorpay payment cancelled.', 'info');
                 }
             }
         };
-        
-        try {
-            const rzp = new window.Razorpay(options);
-            rzp.on('payment.failed', function (response) {
-                resetPayButton();
-                showToast('Payment Failed: ' + (response.error?.description || 'Gateway error'), 'error');
-            });
-            rzp.open();
-        } catch (err) {
-            console.warn('Razorpay open failed, using test simulation:', err);
-            simulateRazorpayCheckout(donorPayload);
-        }
-    } else {
-        // Automatically simulates payment processing when in test/preview mode
-        simulateRazorpayCheckout(donorPayload);
-    }
+
+        const rzp = new window.Razorpay(options);
+        rzp.on('payment.failed', function (response) {
+            resetPayButton();
+            setDonationError((response.error && response.error.description) || 'Payment failed. Please try again.');
+        });
+        rzp.open();
+    })
+    .catch(() => {
+        resetPayButton();
+        setDonationError('Unable to reach payment gateway. Please try again.');
+    });
 }
 
 function resetPayButton() {

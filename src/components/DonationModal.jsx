@@ -63,14 +63,11 @@ export default function DonationModal({ isOpen, onClose }) {
     setIsSubmitting(true);
 
     try {
-      let rzpKey = 'rzp_test_51MockSezhiyam';
-      try {
-        const cfgRes = await fetch('/api/config');
-        if (cfgRes.ok) {
-          const cfg = await cfgRes.json();
-          if (cfg && cfg.razorpayKey) rzpKey = cfg.razorpayKey;
-        }
-      } catch (err) {}
+      if (!window.Razorpay) {
+        setErrorMsg('Razorpay checkout script failed to load. Please refresh the page and try again.');
+        setIsSubmitting(false);
+        return;
+      }
 
       const receiptNo = `SF-REC-2026-${Math.floor(10000 + Math.random() * 90000)}`;
       const formattedDate = new Date().toLocaleString('en-IN', {
@@ -81,44 +78,39 @@ export default function DonationModal({ isOpen, onClose }) {
         minute: '2-digit'
       });
 
-      const recordAndShowReceipt = async (paymentId) => {
-        const donationRecord = {
-          receiptNo,
-          name: isAnonymous ? 'Anonymous Donor' : name.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
+      // 1. Create a real server-side Razorpay order with the locked amount
+      const orderRes = await fetch('/api/razorpay-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
           amount: numericAmount,
-          pan: pan ? pan.trim().toUpperCase() : 'Not Provided',
+          name: isAnonymous ? 'Anonymous Donor' : name.trim(),
           cause,
           city: city.trim(),
-          paymentId,
-          formattedDate
-        };
+          pan: pan ? pan.trim().toUpperCase() : '',
+          isAnonymous
+        })
+      });
 
-        try {
-          await fetch('/api/donations', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(donationRecord)
-          });
-        } catch (err) {}
-
-        setReceipt(donationRecord);
-        setActiveView('receipt');
+      const orderData = await orderRes.json().catch(() => ({}));
+      if (!orderRes.ok || !orderData.success || !orderData.orderId || !orderData.keyId) {
+        setErrorMsg(orderData.error || 'Payment gateway is not ready yet. Please try Bank Transfer / UPI or check Razorpay keys.');
         setIsSubmitting(false);
-      };
+        return;
+      }
 
       const options = {
-        key: rzpKey,
-        amount: numericAmount * 100, // paise (locked)
-        currency: 'INR',
+        key: orderData.keyId,
+        order_id: orderData.orderId,
+        amount: orderData.amount, // Locked server-side in paise
+        currency: orderData.currency || 'INR',
         name: 'Sezhiyam Foundation',
         description: `80G Tax Deductible Donation - ${cause}`,
         image: '/images/logo.png',
         prefill: {
           name: isAnonymous ? 'Anonymous Well-Wisher' : name.trim(),
           email: email.trim(),
-          contact: phone.trim()
+          contact: cleanPhone
         },
         readonly: {
           amount: true,
@@ -126,11 +118,50 @@ export default function DonationModal({ isOpen, onClose }) {
           email: false,
           name: false
         },
+        notes: {
+          cause,
+          city: city.trim(),
+          pan: pan ? pan.trim().toUpperCase() : 'Not Provided',
+          is_anonymous: isAnonymous ? 'Yes' : 'No'
+        },
         theme: {
           color: '#133024'
         },
         handler: async function (response) {
-          await recordAndShowReceipt(response.razorpay_payment_id || `pay_${Date.now()}`);
+          try {
+            // 2. Cryptographically verify payment signature on server, save to Supabase & send email
+            const verifyRes = await fetch('/api/razorpay-verify', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                receiptNo,
+                name: isAnonymous ? 'Anonymous Donor' : name.trim(),
+                email: email.trim(),
+                phone: cleanPhone,
+                amount: numericAmount,
+                pan: pan ? pan.trim().toUpperCase() : 'Not Provided',
+                cause,
+                city: city.trim(),
+                isAnonymous,
+                formattedDate
+              })
+            });
+            const verifyData = await verifyRes.json().catch(() => ({}));
+            if (verifyRes.ok && verifyData.success && verifyData.donation) {
+              setReceipt(verifyData.donation);
+              setActiveView('receipt');
+            } else {
+              setErrorMsg(verifyData.error || 'Payment received, but verification failed. Please contact sezhiyamfoundation@gmail.com.');
+            }
+          } catch (err) {
+            console.error('Verify error:', err);
+            setErrorMsg('Payment received, but verification timed out. Please contact sezhiyamfoundation@gmail.com.');
+          } finally {
+            setIsSubmitting(false);
+          }
         },
         modal: {
           ondismiss: function () {
@@ -139,15 +170,15 @@ export default function DonationModal({ isOpen, onClose }) {
         }
       };
 
-      if (window.Razorpay) {
-        const rzp = new window.Razorpay(options);
-        rzp.open();
-      } else {
-        await recordAndShowReceipt(`pay_sim_${Date.now()}`);
-      }
+      const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', function (response) {
+        setErrorMsg((response.error && response.error.description) || 'Payment failed. Please try again.');
+        setIsSubmitting(false);
+      });
+      rzp.open();
     } catch (err) {
       console.error('Payment error:', err);
-      alert('Unable to initiate payment gateway. Please try again.');
+      setErrorMsg('Unable to initiate payment gateway. Please try again.');
       setIsSubmitting(false);
     }
   };

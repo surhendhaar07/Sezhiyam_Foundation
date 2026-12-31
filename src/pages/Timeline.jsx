@@ -258,7 +258,7 @@ export default function Timeline({ onNavigateHome, onNavigateAdmin }) {
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-forest-950 font-sans antialiased flex flex-col selection:bg-forest-700 selection:text-white">
       {/* 1. Global Navigation Bar */}
-      <Navbar onOpenDonation={() => setIsDonationOpen(true)} sections={siteSections} />
+      <Navbar onOpenDonation={() => setIsDonationOpen(true)} sections={siteSections} activePage="timeline" />
 
       {/* 2. Page Hero Header */}
       <section className="relative bg-[#133024] text-white pt-28 pb-16 lg:pt-32 lg:pb-20 border-b border-[#1B4332] overflow-hidden">

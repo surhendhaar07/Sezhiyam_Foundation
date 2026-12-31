@@ -175,6 +175,7 @@ export default function NalamProjects({ onNavigateHome, onNavigateAdmin }) {
     <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-forest-950 font-sans">
       <Navbar
         sections={siteSections}
+        activePage="nalam"
         onOpenDonation={() => setIsDonationOpen(true)}
         onOpenVolunteer={() => setIsVolunteerOpen(true)}
         onNavigateAdmin={onNavigateAdmin}

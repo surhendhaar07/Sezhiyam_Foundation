@@ -1,10 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { DEFAULT_SECTIONS, fetchCollection } from '../data/store';
 
-export default function Navbar({ onOpenDonation, sections: propSections }) {
+export default function Navbar({ onOpenDonation, sections: propSections, activePage }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [activeSection, setActiveSection] = useState(() => {
+    if (activePage) return activePage;
+    const hash = typeof window !== 'undefined' ? window.location.hash : '';
+    const path = typeof window !== 'undefined' ? window.location.pathname : '';
+    if (hash === '#timeline' || path.includes('timeline')) return 'timeline';
+    if (hash === '#nalam-projects' || path.includes('nalam-projects')) return 'nalam';
+    return 'hero';
+  });
   const [localSections, setLocalSections] = useState(() => {
     if (propSections && propSections.length > 0) return propSections;
     try {
@@ -78,6 +85,13 @@ export default function Navbar({ onOpenDonation, sections: propSections }) {
       const scrolled = winScroll > 30;
       setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
 
+      // Skip ScrollSpy when an explicit standalone page is active (e.g. Timeline, All NALAM Projects)
+      if (activePage) {
+        setActiveSection((prev) => (prev !== activePage ? activePage : prev));
+        ticking = false;
+        return;
+      }
+
       // ScrollSpy logic matching currently visible on-page section targets
       const spyTargets = visibleNavSections
         .map((s) => (s.href && s.href.startsWith('#') ? s.href.substring(1) : s.id))
@@ -107,7 +121,7 @@ export default function Navbar({ onOpenDonation, sections: propSections }) {
     window.addEventListener('scroll', handleScroll, { passive: true });
     updateScrollMetrics();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [visibleNavSections]);
+  }, [visibleNavSections, activePage]);
 
   return (
     <header

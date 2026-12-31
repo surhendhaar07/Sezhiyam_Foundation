@@ -16,7 +16,6 @@ const ALLOWED_KEYS = new Set([
   'portal_members',
   'portal_payments',
   'portal_login_logs',
-  'portal_admins',
 ]);
 
 module.exports = async function handler(req, res) {

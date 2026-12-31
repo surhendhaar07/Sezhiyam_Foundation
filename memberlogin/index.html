@@ -929,15 +929,18 @@
   <div id="adminLoginScreen" class="wrap hidden">
     <section class="login">
       <div class="muted" style="font-size:13.5px">Authorized access</div>
-      <h1>Admin / Supervisor Login</h1>
-      <p class="muted" style="margin:4px 0 8px;font-size:14px">Sign in to manage members, payments, login logs, and
-        follow-up calls.</p>
+      <h1 id="adminAuthTitle">Admin / Supervisor Login</h1>
+      <p class="muted" id="adminAuthSubtitle" style="margin:4px 0 8px;font-size:14px">Sign in to manage members, payments, login logs, and follow-up calls.</p>
       <div id="adminLoginErr" class="error hidden"></div>
+      <div id="adminSetupNameWrap" class="hidden">
+        <label for="adminSetupName">Full Name</label>
+        <input id="adminSetupName" placeholder="Primary Admin">
+      </div>
       <label for="adminEmailLogin">Email ID</label>
-      <input id="adminEmailLogin" type="email" placeholder="sezhiyamfoundation@gmail.com" autocomplete="username">
+      <input id="adminEmailLogin" type="email" placeholder="Enter Email ID" autocomplete="username">
       <label for="adminPassLogin">Password</label>
       <input id="adminPassLogin" type="password" placeholder="Enter password" autocomplete="current-password">
-      <button class="full" onclick="adminLogin()">Sign In</button>
+      <button class="full" id="adminAuthBtn" onclick="adminLogin()">Sign In</button>
       <button class="admin-link" onclick="showMemberLogin()">Back to Member Login</button>
     </section>
   </div>
@@ -976,25 +979,64 @@
           <input id="ePhotoFile" type="file" accept="image/*" onchange="previewSelectedFile(this,'editPhotoPreview')">
           <label for="ePhotoUrl" style="margin:8px 0 4px">Or Photo / Google Drive Link</label>
           <input id="ePhotoUrl" placeholder="https://drive.google.com/... or https://...">
-          <div class="hint" style="margin-top:3px">Any uploaded file or external link is automatically mirrored to Supabase Storage.</div>
+          <div class="hint" style="margin-top:3px">Any uploaded file or external link is automatically mirrored to
+            Supabase Storage.</div>
         </div>
       </div>
       <div class="formgrid">
         <div><label>Full Name</label><input id="eName" placeholder="Full Name"></div>
         <div><label>SF ID</label><input id="eId" placeholder="SF24001"></div>
         <div><label>Date of Birth</label><input id="eDob" type="date"></div>
-        <div><label>Gender</label><select id="eGender"><option>Male</option><option>Female</option><option>Other</option></select></div>
-        <div><label>Mobile Number (10 digits)</label><input id="eMobile" type="tel" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)"></div>
+        <div><label>Gender</label><select id="eGender">
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select></div>
+        <div><label>Mobile Number (10 digits)</label><input id="eMobile" type="tel" maxlength="10"
+            oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)"></div>
         <div><label>Blood Group</label><input id="eBlood" placeholder="e.g. O+ve"></div>
         <div><label>Email</label><input id="eEmail" type="email"></div>
         <div><label>District</label><input id="eDistrict"></div>
         <div><label>Role</label><input id="eRole"></div>
-        <div><label>Status</label><select id="eStatus"><option>Active</option><option>Inactive</option></select></div>
+        <div><label>Status</label><select id="eStatus">
+            <option>Active</option>
+            <option>Inactive</option>
+          </select></div>
       </div>
       <div id="editMemberMsg"></div>
       <div class="actions" style="justify-content:flex-end;margin-top:16px">
         <button type="button" class="secondary" onclick="closeEditMember()">Cancel</button>
         <button type="button" id="saveEditMemberBtn" onclick="saveEditedMember()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Staff Account Modal -->
+  <div id="editStaffModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeEditStaff()">
+    <div class="modal-card" style="max-width:480px">
+      <div class="modal-head">
+        <h2>Edit Staff Account</h2>
+        <button type="button" class="close-x" onclick="closeEditStaff()">×</button>
+      </div>
+      <div class="formgrid" style="grid-template-columns:1fr">
+        <div><label>Full Name</label><input id="esName" placeholder="Full Name"></div>
+        <div><label>Email ID</label><input id="esEmail" type="email" placeholder="name@example.org"></div>
+        <div>
+          <label>Account Role</label>
+          <select id="esRole">
+            <option value="Supervisor">Supervisor (Call List &amp; Unpaid Oversight)</option>
+            <option value="Admin">Admin (Full Access)</option>
+          </select>
+        </div>
+        <div>
+          <label>New Password <span class="muted" style="font-weight:500">(leave blank to keep current)</span></label>
+          <input id="esPass" type="password" placeholder="Minimum 6 characters">
+        </div>
+      </div>
+      <div id="editStaffMsg"></div>
+      <div class="actions" style="justify-content:flex-end;margin-top:16px">
+        <button type="button" class="secondary" onclick="closeEditStaff()">Cancel</button>
+        <button type="button" id="saveEditStaffBtn" onclick="saveEditedStaff()">Save Changes</button>
       </div>
     </div>
   </div>
@@ -1016,12 +1058,9 @@
     }
     const CURRENT_MONTH = getCurrentMonthLabel();
 
-    const DEFAULT_ADMINS = [
-      { email: 'sezhiyamfoundation@gmail.com', password: 'Sezhiyam@2026', role: 'Admin', id: 'SF-ADMIN-01', name: 'Primary Admin' },
-      { email: 'supervisor@sezhiyam.org', password: 'Supervisor@2026', role: 'Supervisor', id: 'SF-SUP-01', name: 'Payment Supervisor' }
-    ];
-
     const SEED_MEMBERS = Array.isArray(window.SZF_SEED_MEMBERS) ? window.SZF_SEED_MEMBERS : [];
+    // Clear any legacy plaintext admin list from localStorage
+    try { localStorage.removeItem('szf_portal_admins'); } catch { }
 
     function safeParse(key, fallback) {
       try {
@@ -1237,10 +1276,9 @@
     let members = mergeMembers(SEED_MEMBERS, safeParse('szf_portal_members', []));
     let payments = safeParse('szf_portal_payments', []);
     let loginLogs = safeParse('szf_portal_login_logs', []);
-    let admins = (() => {
-      const saved = safeParse('szf_portal_admins', null);
-      return Array.isArray(saved) && saved.length ? saved : DEFAULT_ADMINS;
-    })();
+    let admins = [];
+    let authToken = '';
+    let authNeedsSetup = false;
 
     let current = null;
     let mode = 'member'; // 'member' | 'admin' | 'supervisor'
@@ -1267,7 +1305,6 @@
         localStorage.setItem('szf_portal_members', JSON.stringify(members));
         localStorage.setItem('szf_portal_payments', JSON.stringify(payments));
         localStorage.setItem('szf_portal_login_logs', JSON.stringify(loginLogs));
-        localStorage.setItem('szf_portal_admins', JSON.stringify(admins));
       } catch { }
     }
 
@@ -1286,7 +1323,7 @@
       saveLocal();
       try {
         const res = await fetch(`/api/content/${encodeURIComponent(key)}`, {
-          method: 'PUT',
+          method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ data })
         });
@@ -1299,23 +1336,44 @@
     async function syncFromServer() {
       setSyncStatus('Syncing…');
       try {
-        const [rMembers, rPayments, rLogs, rAdmins, cfg] = await Promise.all([
+        const [rMembers, rPayments, rLogs, cfg, authStatus] = await Promise.all([
           apiGetCollection('portal_members'),
           apiGetCollection('portal_payments'),
           apiGetCollection('portal_login_logs'),
-          apiGetCollection('portal_admins'),
-          fetch('/api/config', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+          fetch('/api/config', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch('/api/portal-auth', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
         ]);
         if (rMembers && rMembers.length) members = mergeMembers(SEED_MEMBERS, rMembers);
         if (rPayments) payments = rPayments;
         if (rLogs) loginLogs = rLogs;
-        if (rAdmins && rAdmins.length) admins = rAdmins;
         if (cfg && cfg.razorpayKeyId) razorpayKeyId = cfg.razorpayKeyId;
+        if (authStatus && typeof authStatus.needsSetup === 'boolean') {
+          authNeedsSetup = authStatus.needsSetup;
+          updateAdminAuthScreenMode();
+        }
         saveLocal();
         setSyncStatus('Synced ✓');
         if (current) render();
       } catch {
         setSyncStatus('Local cache');
+      }
+    }
+
+    function updateAdminAuthScreenMode() {
+      const title = $('adminAuthTitle');
+      const sub = $('adminAuthSubtitle');
+      const nameWrap = $('adminSetupNameWrap');
+      const btn = $('adminAuthBtn');
+      if (authNeedsSetup) {
+        if (title) title.textContent = 'Initial Admin Setup';
+        if (sub) sub.textContent = 'No staff accounts exist yet. Create your first Admin account securely in Supabase.';
+        if (nameWrap) nameWrap.classList.remove('hidden');
+        if (btn) btn.textContent = 'Create Primary Admin';
+      } else {
+        if (title) title.textContent = 'Admin / Supervisor Login';
+        if (sub) sub.textContent = 'Sign in to manage members, payments, login logs, and follow-up calls.';
+        if (nameWrap) nameWrap.classList.add('hidden');
+        if (btn) btn.textContent = 'Sign In';
       }
     }
 
@@ -1380,18 +1438,64 @@
       openPortal('Dashboard');
     }
 
-    function adminLogin() {
+    async function adminLogin() {
       hideError('adminLoginErr');
       const email = $('adminEmailLogin').value.trim().toLowerCase();
-      const pass = $('adminPassLogin').value;
-      const a = admins.find(x => x.email.toLowerCase() === email && x.password === pass);
-      if (!a) {
-        showError('adminLoginErr', 'Invalid email or password.');
+      const password = $('adminPassLogin').value;
+      const btn = $('adminAuthBtn');
+      if (!email || !password) {
+        showError('adminLoginErr', 'Please enter your Email ID and Password.');
         return;
       }
-      current = a;
-      mode = String(a.role || '').toLowerCase() === 'supervisor' ? 'supervisor' : 'admin';
-      openPortal(mode === 'supervisor' ? 'Not Paid' : 'Dashboard');
+
+      btn.disabled = true;
+      btn.textContent = authNeedsSetup ? 'Creating…' : 'Signing in…';
+      try {
+        const payload = authNeedsSetup
+          ? { action: 'setup', name: ($('adminSetupName').value || 'Primary Admin').trim(), email, password }
+          : { action: 'login', email, password };
+        const res = await fetch('/api/portal-auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success || !json.user) {
+          throw new Error(json.error || 'Invalid email or password.');
+        }
+        authNeedsSetup = false;
+        authToken = json.token || '';
+        current = json.user;
+        mode = String(current.role || '').toLowerCase() === 'supervisor' ? 'supervisor' : 'admin';
+        $('adminPassLogin').value = '';
+        if (mode === 'admin') {
+          await loadStaffAccounts();
+        }
+        openPortal(mode === 'supervisor' ? 'Not Paid' : 'Dashboard');
+      } catch (err) {
+        showError('adminLoginErr', err.message || 'Sign in failed.');
+      } finally {
+        btn.disabled = false;
+        updateAdminAuthScreenMode();
+      }
+    }
+
+    async function loadStaffAccounts() {
+      if (!authToken) return;
+      try {
+        const res = await fetch('/api/portal-auth', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${authToken}`
+          },
+          body: JSON.stringify({ action: 'list', token: authToken })
+        });
+        const json = await res.json();
+        if (res.ok && Array.isArray(json.accounts)) {
+          admins = json.accounts;
+        }
+      } catch { }
     }
 
     function openPortal(p) {
@@ -1408,6 +1512,8 @@
     function navigate(p) {
       if (p === 'Logout') {
         current = null;
+        authToken = '';
+        admins = [];
         showMemberLogin();
         return;
       }
@@ -1920,16 +2026,22 @@
         <div id="staffMsg"></div>
       </div>
       <div class="panel">
-        <h2>Staff Accounts (${admins.length})</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap">
+          <h2 style="margin:0">Staff Accounts (${admins.length})</h2>
+          <button type="button" class="secondary" style="padding:6px 12px;font-size:12.5px" onclick="loadStaffAccounts().then(render)">Refresh</button>
+        </div>
         <div class="tablewrap">
           <table>
             <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
             <tbody>
-              ${admins.map((a, idx) => `<tr>
-                <td><strong>${esc(a.name || a.id || 'Staff')}</strong></td>
+              ${admins.map((a) => `<tr>
+                <td><strong>${esc(a.name || a.id || 'Staff')}</strong>${a.fromEnv ? '<span class="sb-tag">Vercel Env</span>' : ''}</td>
                 <td>${esc(a.email)}</td>
                 <td><span class="pill ${String(a.role).toLowerCase() === 'admin' ? 'paid' : 'pending'}">${esc(a.role)}</span></td>
-                <td>${idx === 0 ? '<span class="muted" style="font-size:12px">Primary</span>' : `<button class="danger" style="padding:5px 10px;font-size:12px" onclick="removeStaffAccount(${idx})">Remove</button>`}</td>
+                <td>${a.fromEnv
+                  ? '<span class="muted" style="font-size:12px">Managed in Vercel Env</span>'
+                  : `<div class="actions" style="gap:6px"><button type="button" class="secondary" style="padding:5px 10px;font-size:12px" onclick="openEditStaff('${esc(a.id)}')">Edit</button>${a.email === current.email ? '' : `<button type="button" class="danger" style="padding:5px 10px;font-size:12px" onclick="removeStaffAccount('${esc(a.id)}')">Remove</button>`}</div>`
+                }</td>
               </tr>`).join('')}
             </tbody>
           </table>
@@ -2245,6 +2357,8 @@
       }
     }
 
+    let editingStaffId = null;
+
     async function createStaffAccount() {
       const msg = $('staffMsg');
       const name = $('newAdminName').value.trim();
@@ -2255,22 +2369,113 @@
         msg.innerHTML = '<div class="error">Enter Name, Email, and a password of at least 6 characters.</div>';
         return;
       }
-      if (admins.some(a => a.email.toLowerCase() === email)) {
-        msg.innerHTML = '<div class="error">An account with this email already exists.</div>';
-        return;
+      msg.innerHTML = '<div class="notice">Creating account…</div>';
+      try {
+        const res = await fetch('/api/portal-auth', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${authToken}`
+          },
+          body: JSON.stringify({ action: 'create', token: authToken, name, email, role, password })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) {
+          throw new Error(json.error || 'Could not create account.');
+        }
+        if (Array.isArray(json.accounts)) admins = json.accounts;
+        render();
+        alert(`${role} account created securely in Supabase.`);
+      } catch (err) {
+        msg.innerHTML = `<div class="error">${esc(err.message || 'Could not create account.')}</div>`;
       }
-      admins.push({ name, email, role, password, id: (role === 'Supervisor' ? 'SF-SUP-' : 'SF-ADM-') + Date.now().toString().slice(-4) });
-      await apiSaveCollection('portal_admins', admins);
-      render();
-      alert(`${role} account created and synced.`);
     }
 
-    async function removeStaffAccount(idx) {
-      if (idx <= 0) return;
-      if (!confirm(`Remove account ${admins[idx].email}?`)) return;
-      admins.splice(idx, 1);
-      await apiSaveCollection('portal_admins', admins);
-      render();
+    function openEditStaff(id) {
+      const a = admins.find(x => x.id === id);
+      if (!a || a.fromEnv) return;
+      editingStaffId = id;
+      $('editStaffMsg').innerHTML = '';
+      $('esName').value = a.name || '';
+      $('esEmail').value = a.email || '';
+      $('esRole').value = a.role || 'Supervisor';
+      $('esPass').value = '';
+      $('editStaffModal').classList.remove('hidden');
+    }
+
+    function closeEditStaff() {
+      editingStaffId = null;
+      $('editStaffModal').classList.add('hidden');
+    }
+
+    async function saveEditedStaff() {
+      if (!editingStaffId) return;
+      const msg = $('editStaffMsg');
+      const btn = $('saveEditStaffBtn');
+      const name = $('esName').value.trim();
+      const email = $('esEmail').value.trim().toLowerCase();
+      const role = $('esRole').value;
+      const password = $('esPass').value;
+
+      if (!name || !email) {
+        msg.innerHTML = '<div class="error">Name and Email are required.</div>';
+        return;
+      }
+      if (password && password.length < 6) {
+        msg.innerHTML = '<div class="error">New password must be at least 6 characters.</div>';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+      msg.innerHTML = '';
+      try {
+        const res = await fetch('/api/portal-auth', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${authToken}`
+          },
+          body: JSON.stringify({ action: 'update', token: authToken, id: editingStaffId, name, email, role, password })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) {
+          throw new Error(json.error || 'Could not update account.');
+        }
+        if (Array.isArray(json.accounts)) admins = json.accounts;
+        closeEditStaff();
+        render();
+        alert('Staff account updated securely in Supabase.');
+      } catch (err) {
+        msg.innerHTML = `<div class="error">${esc(err.message || 'Update failed.')}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Changes';
+      }
+    }
+
+    async function removeStaffAccount(id) {
+      const target = admins.find(x => x.id === id);
+      if (!target) return;
+      if (!confirm(`Remove account ${target.email}?`)) return;
+      try {
+        const res = await fetch('/api/portal-auth', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${authToken}`
+          },
+          body: JSON.stringify({ action: 'delete', token: authToken, id })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) {
+          throw new Error(json.error || 'Could not remove account.');
+        }
+        if (Array.isArray(json.accounts)) admins = json.accounts;
+        render();
+      } catch (err) {
+        alert(err.message || 'Could not remove account.');
+      }
     }
 
     function csvDownload(filename, rows) {

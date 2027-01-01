@@ -265,7 +265,12 @@
     aside {
       background: #fff;
       border-right: 1px solid var(--line);
-      padding: 20px 14px
+      padding: 20px 14px;
+      position: sticky;
+      top: 68px;
+      height: calc(100vh - 68px);
+      overflow-y: auto;
+      align-self: start
     }
 
     .userbox {
@@ -797,6 +802,9 @@
       }
 
       aside {
+        position: static;
+        height: auto;
+        overflow-y: visible;
         border-right: 0;
         border-bottom: 1px solid var(--line);
         padding: 10px 12px;

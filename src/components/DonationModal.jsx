@@ -216,8 +216,8 @@ export default function DonationModal({ isOpen, onClose }) {
                 type="button"
                 onClick={() => setActiveView('online')}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${activeView === 'online'
-                    ? 'bg-forest-900 text-gold-400 shadow'
-                    : 'bg-cream-100 text-forest-800 hover:bg-cream-200'
+                  ? 'bg-forest-900 text-gold-400 shadow'
+                  : 'bg-cream-100 text-forest-800 hover:bg-cream-200'
                   }`}
               >
                 <i className={`fas fa-credit-card ${activeView === 'online' ? 'text-gold-400' : ''}`}></i>
@@ -227,8 +227,8 @@ export default function DonationModal({ isOpen, onClose }) {
                 type="button"
                 onClick={() => setActiveView('bank')}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${activeView === 'bank'
-                    ? 'bg-forest-900 text-gold-400 shadow'
-                    : 'bg-cream-100 text-forest-800 hover:bg-cream-200'
+                  ? 'bg-forest-900 text-gold-400 shadow'
+                  : 'bg-cream-100 text-forest-800 hover:bg-cream-200'
                   }`}
               >
                 <i className={`fas fa-building-columns ${activeView === 'bank' ? 'text-gold-400' : ''}`}></i>
@@ -449,19 +449,19 @@ export default function DonationModal({ isOpen, onClose }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-forest-900">
                 <div>
                   <span className="text-gray-500 block text-[11px]">Bank Name:</span>
-                  <strong>State Bank of India (SBI)</strong>
+                  <strong>Bank of Baroda</strong>
                 </div>
                 <div>
                   <span className="text-gray-500 block text-[11px]">Account Name:</span>
-                  <strong>Sezhiyam Foundation</strong>
+                  <strong>SEZHIYAM FOUNDATION</strong>
                 </div>
                 <div>
                   <span className="text-gray-500 block text-[11px]">Account Number:</span>
                   <div className="flex items-center gap-2">
-                    <strong className="font-mono text-sm">42198034561</strong>
+                    <strong className="font-mono text-sm">79210200001502</strong>
                     <button
                       type="button"
-                      onClick={() => copyText('42198034561', 'Account Number copied!')}
+                      onClick={() => copyText('79210200001502', 'Account Number copied!')}
                       className="text-forest-700 hover:text-forest-900 cursor-pointer"
                       title="Copy"
                     >
@@ -472,10 +472,10 @@ export default function DonationModal({ isOpen, onClose }) {
                 <div>
                   <span className="text-gray-500 block text-[11px]">IFSC Code:</span>
                   <div className="flex items-center gap-2">
-                    <strong className="font-mono text-sm">SBIN0001234</strong>
+                    <strong className="font-mono text-sm">BARB0VJMEEN</strong>
                     <button
                       type="button"
-                      onClick={() => copyText('SBIN0001234', 'IFSC Code copied!')}
+                      onClick={() => copyText('BARB0VJMEEN', 'IFSC Code copied!')}
                       className="text-forest-700 hover:text-forest-900 cursor-pointer"
                       title="Copy"
                     >
@@ -490,10 +490,10 @@ export default function DonationModal({ isOpen, onClose }) {
                 <div>
                   <span className="text-gray-500 block text-[11px]">Official UPI ID:</span>
                   <div className="flex items-center gap-2">
-                    <strong className="font-mono text-xs text-forest-800">sezhiyamfoundation@sbi</strong>
+                    <strong className="font-mono text-xs text-forest-800">sezh6382502@barodampay</strong>
                     <button
                       type="button"
-                      onClick={() => copyText('sezhiyamfoundation@sbi', 'UPI ID copied!')}
+                      onClick={() => copyText('sezh6382502@barodampay', 'UPI ID copied!')}
                       className="text-forest-700 hover:text-forest-900 cursor-pointer"
                       title="Copy"
                     >

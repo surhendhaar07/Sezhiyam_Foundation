@@ -1059,16 +1059,21 @@
 
   <script>
     const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const SUBSCRIPTION_START_YEAR = 2026;
+    const SUBSCRIPTION_START_MONTH = 10; // November (0-indexed)
     function getCurrentMonthLabel() {
       const d = new Date();
       return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
     }
     function getMonthOptions() {
       const d = new Date();
-      const y = d.getFullYear();
+      const endYear = Math.max(SUBSCRIPTION_START_YEAR, d.getFullYear() + 1);
       const list = [];
-      for (const yr of [y - 1, y, y + 1]) {
-        for (const m of MONTHS) list.push(`${m} ${yr}`);
+      for (let yr = SUBSCRIPTION_START_YEAR; yr <= endYear; yr++) {
+        const startM = yr === SUBSCRIPTION_START_YEAR ? SUBSCRIPTION_START_MONTH : 0;
+        for (let m = startM; m < 12; m++) {
+          list.push(`${MONTHS[m]} ${yr}`);
+        }
       }
       return list;
     }

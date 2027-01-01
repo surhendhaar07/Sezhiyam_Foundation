@@ -1795,25 +1795,25 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
               </div>
 
               {/* Right Column: Member Details */}
-              <div className="md:col-span-7 p-5 sm:p-8 md:p-10 flex flex-col justify-between gap-4 min-h-[340px] md:h-full md:overflow-hidden">
-                <div className="space-y-3.5 flex-1 flex flex-col justify-start">
+              <div className="md:col-span-7 p-4 sm:p-6 md:p-10 flex flex-col justify-between gap-2.5 md:gap-4 min-h-0 md:h-full md:overflow-hidden">
+                <div className="space-y-2 md:space-y-3.5 flex-1 flex flex-col justify-start">
                   <div>
-                    <span className="inline-block px-3.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider uppercase bg-amber-100/80 text-amber-900 border border-amber-200/80">
+                    <span className="inline-block px-3 py-0.5 md:px-3.5 md:py-1 rounded-full text-[9.5px] sm:text-[10.5px] md:text-[11px] font-bold tracking-wider uppercase bg-amber-100/80 text-amber-900 border border-amber-200/80">
                       {activeMember.role || 'CORE TEAM'}
                     </span>
                   </div>
 
                   <h3
                     key={activeMember.name + '-title'}
-                    className="text-2xl sm:text-3xl font-bold font-serif text-forest-950 tracking-tight leading-tight line-clamp-1"
+                    className="text-xl sm:text-2xl md:text-3xl font-bold font-serif text-forest-950 tracking-tight leading-tight line-clamp-1"
                   >
                     {activeMember.name}
                   </h3>
 
-                  <div className="h-28 sm:h-32 overflow-y-auto pr-1">
+                  <div className="h-20 sm:h-24 md:h-32 overflow-y-auto pr-1">
                     <p
                       key={activeMember.name + '-bio'}
-                      className="text-forest-900/80 text-xs sm:text-sm md:text-base leading-relaxed font-normal"
+                      className="text-forest-900/80 text-[11.5px] sm:text-sm md:text-base leading-snug md:leading-relaxed font-normal"
                     >
                       {activeMember.bio || "Dedicated to grassroots social development, community mobilization, and transparent welfare initiatives across Tamil Nadu."}
                     </p>
@@ -1829,7 +1829,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                     const instagramUrl = normalizeSocialUrl(activeMember.instagram);
                     if (!linkedinUrl && !instagramUrl) return null;
                     return (
-                      <div className="flex items-center gap-2.5 pt-1">
+                      <div className="flex items-center gap-2 md:gap-2.5 pt-0.5 md:pt-1">
                         {linkedinUrl && (
                           <a
                             href={linkedinUrl}
@@ -1837,9 +1837,9 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                             rel="noopener noreferrer"
                             aria-label={`${activeMember.name} LinkedIn`}
                             title={`${activeMember.name} on LinkedIn`}
-                            className="w-9 h-9 rounded-full bg-forest-50 border border-forest-200 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] flex items-center justify-center transition shadow-2xs"
+                            className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-forest-50 border border-forest-200 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] flex items-center justify-center transition shadow-2xs"
                           >
-                            <i className="fab fa-linkedin-in text-sm"></i>
+                            <i className="fab fa-linkedin-in text-xs md:text-sm"></i>
                           </a>
                         )}
                         {instagramUrl && (
@@ -1849,9 +1849,9 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                             rel="noopener noreferrer"
                             aria-label={`${activeMember.name} Instagram`}
                             title={`${activeMember.name} on Instagram`}
-                            className="w-9 h-9 rounded-full bg-forest-50 border border-forest-200 text-[#E4405F] hover:bg-[#E4405F] hover:text-white hover:border-[#E4405F] flex items-center justify-center transition shadow-2xs"
+                            className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-forest-50 border border-forest-200 text-[#E4405F] hover:bg-[#E4405F] hover:text-white hover:border-[#E4405F] flex items-center justify-center transition shadow-2xs"
                           >
-                            <i className="fab fa-instagram text-sm"></i>
+                            <i className="fab fa-instagram text-xs md:text-sm"></i>
                           </a>
                         )}
                       </div>
@@ -1860,26 +1860,26 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                 </div>
 
                 {/* Controls & Pagination Indicators */}
-                <div className="space-y-3 pt-4 border-t border-cream-200/60 shrink-0">
-                  <div className="flex items-center gap-3">
+                <div className="space-y-2 md:space-y-3 pt-2.5 md:pt-4 border-t border-cream-200/60 shrink-0">
+                  <div className="flex items-center gap-2.5 md:gap-3">
                     <button
                       type="button"
                       onClick={handlePrevTeam}
-                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#18392B] hover:bg-forest-900 text-white flex items-center justify-center transition shadow-2xs hover:shadow-xs cursor-pointer active:scale-95"
+                      className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full bg-[#18392B] hover:bg-forest-900 text-white flex items-center justify-center transition shadow-2xs hover:shadow-xs cursor-pointer active:scale-95"
                       aria-label="Previous team member"
                     >
-                      <i className="fas fa-chevron-left text-xs"></i>
+                      <i className="fas fa-chevron-left text-[11px] md:text-xs"></i>
                     </button>
                     <button
                       type="button"
                       onClick={handleNextTeam}
-                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#18392B] hover:bg-forest-900 text-white flex items-center justify-center transition shadow-2xs hover:shadow-xs cursor-pointer active:scale-95"
+                      className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full bg-[#18392B] hover:bg-forest-900 text-white flex items-center justify-center transition shadow-2xs hover:shadow-xs cursor-pointer active:scale-95"
                       aria-label="Next team member"
                     >
-                      <i className="fas fa-chevron-right text-xs"></i>
+                      <i className="fas fa-chevron-right text-[11px] md:text-xs"></i>
                     </button>
 
-                    <span className="text-xs sm:text-sm font-bold text-gray-400 font-mono tracking-wider ml-1">
+                    <span className="text-[11px] sm:text-xs md:text-sm font-bold text-gray-400 font-mono tracking-wider ml-1">
                       {String(teamIndex + 1).padStart(2, '0')} / {String(totalMembers).padStart(2, '0')}
                     </span>
                     <span className="md:hidden ml-auto text-[10px] font-bold uppercase tracking-wider text-forest-600/80 flex items-center gap-1">
@@ -1888,15 +1888,15 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
                   </div>
 
                   {/* Dot Indicators */}
-                  <div className="flex items-center gap-1.5 pt-1">
+                  <div className="flex items-center gap-1.5 pt-0.5 md:pt-1">
                     {currentTeam.map((_, i) => (
                       <button
                         key={i}
                         type="button"
                         onClick={() => setTeamIndex(i)}
-                        className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${i === teamIndex
-                          ? 'w-6 bg-amber-500'
-                          : 'w-2 bg-gray-200 hover:bg-gray-300'
+                        className={`h-1.5 md:h-2 rounded-full transition-all duration-300 cursor-pointer ${i === teamIndex
+                          ? 'w-5 md:w-6 bg-amber-500'
+                          : 'w-1.5 md:w-2 bg-gray-200 hover:bg-gray-300'
                           }`}
                         aria-label={`Go to slide ${i + 1}`}
                       />

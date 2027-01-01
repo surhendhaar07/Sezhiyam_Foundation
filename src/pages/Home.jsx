@@ -1782,7 +1782,7 @@ export default function Home({ onNavigateAdmin, onNavigateNalamProjects }) {
           >
             <div className="grid grid-cols-1 md:grid-cols-12 md:h-[460px]">
               {/* Left Column: Portrait */}
-              <div className="md:col-span-5 relative bg-cream-100 overflow-hidden aspect-[4/5] md:aspect-auto md:h-full shrink-0">
+              <div className="md:col-span-5 relative bg-cream-100 overflow-hidden aspect-[9/10] max-h-[380px] sm:max-h-[420px] md:max-h-none md:aspect-auto md:h-full shrink-0">
                 <img
                   key={activeMember.name + '-img'}
                   src={activeMember.img}

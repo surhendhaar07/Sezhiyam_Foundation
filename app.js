@@ -15,13 +15,13 @@ let currentImpactIndex = 0;
 // ================= ENVIRONMENT DETECTION =================
 // Hide Dev Photo Editing controls when hosted on public Firebase domain
 function checkEnvironmentMode() {
-    const isDev = window.location.hostname === 'localhost' || 
-                  window.location.hostname === '127.0.0.1' || 
-                  window.location.protocol === 'file:';
-    const isAdmin = sessionStorage.getItem('sezhiyam_admin_user') || 
-                    localStorage.getItem('sezhiyam_admin_user') ||
-                    window.location.search.includes('edit=true');
-                  
+    const isDev = window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1' ||
+        window.location.protocol === 'file:';
+    const isAdmin = sessionStorage.getItem('sezhiyam_admin_user') ||
+        localStorage.getItem('sezhiyam_admin_user') ||
+        window.location.search.includes('edit=true');
+
     if (!isDev && !isAdmin) {
         document.body.classList.add('public-mode');
     }
@@ -67,7 +67,7 @@ async function loadPhotosFromIndexedDB(manifestPhotoIds = new Set()) {
         const db = await openPhotoDB();
         const tx = db.transaction(STORE_NAME, 'readonly');
         const store = tx.objectStore(STORE_NAME);
-        
+
         const request = store.openCursor();
         request.onsuccess = (e) => {
             const cursor = e.target.result;
@@ -122,7 +122,7 @@ async function syncIndexedDBToDiskServer() {
         const tx = db.transaction(STORE_NAME, 'readonly');
         const store = tx.objectStore(STORE_NAME);
         const request = store.openCursor();
-        
+
         request.onsuccess = (e) => {
             const cursor = e.target.result;
             if (cursor) {
@@ -153,7 +153,7 @@ function initStatCounters() {
                 const targetVal = parseInt(el.getAttribute('data-target') || '0', 10);
                 const suffix = el.getAttribute('data-suffix') || '';
                 const isYear = el.getAttribute('data-format') === 'year' || targetVal === 2024 || el.getAttribute('data-no-commas') === 'true';
-                
+
                 const formatNum = (num) => isYear ? Math.floor(num).toString() : Math.floor(num).toLocaleString();
 
                 if (prefersReducedMotion) {
@@ -437,14 +437,14 @@ async function loadDynamicProjectRecords() {
             const parsedP = JSON.parse(storedP);
             if (Array.isArray(parsedP)) projects = parsedP;
         }
-    } catch (e) {}
+    } catch (e) { }
     try {
         const storedN = localStorage.getItem('sezhiyam_admin_nalam');
         if (storedN) {
             const parsedN = JSON.parse(storedN);
             if (Array.isArray(parsedN)) nalam = parsedN;
         }
-    } catch (e) {}
+    } catch (e) { }
 
     if (projects !== null || nalam !== null) {
         dynamicProjectRecords = [
@@ -466,7 +466,7 @@ async function loadDynamicProjectRecords() {
             if (pJson && Array.isArray(pJson.data)) {
                 projects = pJson.data;
                 fetchedAny = true;
-                try { localStorage.setItem('sezhiyam_admin_projects', JSON.stringify(projects)); } catch (e) {}
+                try { localStorage.setItem('sezhiyam_admin_projects', JSON.stringify(projects)); } catch (e) { }
             }
         }
         if (nRes.ok) {
@@ -474,7 +474,7 @@ async function loadDynamicProjectRecords() {
             if (nJson && Array.isArray(nJson.data)) {
                 nalam = nJson.data;
                 fetchedAny = true;
-                try { localStorage.setItem('sezhiyam_admin_nalam', JSON.stringify(nalam)); } catch (e) {}
+                try { localStorage.setItem('sezhiyam_admin_nalam', JSON.stringify(nalam)); } catch (e) { }
             }
         }
 
@@ -783,13 +783,13 @@ function initScrollProgress() {
     const bar = document.getElementById('scrollProgressBar');
     const backBtn = document.getElementById('backToTopBtn');
     const nav = document.getElementById('navbar');
-    
+
     window.addEventListener('scroll', () => {
         const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
         const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
         const scrolled = (winScroll / height) * 100;
         if (bar) bar.style.width = scrolled + '%';
-        
+
         // Dynamic Navbar Elevation
         if (nav) {
             if (winScroll > 30) {
@@ -839,7 +839,7 @@ function initPreloader() {
         if (window.sessionStorage) {
             sessionStorage.setItem('sezhiyam_splash_seen', 'true');
         }
-    } catch (e) {}
+    } catch (e) { }
 
     // Display for ~1.6s before smooth fade-out and reveal
     setTimeout(() => {
@@ -870,7 +870,7 @@ function initGalleryFilters() {
                 matchBtn.classList.add('active');
             }
         }
-    } catch (e) {}
+    } catch (e) { }
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1195,10 +1195,10 @@ function initWhereWeWork() {
 function initScrollSpy() {
     const desktopNavLinks = document.querySelectorAll('#navbar nav a.nav-link');
     const mobileNavLinks = document.querySelectorAll('#mobileDrawer a:not(#mobileDonateBtn)');
-    
+
     const sectionIds = ['hero', 'about', 'reach', 'timeline', 'impact', 'wings', 'team', 'nalam', 'contact'];
     const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
-    
+
     if (sections.length === 0) return;
 
     let isManualClick = false;
@@ -1385,8 +1385,8 @@ function initPhotoClickDelegation() {
         if (!isEditMode) return;
 
         const container = e.target.closest('.photo-editable-container');
-        const img = e.target.tagName === 'IMG' && e.target.getAttribute('data-photo-id') 
-            ? e.target 
+        const img = e.target.tagName === 'IMG' && e.target.getAttribute('data-photo-id')
+            ? e.target
             : (container ? container.querySelector('img[data-photo-id]') : null);
 
         if (img) {
@@ -1404,8 +1404,8 @@ function initPhotoClickDelegation() {
         if (!isEditMode) return;
 
         const container = e.target.closest('.photo-editable-container');
-        const img = e.target.tagName === 'IMG' && e.target.getAttribute('data-photo-id') 
-            ? e.target 
+        const img = e.target.tagName === 'IMG' && e.target.getAttribute('data-photo-id')
+            ? e.target
             : (container ? container.querySelector('img[data-photo-id]') : null);
 
         if (img) {
@@ -1449,7 +1449,7 @@ function initFileInputListener() {
         reader.onload = async (event) => {
             const dataUrl = event.target.result;
             currentEditingImgElement.src = dataUrl;
-            
+
             const matchingImgs = document.querySelectorAll(`img[data-photo-id="${currentEditingPhotoId}"]`);
             matchingImgs.forEach(img => img.src = dataUrl);
 
@@ -1466,21 +1466,21 @@ function uploadPhotoToDiskServer(photoId, dataUrl, showNotification = true) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ photoId: photoId, dataUrl: dataUrl })
     })
-    .then(res => res.ok ? res.json() : null)
-    .then(data => {
-        if (data && data.url) {
-            const cleanUrl = data.url.startsWith('/') ? data.url : '/' + data.url;
-            console.log(`[Project Asset Saved] Photo "${photoId}" -> ${cleanUrl}`);
-            const matchingImgs = document.querySelectorAll(`img[data-photo-id="${photoId}"]`);
-            matchingImgs.forEach(img => img.src = cleanUrl);
-            if (showNotification) {
-                showToast(`Saved to project file: images/uploads/${data.filename}`, 'success');
+        .then(res => res.ok ? res.json() : null)
+        .then(data => {
+            if (data && data.url) {
+                const cleanUrl = data.url.startsWith('/') ? data.url : '/' + data.url;
+                console.log(`[Project Asset Saved] Photo "${photoId}" -> ${cleanUrl}`);
+                const matchingImgs = document.querySelectorAll(`img[data-photo-id="${photoId}"]`);
+                matchingImgs.forEach(img => img.src = cleanUrl);
+                if (showNotification) {
+                    showToast(`Saved to project file: images/uploads/${data.filename}`, 'success');
+                }
             }
-        }
-    })
-    .catch((err) => {
-        console.warn('Disk upload endpoint not reachable:', err);
-    });
+        })
+        .catch((err) => {
+            console.warn('Disk upload endpoint not reachable:', err);
+        });
 }
 
 async function deletePhotoFromIndexedDB(photoId) {
@@ -1499,12 +1499,12 @@ async function deletePhotoFromIndexedDB(photoId) {
 
 async function resetPhotoToOriginal(photoId) {
     await deletePhotoFromIndexedDB(photoId);
-    
+
     fetch('/api/reset', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ photoId: photoId })
-    }).catch(() => {});
+    }).catch(() => { });
 
     const imgs = document.querySelectorAll(`img[data-photo-id="${photoId}"]`);
     imgs.forEach(img => {
@@ -1521,7 +1521,7 @@ async function resetAllPhotos() {
         const store = tx.objectStore(STORE_NAME);
         store.clear();
         await new Promise((resolve) => { tx.oncomplete = () => resolve(); });
-        
+
         const imgs = document.querySelectorAll('img[data-original-src]');
         imgs.forEach(img => {
             const orig = img.getAttribute('data-original-src');
@@ -1638,10 +1638,10 @@ function getRazorpayKey() {
 function openDonationModal(e) {
     if (e && e.preventDefault) e.preventDefault();
     if (e && e.stopPropagation) e.stopPropagation();
-    
+
     showDonationView('online');
     updateDonationAmountDisplay();
-    
+
     const modal = document.getElementById('donationModal');
     if (modal) {
         modal.classList.remove('hidden');
@@ -1654,7 +1654,7 @@ function openDonationModal(e) {
 function closeDonationModal(e) {
     if (e && e.preventDefault) e.preventDefault();
     if (e && e.stopPropagation) e.stopPropagation();
-    
+
     const modal = document.getElementById('donationModal');
     if (modal) {
         modal.classList.add('hidden');
@@ -1668,14 +1668,14 @@ function showDonationView(viewName) {
     const viewOnline = document.getElementById('donationViewOnline');
     const viewBank = document.getElementById('donationViewBank');
     const viewReceipt = document.getElementById('donationViewReceipt');
-    
+
     const tabOnline = document.getElementById('tabDonateOnline');
     const tabBank = document.getElementById('tabDonateBank');
-    
+
     if (viewOnline) viewOnline.classList.add('hidden');
     if (viewBank) viewBank.classList.add('hidden');
     if (viewReceipt) viewReceipt.classList.add('hidden');
-    
+
     if (tabOnline && tabBank) {
         if (viewName === 'bank') {
             tabBank.classList.add('bg-forest-900', 'text-gold-400', 'shadow');
@@ -1689,7 +1689,7 @@ function showDonationView(viewName) {
             tabBank.classList.add('text-forest-800', 'bg-cream-100');
         }
     }
-    
+
     if (viewName === 'bank' && viewBank) {
         viewBank.classList.remove('hidden');
     } else if (viewName === 'receipt' && viewReceipt) {
@@ -1721,10 +1721,10 @@ function setDonationPreset(amount) {
 function updateDonationAmountDisplay() {
     const amtInput = document.getElementById('donorAmount');
     const payBtnLabel = document.getElementById('payBtnLabel');
-    
+
     let amount = parseFloat(amtInput?.value) || 0;
     if (amount < 0) amount = 0;
-    
+
     if (payBtnLabel) {
         payBtnLabel.textContent = `Proceed to Pay ₹${amount.toLocaleString('en-IN')} via Razorpay`;
     }
@@ -1733,7 +1733,7 @@ function updateDonationAmountDisplay() {
 // Handle Razorpay Payment Trigger
 function handleRazorpayDonation(e) {
     if (e && e.preventDefault) e.preventDefault();
-    
+
     const nameEl = document.getElementById('donorName');
     const emailEl = document.getElementById('donorEmail');
     const phoneEl = document.getElementById('donorPhone');
@@ -1743,7 +1743,7 @@ function handleRazorpayDonation(e) {
     const cityEl = document.getElementById('donorCity');
     const anonEl = document.getElementById('donorAnonymous');
     const payBtn = document.getElementById('payRazorpayBtn');
-    
+
     const name = nameEl?.value.trim() || '';
     const email = emailEl?.value.trim() || '';
     const phone = phoneEl?.value.trim() || '';
@@ -1752,7 +1752,7 @@ function handleRazorpayDonation(e) {
     const cause = causeEl?.value || 'General Welfare & Community Action';
     const city = cityEl?.value.trim() || '';
     const isAnonymous = anonEl?.checked || false;
-    
+
     const setDonationError = (msg) => {
         const errBox = document.getElementById('donationFormError');
         const errMsg = document.getElementById('donationFormErrorMsg');
@@ -1789,7 +1789,7 @@ function handleRazorpayDonation(e) {
         amountEl?.focus();
         return;
     }
-    
+
     // PAN validation (if entered, optional)
     if (pan && !/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(pan)) {
         if (!confirm('The entered PAN format looks unusual (Standard: 5 letters, 4 numbers, 1 letter). Proceed anyway?')) {
@@ -1797,16 +1797,16 @@ function handleRazorpayDonation(e) {
             return;
         }
     }
-    
+
     // Lock the amount into Razorpay
     const amountInPaise = Math.round(amount * 100);
     const key = getRazorpayKey();
-    
+
     if (payBtn) {
         payBtn.disabled = true;
         payBtn.innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i> Connecting to Razorpay Gateway...`;
     }
-    
+
     const donorPayload = {
         name,
         email,
@@ -1830,86 +1830,86 @@ function handleRazorpayDonation(e) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(donorPayload)
     })
-    .then(async (res) => ({ ok: res.ok, data: await res.json().catch(() => ({})) }))
-    .then(({ ok, data }) => {
-        if (!ok || !data.success || !data.orderId || !data.keyId) {
-            resetPayButton();
-            setDonationError(data.error || 'Payment gateway is not ready yet. Please try Bank Transfer / UPI.');
-            return;
-        }
-
-        const options = {
-            key: data.keyId,
-            order_id: data.orderId,
-            amount: data.amount,
-            currency: data.currency || 'INR',
-            name: 'Sezhiyam Foundation',
-            description: `Donation: ${cause}`,
-            image: 'images/logo.png',
-            prefill: {
-                name: name,
-                email: email,
-                contact: cleanPhone
-            },
-            notes: {
-                pan_card: pan || 'NOT_PROVIDED',
-                cause: cause,
-                city: city || 'Not Specified',
-                is_anonymous: isAnonymous ? 'Yes' : 'No'
-            },
-            theme: {
-                color: '#133024'
-            },
-            handler: function (response) {
-                fetch('/api/razorpay-verify', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        razorpay_order_id: response.razorpay_order_id,
-                        razorpay_payment_id: response.razorpay_payment_id,
-                        razorpay_signature: response.razorpay_signature,
-                        ...donorPayload,
-                        formattedDate: new Date().toLocaleString('en-IN')
-                    })
-                })
-                .then(async (vr) => ({ ok: vr.ok, data: await vr.json().catch(() => ({})) }))
-                .then(({ ok: vok, data: vdata }) => {
-                    resetPayButton();
-                    if (vok && vdata.success) {
-                        completeDonationSuccess({
-                            ...donorPayload,
-                            paymentId: response.razorpay_payment_id,
-                            orderId: response.razorpay_order_id,
-                            signature: response.razorpay_signature || '',
-                            date: new Date().toISOString()
-                        });
-                    } else {
-                        setDonationError(vdata.error || 'Payment received, but verification failed. Please contact sezhiyamfoundation@gmail.com.');
-                    }
-                })
-                .catch(() => {
-                    resetPayButton();
-                    setDonationError('Payment received, but verification timed out. Please contact sezhiyamfoundation@gmail.com.');
-                });
-            },
-            modal: {
-                ondismiss: function () {
-                    resetPayButton();
-                }
+        .then(async (res) => ({ ok: res.ok, data: await res.json().catch(() => ({})) }))
+        .then(({ ok, data }) => {
+            if (!ok || !data.success || !data.orderId || !data.keyId) {
+                resetPayButton();
+                setDonationError(data.error || 'Payment gateway is not ready yet. Please try Bank Transfer / UPI.');
+                return;
             }
-        };
 
-        const rzp = new window.Razorpay(options);
-        rzp.on('payment.failed', function (response) {
+            const options = {
+                key: data.keyId,
+                order_id: data.orderId,
+                amount: data.amount,
+                currency: data.currency || 'INR',
+                name: 'Sezhiyam Foundation',
+                description: `Donation: ${cause}`,
+                image: 'images/logo.png',
+                prefill: {
+                    name: name,
+                    email: email,
+                    contact: cleanPhone
+                },
+                notes: {
+                    pan_card: pan || 'NOT_PROVIDED',
+                    cause: cause,
+                    city: city || 'Not Specified',
+                    is_anonymous: isAnonymous ? 'Yes' : 'No'
+                },
+                theme: {
+                    color: '#133024'
+                },
+                handler: function (response) {
+                    fetch('/api/razorpay-verify', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            razorpay_order_id: response.razorpay_order_id,
+                            razorpay_payment_id: response.razorpay_payment_id,
+                            razorpay_signature: response.razorpay_signature,
+                            ...donorPayload,
+                            formattedDate: new Date().toLocaleString('en-IN')
+                        })
+                    })
+                        .then(async (vr) => ({ ok: vr.ok, data: await vr.json().catch(() => ({})) }))
+                        .then(({ ok: vok, data: vdata }) => {
+                            resetPayButton();
+                            if (vok && vdata.success) {
+                                completeDonationSuccess({
+                                    ...donorPayload,
+                                    paymentId: response.razorpay_payment_id,
+                                    orderId: response.razorpay_order_id,
+                                    signature: response.razorpay_signature || '',
+                                    date: new Date().toISOString()
+                                });
+                            } else {
+                                setDonationError(vdata.error || 'Payment received, but verification failed. Please contact sezhiyamfoundation@gmail.com.');
+                            }
+                        })
+                        .catch(() => {
+                            resetPayButton();
+                            setDonationError('Payment received, but verification timed out. Please contact sezhiyamfoundation@gmail.com.');
+                        });
+                },
+                modal: {
+                    ondismiss: function () {
+                        resetPayButton();
+                    }
+                }
+            };
+
+            const rzp = new window.Razorpay(options);
+            rzp.on('payment.failed', function (response) {
+                resetPayButton();
+                setDonationError((response.error && response.error.description) || 'Payment failed. Please try again.');
+            });
+            rzp.open();
+        })
+        .catch(() => {
             resetPayButton();
-            setDonationError((response.error && response.error.description) || 'Payment failed. Please try again.');
+            setDonationError('Unable to reach payment gateway. Please try again.');
         });
-        rzp.open();
-    })
-    .catch(() => {
-        resetPayButton();
-        setDonationError('Unable to reach payment gateway. Please try again.');
-    });
 }
 
 function resetPayButton() {
@@ -1942,21 +1942,21 @@ function completeDonationSuccess(record) {
     record.formattedDate = new Date().toLocaleDateString('en-IN', {
         year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
     });
-    
+
     // Save to localStorage
     try {
         let saved = JSON.parse(localStorage.getItem('sezhiyam_donations') || '[]');
         saved.unshift(record);
         localStorage.setItem('sezhiyam_donations', JSON.stringify(saved));
-    } catch (e) {}
-    
+    } catch (e) { }
+
     // Send to backend server
     fetch('/api/donations', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(record)
     }).catch(err => console.log('Donation sync notice:', err));
-    
+
     // Render digital receipt
     renderDigitalReceipt(record);
     showDonationView('receipt');
@@ -1966,7 +1966,7 @@ function completeDonationSuccess(record) {
 function renderDigitalReceipt(rec) {
     const container = document.getElementById('receiptCardContent');
     if (!container) return;
-    
+
     container.innerHTML = `
         <div class="bg-forest-50 p-5 rounded-2xl border border-forest-200 text-left space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-forest-200">

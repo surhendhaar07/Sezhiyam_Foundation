@@ -86,8 +86,7 @@
     class="font-sans text-forest-950 bg-[#FAF8F5] antialiased selection:bg-forest-700 selection:text-white flex flex-col min-h-screen">
 
     <!-- Sticky Floating Pill Navigation Header -->
-    <header
-        class="fixed top-3 sm:top-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none transition-all duration-300"
+    <header class="fixed top-3 sm:top-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none transition-all duration-300"
         id="navbar">
         <div
             class="floating-nav-pill pointer-events-auto relative max-w-[1400px] w-full mx-auto px-4 sm:px-6 h-14 sm:h-16 rounded-full flex items-center justify-between gap-2 lg:gap-4 overflow-hidden">
@@ -145,141 +144,141 @@
         </div>
     </header>
     <script>
-        (function syncGalleryNavbar() {
-            var desktopEl = document.getElementById('galleryDesktopNavLinks');
-            var mobileEl = document.getElementById('galleryMobileNavLinks');
-            if (!desktopEl || !mobileEl) return;
+            (function syncGalleryNavbar() {
+                var desktopEl = document.getElementById('galleryDesktopNavLinks');
+                var mobileEl = document.getElementById('galleryMobileNavLinks');
+                if (!desktopEl || !mobileEl) return;
 
-            var FALLBACK_SECTIONS = [
-                { id: 'hero', navLabel: 'Home', href: '#hero', visible: true, showInNav: true },
-                { id: 'about', navLabel: 'About', href: '#about', visible: true, showInNav: true },
-                { id: 'reach', navLabel: 'Where We Work', href: '#reach', visible: true, showInNav: true },
-                { id: 'timeline', navLabel: 'Timeline', href: '#timeline', visible: true, showInNav: true },
-                { id: 'impact', navLabel: 'Journey & Impact', href: '#impact', visible: true, showInNav: true },
-                { id: 'gallery', navLabel: 'Our Projects', href: 'projects.html', visible: true, showInNav: true },
-                { id: 'wings', navLabel: 'Wings', href: '#wings', visible: true, showInNav: true },
-                { id: 'team', navLabel: 'Team', href: '#team', visible: true, showInNav: true },
-                { id: 'nalam', navLabel: 'NALAM', href: '#nalam', visible: true, showInNav: true },
-                { id: 'contact', navLabel: 'Contact', href: '#contact', visible: true, showInNav: true }
-            ];
-            var lastSignature = '';
+                var FALLBACK_SECTIONS = [
+                    { id: 'hero', navLabel: 'Home', href: '#hero', visible: true, showInNav: true },
+                    { id: 'about', navLabel: 'About', href: '#about', visible: true, showInNav: true },
+                    { id: 'reach', navLabel: 'Where We Work', href: '#reach', visible: true, showInNav: true },
+                    { id: 'timeline', navLabel: 'Timeline', href: '#timeline', visible: true, showInNav: true },
+                    { id: 'impact', navLabel: 'Journey & Impact', href: '#impact', visible: true, showInNav: true },
+                    { id: 'gallery', navLabel: 'Our Projects', href: 'projects.html', visible: true, showInNav: true },
+                    { id: 'wings', navLabel: 'Wings', href: '#wings', visible: true, showInNav: true },
+                    { id: 'team', navLabel: 'Team', href: '#team', visible: true, showInNav: true },
+                    { id: 'nalam', navLabel: 'NALAM', href: '#nalam', visible: true, showInNav: true },
+                    { id: 'contact', navLabel: 'Contact', href: '#contact', visible: true, showInNav: true }
+                ];
+                var lastSignature = '';
 
-            function resolveHref(sec) {
-                var raw = (sec && sec.href) ? String(sec.href).trim() : ('#' + (sec && sec.id ? sec.id : 'hero'));
-                if (!raw) return 'index.html#hero';
-                if (raw === 'gallery.html') return 'projects.html';
-                if (raw.charAt(0) === '#') return 'index.html' + raw;
-                return raw;
-            }
-
-            function resolveLabel(s) {
-                var rawLabel = String((s && (s.navLabel || s.name)) || '');
-                if (s && s.id === 'gallery' && /^(gallery|impact gallery)$/i.test(rawLabel.trim())) {
-                    return 'Our Projects';
+                function resolveHref(sec) {
+                    var raw = (sec && sec.href) ? String(sec.href).trim() : ('#' + (sec && sec.id ? sec.id : 'hero'));
+                    if (!raw) return 'index.html#hero';
+                    if (raw === 'gallery.html') return 'projects.html';
+                    if (raw.charAt(0) === '#') return 'index.html' + raw;
+                    return raw;
                 }
-                return rawLabel;
-            }
 
-            function renderFooterNav(links) {
-                var footerEl = document.getElementById('galleryFooterNavLinks');
-                if (!footerEl || !Array.isArray(links)) return;
-                footerEl.innerHTML = '';
-                links.forEach(function (s) {
-                    var href = resolveHref(s);
-                    var label = resolveLabel(s);
-                    var isGallery = s.id === 'gallery' || href.indexOf('projects.html') !== -1 || href.indexOf('gallery.html') !== -1;
-
-                    var li = document.createElement('li');
-                    var fa = document.createElement('a');
-                    fa.href = href;
-                    fa.className = 'hover:text-gold-400 transition' + (isGallery ? ' text-gold-400 font-semibold' : '');
-                    fa.textContent = label;
-                    li.appendChild(fa);
-                    footerEl.appendChild(li);
-                });
-            }
-
-            window.__renderGalleryFooterNav = function () {
-                if (window.__sezhiyamGalleryLinks) {
-                    renderFooterNav(window.__sezhiyamGalleryLinks);
+                function resolveLabel(s) {
+                    var rawLabel = String((s && (s.navLabel || s.name)) || '');
+                    if (s && s.id === 'gallery' && /^(gallery|impact gallery)$/i.test(rawLabel.trim())) {
+                        return 'Our Projects';
+                    }
+                    return rawLabel;
                 }
-            };
 
-            function renderNav(sections) {
-                if (!Array.isArray(sections) || sections.length === 0) return;
-                var links = sections.filter(function (s) {
-                    return s && s.visible !== false && s.showInNav === true;
-                });
+                function renderFooterNav(links) {
+                    var footerEl = document.getElementById('galleryFooterNavLinks');
+                    if (!footerEl || !Array.isArray(links)) return;
+                    footerEl.innerHTML = '';
+                    links.forEach(function (s) {
+                        var href = resolveHref(s);
+                        var label = resolveLabel(s);
+                        var isGallery = s.id === 'gallery' || href.indexOf('projects.html') !== -1 || href.indexOf('gallery.html') !== -1;
 
-                var signature = links.map(function (s) {
-                    return [s.id || '', resolveHref(s), resolveLabel(s)].join('|');
-                }).join('||');
-                if (signature === lastSignature) return;
-                lastSignature = signature;
-                window.__sezhiyamGalleryLinks = links;
-
-                desktopEl.innerHTML = '';
-                mobileEl.innerHTML = '';
-
-                links.forEach(function (s) {
-                    var href = resolveHref(s);
-                    var label = resolveLabel(s);
-                    var isGallery = s.id === 'gallery' || href.indexOf('projects.html') !== -1 || href.indexOf('gallery.html') !== -1;
-
-                    var da = document.createElement('a');
-                    da.href = href;
-                    da.className = 'nav-link' + (isGallery ? ' active' : '');
-                    da.textContent = label;
-                    desktopEl.appendChild(da);
-
-                    var ma = document.createElement('a');
-                    ma.href = href;
-                    ma.className = 'block py-2.5 text-sm font-bold transition' + (isGallery ? ' active' : '');
-                    ma.textContent = label;
-                    ma.addEventListener('click', function () {
-                        if (typeof closeMobileDrawer === 'function') closeMobileDrawer();
+                        var li = document.createElement('li');
+                        var fa = document.createElement('a');
+                        fa.href = href;
+                        fa.className = 'hover:text-gold-400 transition' + (isGallery ? ' text-gold-400 font-semibold' : '');
+                        fa.textContent = label;
+                        li.appendChild(fa);
+                        footerEl.appendChild(li);
                     });
-                    mobileEl.appendChild(ma);
-                });
+                }
 
-                renderFooterNav(links);
-            }
+                window.__renderGalleryFooterNav = function () {
+                    if (window.__sezhiyamGalleryLinks) {
+                        renderFooterNav(window.__sezhiyamGalleryLinks);
+                    }
+                };
 
-            function readLocalSections() {
-                try {
-                    var saved = localStorage.getItem('sezhiyam_admin_site_sections');
-                    if (saved) {
-                        var parsed = JSON.parse(saved);
-                        if (Array.isArray(parsed) && parsed.length > 0) {
-                            renderNav(parsed);
-                            return true;
+                function renderNav(sections) {
+                    if (!Array.isArray(sections) || sections.length === 0) return;
+                    var links = sections.filter(function (s) {
+                        return s && s.visible !== false && s.showInNav === true;
+                    });
+
+                    var signature = links.map(function (s) {
+                        return [s.id || '', resolveHref(s), resolveLabel(s)].join('|');
+                    }).join('||');
+                    if (signature === lastSignature) return;
+                    lastSignature = signature;
+                    window.__sezhiyamGalleryLinks = links;
+
+                    desktopEl.innerHTML = '';
+                    mobileEl.innerHTML = '';
+
+                    links.forEach(function (s) {
+                        var href = resolveHref(s);
+                        var label = resolveLabel(s);
+                        var isGallery = s.id === 'gallery' || href.indexOf('projects.html') !== -1 || href.indexOf('gallery.html') !== -1;
+
+                        var da = document.createElement('a');
+                        da.href = href;
+                        da.className = 'nav-link' + (isGallery ? ' active' : '');
+                        da.textContent = label;
+                        desktopEl.appendChild(da);
+
+                        var ma = document.createElement('a');
+                        ma.href = href;
+                        ma.className = 'block py-2.5 text-sm font-bold transition' + (isGallery ? ' active' : '');
+                        ma.textContent = label;
+                        ma.addEventListener('click', function () {
+                            if (typeof closeMobileDrawer === 'function') closeMobileDrawer();
+                        });
+                        mobileEl.appendChild(ma);
+                    });
+
+                    renderFooterNav(links);
+                }
+
+                function readLocalSections() {
+                    try {
+                        var saved = localStorage.getItem('sezhiyam_admin_site_sections');
+                        if (saved) {
+                            var parsed = JSON.parse(saved);
+                            if (Array.isArray(parsed) && parsed.length > 0) {
+                                renderNav(parsed);
+                                return true;
+                            }
                         }
-                    }
-                } catch (e) {}
-                return false;
-            }
+                    } catch (e) { }
+                    return false;
+                }
 
-            // Render synchronously from localStorage BEFORE the rest of the page paints (zero flash)
-            var hadLocal = readLocalSections();
+                // Render synchronously from localStorage BEFORE the rest of the page paints (zero flash)
+                var hadLocal = readLocalSections();
 
-            fetch('/api/content/site_sections', { cache: 'no-store' })
-                .then(function (res) { return res.ok ? res.json() : null; })
-                .then(function (json) {
-                    if (json && Array.isArray(json.data) && json.data.length > 0) {
-                        try {
-                            localStorage.setItem('sezhiyam_admin_site_sections', JSON.stringify(json.data));
-                        } catch (e) {}
-                        renderNav(json.data);
-                    } else if (!hadLocal) {
-                        renderNav(FALLBACK_SECTIONS);
-                    }
-                })
-                .catch(function () {
-                    if (!hadLocal) renderNav(FALLBACK_SECTIONS);
-                });
+                fetch('/api/content/site_sections', { cache: 'no-store' })
+                    .then(function (res) { return res.ok ? res.json() : null; })
+                    .then(function (json) {
+                        if (json && Array.isArray(json.data) && json.data.length > 0) {
+                            try {
+                                localStorage.setItem('sezhiyam_admin_site_sections', JSON.stringify(json.data));
+                            } catch (e) { }
+                            renderNav(json.data);
+                        } else if (!hadLocal) {
+                            renderNav(FALLBACK_SECTIONS);
+                        }
+                    })
+                    .catch(function () {
+                        if (!hadLocal) renderNav(FALLBACK_SECTIONS);
+                    });
 
-            window.addEventListener('storage', readLocalSections);
-        })();
+                window.addEventListener('storage', readLocalSections);
+            })();
     </script>
 
     <main class="flex-grow">
@@ -297,7 +296,8 @@
                     <span class="ngo-badge-forest"><i class="fas fa-images text-xs"></i> Visual Archive</span>
                 </div>
 
-                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold font-serif text-forest-950 tracking-tight">OUR PROJECTS</h1>
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold font-serif text-forest-950 tracking-tight">OUR
+                    PROJECTS</h1>
 
                 <p class="text-forest-800/85 text-base sm:text-lg max-w-2xl mx-auto font-normal">
                     Explore moments from our journey and the communities we have served.
@@ -385,11 +385,18 @@
                         class="text-white font-bold text-xs uppercase tracking-wider mb-2.5 border-b border-forest-800 pb-1.5">
                         Contact Info</h4>
                     <ul class="space-y-2 text-xs text-cream-300">
-                        <li class="flex items-center gap-2.5"><i class="fas fa-phone text-gold-400 text-xs shrink-0"></i> <a href="tel:+916382560775" class="hover:text-gold-400 transition">+91 63825 60775</a>
+                        <li class="flex items-center gap-2.5"><i
+                                class="fas fa-phone text-gold-400 text-xs shrink-0"></i> <a href="tel:+916382560775"
+                                class="hover:text-gold-400 transition">+91 63825 60775</a>
                         </li>
-                        <li class="flex items-center gap-2.5"><i class="fas fa-envelope text-gold-400 text-xs shrink-0"></i>
-                            <a href="mailto:sezhiyamfoundation@gmail.com" class="hover:text-gold-400 transition">sezhiyamfoundation@gmail.com</a></li>
-                        <li class="flex items-center gap-2.5"><i class="fas fa-location-dot text-forest-400 text-xs shrink-0"></i> <span>Chennai, Tamil Nadu, India</span></li>
+                        <li class="flex items-center gap-2.5"><i
+                                class="fas fa-envelope text-gold-400 text-xs shrink-0"></i>
+                            <a href="mailto:sezhiyamfoundation@gmail.com"
+                                class="hover:text-gold-400 transition">sezhiyamfoundation@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-2.5"><i
+                                class="fas fa-location-dot text-forest-400 text-xs shrink-0"></i> <span>Chennai, Tamil
+                                Nadu, India</span></li>
                     </ul>
                     <div class="flex items-center gap-3 pt-2.5">
                         <a href="https://www.instagram.com/sezhiyam_foundation/" target="_blank"
@@ -416,7 +423,8 @@
 
             <div
                 class="border-t border-forest-900/80 pt-4 flex flex-col sm:flex-row justify-between items-center text-xs text-cream-400/80 gap-2">
-                <p><a href="index.html#admin" class="text-inherit hover:text-white transition-colors cursor-pointer" title="Sezhiyam Foundation">&copy; 2026 Sezhiyam Foundation. All Rights Reserved.</a></p>
+                <p><a href="index.html#admin" class="text-inherit hover:text-white transition-colors cursor-pointer"
+                        title="Sezhiyam Foundation">&copy; 2026 Sezhiyam Foundation. All Rights Reserved.</a></p>
                 <p class="text-gold-400 font-serif italic text-xs">Building a better world, together as one.</p>
                 <div class="flex items-center gap-6">
                     <a href="index.html#hero" class="hover:text-white">Privacy & Ethics</a>
@@ -472,15 +480,22 @@
     <!-- ================= PROJECT DETAILS & FINANCIAL TRANSPARENCY MODAL ================= -->
     <div id="projectDetailModal" onclick="if (event.target === this) closeProjectDetailModal();"
         class="fixed inset-0 bg-[#0A1B14]/80 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-5 hidden overflow-y-auto">
-        <div class="bg-[#FAF8F5] rounded-3xl max-w-4xl w-full relative border border-cream-300 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+        <div
+            class="bg-[#FAF8F5] rounded-3xl max-w-4xl w-full relative border border-cream-300 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
             <!-- Header -->
-            <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-5 sm:px-8 py-4 sm:py-5 border-b border-cream-200 flex items-start justify-between gap-4">
+            <div
+                class="sticky top-0 z-10 bg-white/95 backdrop-blur px-5 sm:px-8 py-4 sm:py-5 border-b border-cream-200 flex items-start justify-between gap-4">
                 <div class="space-y-1.5 min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span id="pdCategory" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-forest-50 text-forest-800 border border-forest-200">COMMUNITY DEVELOPMENT</span>
-                        <span id="pdStatus" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">COMPLETED</span>
+                        <span id="pdCategory"
+                            class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-forest-50 text-forest-800 border border-forest-200">COMMUNITY
+                            DEVELOPMENT</span>
+                        <span id="pdStatus"
+                            class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">COMPLETED</span>
                     </div>
-                    <h3 id="pdTitle" class="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-forest-950 tracking-tight leading-tight">Project Title</h3>
+                    <h3 id="pdTitle"
+                        class="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-forest-950 tracking-tight leading-tight">
+                        Project Title</h3>
                 </div>
                 <button type="button" onclick="closeProjectDetailModal()" aria-label="Close Project Details"
                     class="w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 text-forest-700 hover:text-forest-950 flex items-center justify-center text-lg font-bold shrink-0 cursor-pointer transition">&times;</button>
@@ -519,19 +534,32 @@
                 </div>
 
                 <!-- Financial Transparency -->
-                <div id="pdFinancialsBox" class="bg-[#103b26] rounded-2xl sm:rounded-3xl px-4 py-4 sm:px-6 sm:py-5 text-white shadow-md border border-emerald-900/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-5">
+                <div id="pdFinancialsBox"
+                    class="bg-[#103b26] rounded-2xl sm:rounded-3xl px-4 py-4 sm:px-6 sm:py-5 text-white shadow-md border border-emerald-900/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-5">
                     <div class="min-w-0">
-                        <h4 class="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight">Financial Transparency</h4>
-                        <p class="text-emerald-100/80 text-xs sm:text-sm font-medium mt-0.5 sm:mt-1">Every rupee is accounted for and reported to our donors.</p>
+                        <h4 class="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight">Financial
+                            Transparency</h4>
+                        <p class="text-emerald-100/80 text-xs sm:text-sm font-medium mt-0.5 sm:mt-1">Every rupee is
+                            accounted for and reported to our donors.</p>
                     </div>
                     <div class="grid grid-cols-2 gap-2.5 sm:flex sm:items-stretch sm:gap-3 shrink-0">
-                        <div class="bg-[#184831] rounded-xl sm:rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3 border border-emerald-600/25 flex flex-col justify-center">
-                            <p class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-200/90 whitespace-nowrap leading-tight">FUNDS RECEIVED</p>
-                            <p id="pdFundsReceived" class="font-serif text-lg sm:text-2xl md:text-3xl font-bold text-amber-500 whitespace-nowrap mt-0.5">—</p>
+                        <div
+                            class="bg-[#184831] rounded-xl sm:rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3 border border-emerald-600/25 flex flex-col justify-center">
+                            <p
+                                class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-200/90 whitespace-nowrap leading-tight">
+                                FUNDS RECEIVED</p>
+                            <p id="pdFundsReceived"
+                                class="font-serif text-lg sm:text-2xl md:text-3xl font-bold text-amber-500 whitespace-nowrap mt-0.5">
+                                —</p>
                         </div>
-                        <div class="bg-[#184831] rounded-xl sm:rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3 border border-emerald-600/25 flex flex-col justify-center">
-                            <p class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-200/90 whitespace-nowrap leading-tight">FUNDS USED</p>
-                            <p id="pdFundsUsed" class="font-serif text-lg sm:text-2xl md:text-3xl font-bold text-amber-500 whitespace-nowrap mt-0.5">—</p>
+                        <div
+                            class="bg-[#184831] rounded-xl sm:rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3 border border-emerald-600/25 flex flex-col justify-center">
+                            <p
+                                class="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-200/90 whitespace-nowrap leading-tight">
+                                FUNDS USED</p>
+                            <p id="pdFundsUsed"
+                                class="font-serif text-lg sm:text-2xl md:text-3xl font-bold text-amber-500 whitespace-nowrap mt-0.5">
+                                —</p>
                         </div>
                     </div>
                 </div>
@@ -598,27 +626,34 @@
 
                     <!-- Quick Preset Amount Chips -->
                     <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
-                        <button type="button" onclick="setDonationPreset(500)" data-amount="500" class="donation-preset-chip">
+                        <button type="button" onclick="setDonationPreset(500)" data-amount="500"
+                            class="donation-preset-chip">
                             ₹500
                         </button>
-                        <button type="button" onclick="setDonationPreset(1000)" data-amount="1000" class="donation-preset-chip active">
+                        <button type="button" onclick="setDonationPreset(1000)" data-amount="1000"
+                            class="donation-preset-chip active">
                             ₹1,000
                         </button>
-                        <button type="button" onclick="setDonationPreset(2500)" data-amount="2500" class="donation-preset-chip">
+                        <button type="button" onclick="setDonationPreset(2500)" data-amount="2500"
+                            class="donation-preset-chip">
                             ₹2,500
                         </button>
-                        <button type="button" onclick="setDonationPreset(5000)" data-amount="5000" class="donation-preset-chip">
+                        <button type="button" onclick="setDonationPreset(5000)" data-amount="5000"
+                            class="donation-preset-chip">
                             ₹5,000
                         </button>
-                        <button type="button" onclick="setDonationPreset(10000)" data-amount="10000" class="donation-preset-chip">
+                        <button type="button" onclick="setDonationPreset(10000)" data-amount="10000"
+                            class="donation-preset-chip">
                             ₹10,000
                         </button>
                     </div>
 
                     <!-- Custom Amount Input Field with Currency Prefix -->
                     <div class="relative flex items-center">
-                        <span class="absolute left-4 font-serif font-bold text-2xl text-forest-800 pointer-events-none">₹</span>
-                        <input type="number" id="donorAmount" min="10" step="1" value="1000" oninput="updateDonationAmountDisplay()"
+                        <span
+                            class="absolute left-4 font-serif font-bold text-2xl text-forest-800 pointer-events-none">₹</span>
+                        <input type="number" id="donorAmount" min="10" step="1" value="1000"
+                            oninput="updateDonationAmountDisplay()"
                             class="w-full pl-10 pr-4 py-3 rounded-2xl border-2 border-cream-300 focus:border-forest-700 bg-cream-50 font-serif font-bold text-2xl text-forest-950 focus:outline-none transition shadow-inner"
                             placeholder="Enter Custom Amount">
                     </div>
@@ -650,8 +685,10 @@
                                 Mobile Number <span class="text-red-500">*</span>
                             </label>
                             <div class="relative flex items-center">
-                                <span class="absolute left-3 text-xs text-gray-500 font-bold pointer-events-none">+91</span>
-                                <input type="tel" id="donorPhone" inputmode="numeric" required placeholder="9876543210" maxlength="10" pattern="[0-9]{10}"
+                                <span
+                                    class="absolute left-3 text-xs text-gray-500 font-bold pointer-events-none">+91</span>
+                                <input type="tel" id="donorPhone" inputmode="numeric" required placeholder="9876543210"
+                                    maxlength="10" pattern="[0-9]{10}"
                                     oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10);"
                                     class="w-full pl-11 pr-3 p-2.5 rounded-xl border border-cream-300 text-xs font-medium focus:border-forest-700 focus:outline-none bg-white">
                             </div>
@@ -678,11 +715,14 @@
                             </label>
                             <select id="donorCause"
                                 class="w-full p-2.5 rounded-xl border border-cream-300 text-xs font-medium focus:border-forest-700 focus:outline-none bg-white">
-                                <option value="General Welfare & Community Action">General Welfare & Community Action (Recommended)</option>
+                                <option value="General Welfare & Community Action">General Welfare & Community Action
+                                    (Recommended)</option>
                                 <option value="Child Education & School Kits">Child Education & School Kits</option>
-                                <option value="NALAM Healthcare & Free Medical Camps">NALAM Healthcare & Free Medical Camps</option>
+                                <option value="NALAM Healthcare & Free Medical Camps">NALAM Healthcare & Free Medical
+                                    Camps</option>
                                 <option value="Elderly Food Relief & Nutrition">Elderly Food Relief & Nutrition</option>
-                                <option value="Environmental & Tree Plantation Drives">Environmental & Tree Plantation Drives</option>
+                                <option value="Environmental & Tree Plantation Drives">Environmental & Tree Plantation
+                                    Drives</option>
                             </select>
                         </div>
 
@@ -697,7 +737,8 @@
 
                     <!-- Anonymous Donation Checkbox -->
                     <div class="flex items-center gap-2 pt-1">
-                        <input type="checkbox" id="donorAnonymous" class="rounded text-forest-700 focus:ring-forest-600">
+                        <input type="checkbox" id="donorAnonymous"
+                            class="rounded text-forest-700 focus:ring-forest-600">
                         <label for="donorAnonymous" class="text-[11px] text-gray-600 cursor-pointer">
                             Make this contribution anonymous on public listings
                         </label>
@@ -705,10 +746,14 @@
                 </div>
 
                 <!-- Razorpay Gateway Security Notice -->
-                <div class="flex flex-wrap items-center justify-between text-[11px] text-gray-500 bg-cream-50 p-2.5 rounded-xl border border-cream-200 gap-2">
-                    <span class="flex items-center gap-1.5"><i class="fas fa-shield-alt text-emerald-700"></i> 256-Bit SSL Encrypted</span>
-                    <span class="flex items-center gap-1.5"><i class="fas fa-lock text-gold-600"></i> Razorpay Auto-Locked Amount</span>
-                    <span class="flex items-center gap-1.5"><i class="fas fa-file-invoice text-forest-700"></i> Instant 80G Tax Receipt</span>
+                <div
+                    class="flex flex-wrap items-center justify-between text-[11px] text-gray-500 bg-cream-50 p-2.5 rounded-xl border border-cream-200 gap-2">
+                    <span class="flex items-center gap-1.5"><i class="fas fa-shield-alt text-emerald-700"></i> 256-Bit
+                        SSL Encrypted</span>
+                    <span class="flex items-center gap-1.5"><i class="fas fa-lock text-gold-600"></i> Razorpay
+                        Auto-Locked Amount</span>
+                    <span class="flex items-center gap-1.5"><i class="fas fa-file-invoice text-forest-700"></i> Instant
+                        80G Tax Receipt</span>
                 </div>
 
                 <!-- Inline Validation Error -->
@@ -723,11 +768,12 @@
                     <button type="button" id="payRazorpayBtn" onclick="handleRazorpayDonation(event)"
                         class="w-full py-3.5 px-6 rounded-2xl bg-forest-800 hover:bg-forest-700 text-gold-400 font-bold uppercase tracking-wider text-xs sm:text-sm shadow-md hover:shadow-lg transition transform active:scale-98 flex items-center justify-center gap-2 border-2 border-gold-500 cursor-pointer">
                         <i class="fas fa-lock text-xs"></i>
-                        <span id="payBtnLabel">Proceed to Pay ₹1,000 via Razorpay</span>
+                        <span id="payBtnLabel">Proceed to Pay ₹1,000</span>
                         <i class="fas fa-arrow-right text-xs"></i>
                     </button>
                     <p class="text-[10px] text-gray-400 text-center mt-1.5">
-                        <i class="fas fa-info-circle"></i> The donation amount is securely locked into Razorpay and cannot be modified at checkout.
+                        <i class="fas fa-info-circle"></i> The donation amount is securely locked into Razorpay and
+                        cannot be modified at checkout.
                     </p>
                 </div>
             </div>
@@ -736,7 +782,8 @@
             <div id="donationViewBank" class="hidden space-y-4 pt-3">
                 <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-cream-300 space-y-3 text-xs">
                     <div class="flex items-center justify-between border-b border-cream-200 pb-2">
-                        <span class="font-bold text-forest-900 uppercase tracking-wider text-[11px]">Institution Bank Account</span>
+                        <span class="font-bold text-forest-900 uppercase tracking-wider text-[11px]">Institution Bank
+                            Account</span>
                         <span class="ngo-badge-forest text-[10px]">Current Account</span>
                     </div>
 
@@ -753,14 +800,19 @@
                             <span class="text-gray-500 block text-[11px]">Account Number:</span>
                             <div class="flex items-center gap-2">
                                 <strong class="font-mono text-sm">42198034561</strong>
-                                <button type="button" onclick="copyTextToClipboard('42198034561', 'Account Number copied!')" class="text-forest-700 hover:text-forest-900" title="Copy"><i class="far fa-copy"></i></button>
+                                <button type="button"
+                                    onclick="copyTextToClipboard('42198034561', 'Account Number copied!')"
+                                    class="text-forest-700 hover:text-forest-900" title="Copy"><i
+                                        class="far fa-copy"></i></button>
                             </div>
                         </div>
                         <div>
                             <span class="text-gray-500 block text-[11px]">IFSC Code:</span>
                             <div class="flex items-center gap-2">
                                 <strong class="font-mono text-sm">SBIN0001234</strong>
-                                <button type="button" onclick="copyTextToClipboard('SBIN0001234', 'IFSC Code copied!')" class="text-forest-700 hover:text-forest-900" title="Copy"><i class="far fa-copy"></i></button>
+                                <button type="button" onclick="copyTextToClipboard('SBIN0001234', 'IFSC Code copied!')"
+                                    class="text-forest-700 hover:text-forest-900" title="Copy"><i
+                                        class="far fa-copy"></i></button>
                             </div>
                         </div>
                         <div>
@@ -771,7 +823,10 @@
                             <span class="text-gray-500 block text-[11px]">Official UPI ID:</span>
                             <div class="flex items-center gap-2">
                                 <strong class="font-mono text-xs text-forest-800">sezhiyamfoundation@sbi</strong>
-                                <button type="button" onclick="copyTextToClipboard('sezhiyamfoundation@sbi', 'UPI ID copied!')" class="text-forest-700 hover:text-forest-900" title="Copy"><i class="far fa-copy"></i></button>
+                                <button type="button"
+                                    onclick="copyTextToClipboard('sezhiyamfoundation@sbi', 'UPI ID copied!')"
+                                    class="text-forest-700 hover:text-forest-900" title="Copy"><i
+                                        class="far fa-copy"></i></button>
                             </div>
                         </div>
                     </div>
@@ -779,10 +834,12 @@
 
                 <div class="p-3.5 rounded-xl bg-forest-50 border border-forest-200 text-xs text-forest-800 space-y-1">
                     <p class="font-bold flex items-center gap-1.5">
-                        <i class="fas fa-envelope-open-text text-forest-600"></i> Receiving Your 80G Tax Exemption Receipt:
+                        <i class="fas fa-envelope-open-text text-forest-600"></i> Receiving Your 80G Tax Exemption
+                        Receipt:
                     </p>
                     <p class="text-gray-600">
-                        After completing NEFT/IMPS or UPI transfer, kindly email transaction reference / screenshot with your PAN & Name to <strong>sezhiyamfoundation@gmail.com</strong>.
+                        After completing NEFT/IMPS or UPI transfer, kindly email transaction reference / screenshot with
+                        your PAN & Name to <strong>sezhiyamfoundation@gmail.com</strong>.
                     </p>
                 </div>
 
@@ -796,7 +853,8 @@
 
             <!-- ================= VIEW 3: OFFICIAL 80G DIGITAL RECEIPT ================= -->
             <div id="donationViewReceipt" class="hidden space-y-4 pt-2 text-center">
-                <div class="w-14 h-14 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-700 flex items-center justify-center mx-auto text-2xl shadow-sm">
+                <div
+                    class="w-14 h-14 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-700 flex items-center justify-center mx-auto text-2xl shadow-sm">
                     <i class="fas fa-check"></i>
                 </div>
 
@@ -805,7 +863,8 @@
                         Thank You For Your Generous Support!
                     </h3>
                     <p class="text-xs text-forest-700">
-                        Your payment was processed successfully via Razorpay. An official 80G tax receipt has been generated.
+                        Your payment was processed successfully via Razorpay. An official 80G tax receipt has been
+                        generated.
                     </p>
                 </div>
 

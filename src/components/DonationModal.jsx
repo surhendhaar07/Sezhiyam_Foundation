@@ -28,7 +28,7 @@ export default function DonationModal({ isOpen, onClose }) {
       }
       setCopiedMsg(message);
       setTimeout(() => setCopiedMsg(''), 2200);
-    } catch (e) {}
+    } catch (e) { }
   };
 
   const resetAndClose = () => {
@@ -215,11 +215,10 @@ export default function DonationModal({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={() => setActiveView('online')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-                  activeView === 'online'
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${activeView === 'online'
                     ? 'bg-forest-900 text-gold-400 shadow'
                     : 'bg-cream-100 text-forest-800 hover:bg-cream-200'
-                }`}
+                  }`}
               >
                 <i className={`fas fa-credit-card ${activeView === 'online' ? 'text-gold-400' : ''}`}></i>
                 <span>Online (Razorpay)</span>
@@ -227,11 +226,10 @@ export default function DonationModal({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={() => setActiveView('bank')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-                  activeView === 'bank'
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${activeView === 'bank'
                     ? 'bg-forest-900 text-gold-400 shadow'
                     : 'bg-cream-100 text-forest-800 hover:bg-cream-200'
-                }`}
+                  }`}
               >
                 <i className={`fas fa-building-columns ${activeView === 'bank' ? 'text-gold-400' : ''}`}></i>
                 <span>Bank Transfer / UPI</span>
@@ -423,7 +421,7 @@ export default function DonationModal({ isOpen, onClose }) {
               >
                 <i className="fas fa-lock text-xs"></i>
                 <span>
-                  {isSubmitting ? 'Processing...' : `Proceed to Pay ₹${formattedAmount} via Razorpay`}
+                  {isSubmitting ? 'Processing...' : `Proceed to Pay ₹${formattedAmount}`}
                 </span>
                 <i className="fas fa-arrow-right text-xs"></i>
               </button>

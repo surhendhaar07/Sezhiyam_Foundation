@@ -144,6 +144,6 @@ export default function PartnersSection({ partners = [] }) {
           )}
         </div>
       </div>
-    </section>
+    </section >
   );
 }

@@ -8,7 +8,7 @@ function copyStaticAssetsPlugin() {
     'images',
     'projects',
     'documents',
-    'memberlogin',
+    'membership',
     'projects.html',
     'styles.css',
     'app.js',

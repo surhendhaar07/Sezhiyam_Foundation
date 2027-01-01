@@ -791,7 +791,9 @@
 
     @media(max-width:860px) {
       .shell {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        align-content: start
       }
 
       aside {
@@ -799,6 +801,8 @@
         border-bottom: 1px solid var(--line);
         padding: 10px 12px;
         display: flex;
+        align-items: center;
+        align-self: start;
         overflow-x: auto;
         gap: 6px;
         -webkit-overflow-scrolling: touch
@@ -806,6 +810,7 @@
 
       aside nav {
         display: flex;
+        align-items: center;
         gap: 6px;
         flex-wrap: nowrap
       }
@@ -816,6 +821,8 @@
 
       .navbtn {
         width: auto;
+        height: auto;
+        flex: 0 0 auto;
         white-space: nowrap;
         margin: 0;
         padding: 9px 12px;
@@ -831,7 +838,8 @@
       }
 
       main {
-        padding: 18px 14px 36px
+        padding: 18px 14px 36px;
+        align-self: start
       }
 
       .details {

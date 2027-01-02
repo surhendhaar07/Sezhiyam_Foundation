@@ -613,6 +613,14 @@ body {
     width: 112px;
     height: 112px;
     margin-bottom: 1.35rem;
+    padding: 12px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid rgba(212, 175, 55, 0.5);
+    box-shadow: 0 0 36px rgba(82, 183, 136, 0.35), 0 10px 28px rgba(0, 0, 0, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     opacity: 0;
     transform: translateY(16px) scale(0.94);
     animation: preloaderFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -623,6 +631,7 @@ body {
     .preloader-anim-logo {
         width: 138px;
         height: 138px;
+        padding: 14px;
         margin-bottom: 1.65rem;
     }
 }
@@ -631,7 +640,6 @@ body {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    filter: drop-shadow(0 0 28px rgba(82, 183, 136, 0.50)) drop-shadow(0 0 8px rgba(212, 175, 55, 0.20));
 }
 
 .preloader-anim-title {

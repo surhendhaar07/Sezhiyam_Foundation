@@ -9,7 +9,7 @@ function copyStaticAssetsPlugin() {
     'projects',
     'documents',
     'membership',
-    'contactdetails',
+    'stayconnected',
     'projects.html',
     'styles.css',
     'app.js',

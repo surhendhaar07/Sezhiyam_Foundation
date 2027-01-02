@@ -22,6 +22,27 @@ export default function App() {
   });
 
   useEffect(() => {
+    const scrollToHash = (hash) => {
+      if (!hash || hash === '#' || hash === '#hero') return;
+      let attempts = 0;
+      const tryScroll = () => {
+        try {
+          const el = document.querySelector(hash);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+            return;
+          }
+        } catch {
+          return;
+        }
+        attempts += 1;
+        if (attempts < 12) {
+          setTimeout(tryScroll, 80);
+        }
+      };
+      setTimeout(tryScroll, 60);
+    };
+
     const handleRoute = () => {
       const hash = window.location.hash;
       const pathname = window.location.pathname;
@@ -35,14 +56,17 @@ export default function App() {
         window.scrollTo({ top: 0, behavior: 'instant' });
       } else {
         setCurrentView('home');
-        if (hash && hash !== '#' && hash !== '#hero') {
-          setTimeout(() => {
-            const el = document.querySelector(hash);
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-          }, 50);
-        }
+        scrollToHash(hash);
       }
     };
+
+    // Also scroll on initial load (e.g. arriving from /stayconnected or projects.html)
+    if (
+      window.location.hash &&
+      !['#admin', '#timeline', '#nalam-projects', '#hero', '#'].includes(window.location.hash)
+    ) {
+      scrollToHash(window.location.hash);
+    }
 
     window.addEventListener('popstate', handleRoute);
     window.addEventListener('hashchange', handleRoute);

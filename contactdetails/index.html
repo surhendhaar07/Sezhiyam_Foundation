@@ -14,19 +14,21 @@
   <link rel="apple-touch-icon" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
     :root {
+      /* Main Sezhiyam Foundation Forest & Gold palette */
       --forest-950: #0a1b14;
       --forest-900: #133024;
       --forest-800: #1b4332;
-      --forest-700: #245c44;
-      --gold: #d4af37;
-      --gold-soft: #f5e6b3;
-      --cream: #faf8f5;
-      --ink: #17231c;
-      --muted: #5a6a61;
+      --forest-700: #2d6a4f;
+      --gold-400: #e0bf50;
+      --gold-500: #d4af37;
+      --pill-bg: rgba(255, 255, 255, 0.14);
+      --pill-bg-hover: rgba(255, 255, 255, 0.22);
+      --pill-border: rgba(255, 255, 255, 0.16);
+      --top-btn-bg: rgba(10, 27, 20, 0.38);
     }
 
     * {
@@ -38,252 +40,265 @@
     body {
       min-height: 100vh;
       font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-      color: #f4f8f5;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.16), transparent 36%),
-        radial-gradient(circle at 82% 85%, rgba(72, 168, 112, 0.22), transparent 40%),
-        linear-gradient(165deg, #0c2219 0%, #133024 48%, #091811 100%);
+      color: #ffffff;
+      background: #133024;
       display: flex;
       justify-content: center;
-      padding: 28px 16px 40px;
+      padding: 20px 14px 40px;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
+    .card-shell {
       width: 100%;
-      max-width: 520px;
+      max-width: 580px;
+      background: linear-gradient(180deg, #1b4332 0%, #153829 100%);
+      border-radius: 30px;
+      padding: 22px 26px 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       display: flex;
       flex-direction: column;
       align-items: center;
-      position: relative;
+      animation: fadeIn .4s ease both;
     }
 
-    .top-actions {
+    /* Top utility bar matching screenshot */
+    .topbar {
       width: 100%;
       display: flex;
-      justify-content: flex-end;
-      margin-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    .share-btn {
+    .top-icon-btn {
       width: 40px;
       height: 40px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--top-btn-bg);
       color: #fff;
       display: grid;
       place-items: center;
+      text-decoration: none;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      font-size: 0.95rem;
+      transition: background .16s ease, border-color .16s ease, transform .16s ease;
     }
 
-    .share-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(212, 175, 55, 0.65);
+    .top-icon-btn:hover {
+      background: rgba(10, 27, 20, 0.62);
+      border-color: var(--gold-500);
       transform: translateY(-1px);
     }
 
-    .logo-ring {
-      width: 112px;
-      height: 112px;
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-pill-btn {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--top-btn-bg);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background .16s ease, border-color .16s ease, transform .16s ease;
+    }
+
+    .top-pill-btn:hover {
+      background: rgba(10, 27, 20, 0.62);
+      border-color: var(--gold-500);
+      transform: translateY(-1px);
+    }
+
+    /* Profile header */
+    .logo-circle {
+      width: 98px;
+      height: 98px;
       border-radius: 50%;
       background: #ffffff;
-      padding: 10px;
-      border: 3px solid rgba(212, 175, 55, 0.72);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35), 0 0 28px rgba(212, 175, 55, 0.22);
+      padding: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
-      animation: fadeUp .5s ease both;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      border: 2px solid rgba(212, 175, 55, 0.35);
+      margin-bottom: 16px;
     }
 
-    .logo-ring img {
+    .logo-circle img {
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
 
     h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.85rem;
+      font-size: 1.55rem;
       font-weight: 700;
-      letter-spacing: 0.2px;
+      letter-spacing: -0.01em;
       text-align: center;
       color: #ffffff;
-      margin-bottom: 10px;
-      animation: fadeUp .55s ease .05s both;
+      margin-bottom: 8px;
     }
 
     .bio {
+      max-width: 440px;
       text-align: center;
       font-size: 0.94rem;
-      line-height: 1.65;
-      color: rgba(240, 247, 242, 0.88);
-      max-width: 430px;
-      margin-bottom: 26px;
+      font-weight: 500;
+      line-height: 1.52;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 20px;
       padding: 0 6px;
-      animation: fadeUp .55s ease .1s both;
     }
 
-    .links {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-      animation: fadeUp .55s ease .15s both;
-    }
-
-    .link-card {
-      width: 100%;
-      min-height: 62px;
-      background: rgba(255, 255, 255, 0.97);
-      color: var(--ink);
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-      display: flex;
-      align-items: center;
-      padding: 10px 14px;
-      gap: 13px;
-      text-decoration: none;
-      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
-    }
-
-    .link-card:hover {
-      transform: translateY(-2px) scale(1.01);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
-      border-color: var(--gold);
-      background: #ffffff;
-    }
-
-    .link-card:active {
-      transform: scale(0.99);
-    }
-
-    .icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 1.15rem;
-      color: #fff;
-      flex-shrink: 0;
-    }
-
-    .ic-insta {
-      background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%);
-    }
-
-    .ic-linkedin {
-      background: #0a66c2;
-    }
-
-    .ic-web {
-      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
-    }
-
-    .ic-fb {
-      background: #1877f2;
-    }
-
-    .ic-email {
-      background: linear-gradient(135deg, #b8860b 0%, #d4af37 100%);
-    }
-
-    .ic-csr {
-      background: linear-gradient(135deg, #133024 0%, #348a57 100%);
-    }
-
-    .link-text {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-    }
-
-    .link-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--forest-950);
-      line-height: 1.25;
-    }
-
-    .link-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
-    }
-
-    .trailing {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: #8fa096;
-      font-size: 0.9rem;
-      flex-shrink: 0;
-    }
-
-    .copy-mini {
-      border: 1px solid #d7e2db;
-      background: #f2f7f4;
-      color: var(--forest-800);
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: background .15s ease, color .15s ease;
-    }
-
-    .copy-mini:hover {
-      background: var(--forest-800);
-      color: #fff;
-      border-color: var(--forest-800);
-    }
-
+    /* Centered row of crisp white social icons under bio */
     .social-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      margin-top: 26px;
-      animation: fadeUp .55s ease .2s both;
+      gap: 18px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
     }
 
-    .social-dot {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
+    .social-icon {
+      color: #ffffff;
+      font-size: 1.48rem;
+      text-decoration: none;
       display: grid;
       place-items: center;
-      text-decoration: none;
-      font-size: 1.05rem;
-      transition: background .18s ease, border-color .18s ease, transform .18s ease;
+      transition: transform .16s ease, color .16s ease, opacity .16s ease;
     }
 
-    .social-dot:hover {
-      background: var(--gold);
-      color: var(--forest-950);
-      border-color: var(--gold);
-      transform: translateY(-2px);
+    .social-icon:hover {
+      color: var(--gold-400);
+      transform: translateY(-2px) scale(1.08);
+    }
+
+    /* Grouped sections matching screenshot */
+    .section-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .section-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+      letter-spacing: 0.01em;
+      margin-bottom: 2px;
+    }
+
+    /* Full pill translucent buttons matching screenshot */
+    .pill-link {
+      width: 100%;
+      min-height: 62px;
+      border-radius: 9999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      padding: 8px 16px 8px 10px;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      cursor: pointer;
+      transition: background .18s ease, transform .18s ease, border-color .18s ease;
+    }
+
+    .pill-link:hover {
+      background: var(--pill-bg-hover);
+      border-color: rgba(212, 175, 55, 0.55);
+      transform: scale(1.012);
+    }
+
+    .pill-link:active {
+      transform: scale(0.992);
+    }
+
+    .pill-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--forest-800);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1.25rem;
+      overflow: hidden;
+      padding: 5px;
+    }
+
+    .pill-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .pill-label {
+      flex: 1;
+      text-align: center;
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.3;
+      min-width: 0;
+    }
+
+    .pill-label small {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 1px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pill-trailing {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.68);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      font-size: 0.98rem;
+      transition: background .15s ease, color .15s ease;
+    }
+
+    .pill-trailing:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
     }
 
     footer {
-      margin-top: 26px;
+      margin-top: 6px;
       font-size: 0.78rem;
-      color: rgba(232, 240, 235, 0.62);
+      color: rgba(255, 255, 255, 0.58);
       text-align: center;
     }
 
@@ -291,18 +306,18 @@
       position: fixed;
       bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #102a1f;
-      color: #fff;
-      border: 1px solid rgba(212, 175, 55, 0.55);
+      transform: translateX(-50%) translateY(18px);
+      background: var(--forest-950);
+      color: #ffffff;
+      border: 1px solid rgba(212, 175, 55, 0.6);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
       opacity: 0;
       pointer-events: none;
-      transition: opacity .22s ease, transform .22s ease;
+      transition: opacity .2s ease, transform .2s ease;
       z-index: 50;
     }
 
@@ -311,121 +326,158 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    @media (max-width: 420px) {
+    @media (max-width: 480px) {
       body {
-        padding: 18px 14px 34px;
+        padding: 0;
+        background: linear-gradient(180deg, #1b4332 0%, #133024 100%);
       }
-      h1 {
-        font-size: 1.62rem;
+      .card-shell {
+        border-radius: 0;
+        border: 0;
+        box-shadow: none;
+        padding: 18px 18px 36px;
+        min-height: 100vh;
+      }
+      .pill-label {
+        font-size: 0.92rem;
       }
       .bio {
-        font-size: 0.88rem;
-      }
-      .link-card {
-        min-height: 58px;
-        border-radius: 14px;
+        font-size: 0.89rem;
       }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <div class="top-actions">
-      <button type="button" class="share-btn" id="shareBtn" aria-label="Share this page" title="Share link">
-        <i class="fa-solid fa-share-nodes"></i>
-      </button>
+  <main class="card-shell">
+    <!-- Top bar matching screenshot -->
+    <div class="topbar">
+      <a class="top-icon-btn" href="https://www.sezhiyamfoundation.org.in" aria-label="Go to Sezhiyam Foundation Website" title="Home">
+        <img src="/logo.png" alt="" style="width:24px;height:24px;object-fit:contain;filter:brightness(0) invert(1);">
+      </a>
+      <div class="top-right">
+        <a class="top-pill-btn" href="mailto:sezhiyamfoundation@gmail.com">Message</a>
+        <a class="top-pill-btn" href="https://www.sezhiyamfoundation.org.in/#volunteer">Volunteer</a>
+        <button type="button" class="top-icon-btn" id="shareBtn" aria-label="Share this page" title="Share">
+          <i class="fa-solid fa-arrow-up-from-bracket"></i>
+        </button>
+      </div>
     </div>
 
-    <div class="logo-ring">
+    <!-- Centered Logo, Name & Bio -->
+    <div class="logo-circle">
       <img src="/logo.png" alt="Sezhiyam Foundation Logo">
     </div>
 
     <h1>Sezhiyam Foundation</h1>
     <p class="bio">
-      SEZHIYAM FOUNDATION 🌱 Building Better Communities. ✨ Compassion | Integrity | Respect 🤝 Community Welfare &amp; Development 📍 Tamil Nadu, India
+      SEZHIYAM FOUNDATION 🌱 Building Better Communities.<br>
+      ✨ Compassion | Integrity | Respect 🤝<br>
+      Community Welfare &amp; Development 📍 Tamil Nadu, India
     </p>
 
-    <div class="links">
-      <a class="link-card" href="https://www.instagram.com/sezhiyam_foundation?jplx=MWlldThiZGw2bGtjag==" target="_blank" rel="noopener noreferrer">
-        <div class="icon-box ic-insta"><i class="fa-brands fa-instagram"></i></div>
-        <div class="link-text">
-          <span class="link-title">Instagram</span>
-          <span class="link-sub">@sezhiyam_foundation</span>
-        </div>
-        <div class="trailing"><i class="fa-solid fa-chevron-right"></i></div>
+    <!-- Crisp Social Icons Row -->
+    <div class="social-row" aria-label="Social media icons">
+      <a class="social-icon" href="https://www.instagram.com/sezhiyam_foundation?jplx=MWlldThiZGw2bGtjag==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
       </a>
-
-      <a class="link-card" href="https://www.linkedin.com/in/sezhiyam-foundation-1bb672337?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">
-        <div class="icon-box ic-linkedin"><i class="fa-brands fa-linkedin-in"></i></div>
-        <div class="link-text">
-          <span class="link-title">LinkedIn</span>
-          <span class="link-sub">Sezhiyam Foundation</span>
-        </div>
-        <div class="trailing"><i class="fa-solid fa-chevron-right"></i></div>
+      <a class="social-icon" href="https://www.sezhiyamfoundation.org.in" target="_blank" rel="noopener noreferrer" aria-label="Website" title="Website">
+        <i class="fa-solid fa-globe"></i>
       </a>
-
-      <a class="link-card" href="https://www.sezhiyamfoundation.org.in" target="_blank" rel="noopener noreferrer">
-        <div class="icon-box ic-web"><i class="fa-solid fa-globe"></i></div>
-        <div class="link-text">
-          <span class="link-title">Official Website</span>
-          <span class="link-sub">www.sezhiyamfoundation.org.in</span>
-        </div>
-        <div class="trailing"><i class="fa-solid fa-chevron-right"></i></div>
+      <a class="social-icon" href="https://www.linkedin.com/in/sezhiyam-foundation-1bb672337?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
       </a>
-
-      <a class="link-card" href="https://www.facebook.com/profile.php?id=61598464736334" target="_blank" rel="noopener noreferrer">
-        <div class="icon-box ic-fb"><i class="fa-brands fa-facebook-f"></i></div>
-        <div class="link-text">
-          <span class="link-title">Facebook</span>
-          <span class="link-sub">Sezhiyam Foundation</span>
-        </div>
-        <div class="trailing"><i class="fa-solid fa-chevron-right"></i></div>
+      <a class="social-icon" href="https://www.facebook.com/profile.php?id=61598464736334" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+        <i class="fa-brands fa-facebook"></i>
       </a>
-
-      <div class="link-card" role="link" tabindex="0" onclick="window.location.href='mailto:sezhiyamfoundation@gmail.com'" onkeydown="if(event.key==='Enter')window.location.href='mailto:sezhiyamfoundation@gmail.com'" style="cursor:pointer">
-        <div class="icon-box ic-email"><i class="fa-solid fa-envelope"></i></div>
-        <div class="link-text">
-          <span class="link-title">Email</span>
-          <span class="link-sub">sezhiyamfoundation@gmail.com</span>
-        </div>
-        <div class="trailing">
-          <button type="button" class="copy-mini" title="Copy email" aria-label="Copy sezhiyamfoundation@gmail.com" onclick="event.stopPropagation();copyText('sezhiyamfoundation@gmail.com','Email copied!')">
-            <i class="fa-regular fa-copy"></i>
-          </button>
-        </div>
-      </div>
-
-      <div class="link-card" role="link" tabindex="0" onclick="window.location.href='mailto:sezhiyamcsr@gmail.com'" onkeydown="if(event.key==='Enter')window.location.href='mailto:sezhiyamcsr@gmail.com'" style="cursor:pointer">
-        <div class="icon-box ic-csr"><i class="fa-solid fa-handshake"></i></div>
-        <div class="link-text">
-          <span class="link-title">CSR Contact Email</span>
-          <span class="link-sub">sezhiyamcsr@gmail.com</span>
-        </div>
-        <div class="trailing">
-          <button type="button" class="copy-mini" title="Copy CSR email" aria-label="Copy sezhiyamcsr@gmail.com" onclick="event.stopPropagation();copyText('sezhiyamcsr@gmail.com','CSR email copied!')">
-            <i class="fa-regular fa-copy"></i>
-          </button>
-        </div>
-      </div>
+      <a class="social-icon" href="mailto:sezhiyamfoundation@gmail.com" aria-label="Email" title="Email">
+        <i class="fa-regular fa-envelope"></i>
+      </a>
     </div>
 
-    <div class="social-row" aria-label="Quick social links">
-      <a class="social-dot" href="https://www.instagram.com/sezhiyam_foundation?jplx=MWlldThiZGw2bGtjag==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a class="social-dot" href="https://www.linkedin.com/in/sezhiyam-foundation-1bb672337?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-      <a class="social-dot" href="https://www.facebook.com/profile.php?id=61598464736334" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-      <a class="social-dot" href="mailto:sezhiyamfoundation@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-    </div>
+    <!-- Website Group -->
+    <section class="section-group">
+      <div class="section-title">Website</div>
+      <a class="pill-link" href="https://www.sezhiyamfoundation.org.in" target="_blank" rel="noopener noreferrer">
+        <div class="pill-avatar"><img src="/logo.png" alt="Sezhiyam Foundation"></div>
+        <div class="pill-label">
+          Sezhiyam Foundation — Official Website
+          <small>www.sezhiyamfoundation.org.in</small>
+        </div>
+        <button type="button" class="pill-trailing" aria-label="Copy website link" title="Copy link" onclick="event.preventDefault();event.stopPropagation();copyText('https://www.sezhiyamfoundation.org.in','Website link copied!')">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+      </a>
+    </section>
+
+    <!-- Social Media Platforms Group -->
+    <section class="section-group">
+      <div class="section-title">Social media platforms</div>
+
+      <a class="pill-link" href="https://www.instagram.com/sezhiyam_foundation?jplx=MWlldThiZGw2bGtjag==" target="_blank" rel="noopener noreferrer">
+        <div class="pill-avatar" style="color:#d62976"><i class="fa-brands fa-instagram"></i></div>
+        <div class="pill-label">
+          Instagram
+          <small>@sezhiyam_foundation</small>
+        </div>
+        <button type="button" class="pill-trailing" aria-label="Copy Instagram link" title="Copy link" onclick="event.preventDefault();event.stopPropagation();copyText('https://www.instagram.com/sezhiyam_foundation?jplx=MWlldThiZGw2bGtjag==','Instagram link copied!')">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+      </a>
+
+      <a class="pill-link" href="https://www.linkedin.com/in/sezhiyam-foundation-1bb672337?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">
+        <div class="pill-avatar" style="color:#0a66c2"><i class="fa-brands fa-linkedin-in"></i></div>
+        <div class="pill-label">
+          LinkedIn
+          <small>Sezhiyam Foundation</small>
+        </div>
+        <button type="button" class="pill-trailing" aria-label="Copy LinkedIn link" title="Copy link" onclick="event.preventDefault();event.stopPropagation();copyText('https://www.linkedin.com/in/sezhiyam-foundation-1bb672337?utm_source=share_via&utm_content=profile&utm_medium=member_android','LinkedIn link copied!')">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+      </a>
+
+      <a class="pill-link" href="https://www.facebook.com/profile.php?id=61598464736334" target="_blank" rel="noopener noreferrer">
+        <div class="pill-avatar" style="color:#1877f2"><i class="fa-brands fa-facebook-f"></i></div>
+        <div class="pill-label">
+          Facebook
+          <small>Sezhiyam Foundation</small>
+        </div>
+        <button type="button" class="pill-trailing" aria-label="Copy Facebook link" title="Copy link" onclick="event.preventDefault();event.stopPropagation();copyText('https://www.facebook.com/profile.php?id=61598464736334','Facebook link copied!')">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+      </a>
+    </section>
+
+    <!-- Contact & CSR Group -->
+    <section class="section-group" style="margin-bottom:18px">
+      <div class="section-title">Contact &amp; CSR</div>
+
+      <a class="pill-link" href="mailto:sezhiyamfoundation@gmail.com">
+        <div class="pill-avatar" style="color:#1b4332"><i class="fa-solid fa-envelope"></i></div>
+        <div class="pill-label">
+          Email Us
+          <small>sezhiyamfoundation@gmail.com</small>
+        </div>
+        <button type="button" class="pill-trailing" aria-label="Copy email" title="Copy email" onclick="event.preventDefault();event.stopPropagation();copyText('sezhiyamfoundation@gmail.com','Email copied!')">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </a>
+
+      <a class="pill-link" href="mailto:sezhiyamcsr@gmail.com">
+        <div class="pill-avatar" style="color:#b8860b"><i class="fa-solid fa-handshake"></i></div>
+        <div class="pill-label">
+          CSR Contact Email
+          <small>sezhiyamcsr@gmail.com</small>
+        </div>
+        <button type="button" class="pill-trailing" aria-label="Copy CSR email" title="Copy CSR email" onclick="event.preventDefault();event.stopPropagation();copyText('sezhiyamcsr@gmail.com','CSR email copied!')">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </a>
+    </section>
 
     <footer>© Sezhiyam Foundation · Tamil Nadu, India</footer>
   </main>

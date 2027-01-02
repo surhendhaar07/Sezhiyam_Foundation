@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Sezhiyam Foundation | Member Portal</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="./members-data.js"></script>
   <style>
@@ -946,7 +948,8 @@
     <section class="login">
       <div class="muted" style="font-size:13.5px">Authorized access</div>
       <h1 id="adminAuthTitle">Admin / Supervisor Login</h1>
-      <p class="muted" id="adminAuthSubtitle" style="margin:4px 0 8px;font-size:14px">Sign in to manage members, payments, login logs, and follow-up calls.</p>
+      <p class="muted" id="adminAuthSubtitle" style="margin:4px 0 8px;font-size:14px">Sign in to manage members,
+        payments, login logs, and follow-up calls.</p>
       <div id="adminLoginErr" class="error hidden"></div>
       <div id="adminSetupNameWrap" class="hidden">
         <label for="adminSetupName">Full Name</label>
@@ -2060,9 +2063,9 @@
                 <td>${esc(a.email)}</td>
                 <td><span class="pill ${String(a.role).toLowerCase() === 'admin' ? 'paid' : 'pending'}">${esc(a.role)}</span></td>
                 <td>${a.fromEnv
-                  ? '<span class="muted" style="font-size:12px">Managed in Vercel Env</span>'
-                  : `<div class="actions" style="gap:6px"><button type="button" class="secondary" style="padding:5px 10px;font-size:12px" onclick="openEditStaff('${esc(a.id)}')">Edit</button>${a.email === current.email ? '' : `<button type="button" class="danger" style="padding:5px 10px;font-size:12px" onclick="removeStaffAccount('${esc(a.id)}')">Remove</button>`}</div>`
-                }</td>
+            ? '<span class="muted" style="font-size:12px">Managed in Vercel Env</span>'
+            : `<div class="actions" style="gap:6px"><button type="button" class="secondary" style="padding:5px 10px;font-size:12px" onclick="openEditStaff('${esc(a.id)}')">Edit</button>${a.email === current.email ? '' : `<button type="button" class="danger" style="padding:5px 10px;font-size:12px" onclick="removeStaffAccount('${esc(a.id)}')">Remove</button>`}</div>`
+          }</td>
               </tr>`).join('')}
             </tbody>
           </table>

@@ -1501,6 +1501,23 @@ export default function Admin({ onBackToPublic }) {
     };
   }, [isAuthenticated]);
 
+  // Redact sensitive credentials before storing audit snapshots
+  const sanitizeAuditSnapshot = (state) => {
+    if (!state || typeof state !== 'object') return state;
+    if (Array.isArray(state)) return state.map(sanitizeAuditSnapshot);
+    const out = {};
+    for (const [k, v] of Object.entries(state)) {
+      if (/^(password|passwordHash|token|secret|apiKey)$/i.test(k)) {
+        out[k] = '[REDACTED]';
+      } else if (v && typeof v === 'object') {
+        out[k] = sanitizeAuditSnapshot(v);
+      } else {
+        out[k] = v;
+      }
+    }
+    return out;
+  };
+
   // Audit Logging Engine
   const recordAuditLog = async ({
     actionType,
@@ -1532,8 +1549,8 @@ export default function Admin({ onBackToPublic }) {
       targetCollection,
       targetTitle: targetTitle || 'Item',
       summary,
-      previousState,
-      newState,
+      previousState: sanitizeAuditSnapshot(previousState),
+      newState: sanitizeAuditSnapshot(newState),
       reverted: false
     };
 
